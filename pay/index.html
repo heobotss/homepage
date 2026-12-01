@@ -315,7 +315,7 @@ async function 받는것표(product) {
     $("#note-email").textContent = "— 영수증 메일과 결제 안내가 갑니다"; $("#note-phone").textContent = "비워도 됩니다";
   } else if (k === "course") {
     rows.push(["받는 것", esc(product.description || product.name)]);
-    rows.push(["환불", "시작 전 전액 · 시작 뒤에는 남은 주차만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    rows.push(["환불", "시작 전 전액 · 시작 뒤에는 남은 날짜만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
     $("#note-email").textContent = "— 확인 메일과 과제 안내가 갑니다"; $("#note-phone").textContent = "필수 · 과제 알림";
   } else {
     rows.push(["일시", product.starts_at ? esc(new Date(product.starts_at).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })) : "확정되면 메일로 먼저 알려 드립니다"]);
