@@ -388,7 +388,7 @@ a.m-s:hover{filter:brightness(1.12)}
       안전(sb.rpc("tool_tier")),
       안전(sb.rpc("my_4t_upgrade")),
       안전(sb.from("vod_videos").select("id,product_id,title,sort").in("product_id", ["vod-4t-coach", "vod-4t-sales", "vod-4t-member", "vod-mkt-blog", "vod-mkt-review", "vod-mkt-insta"]).order("sort")),
-      안전(sb.from("free_offers").select("id,title,kind,locked,product_id")),
+      안전(sb.from("free_offers").select("id,title,kind,locked,product_id,opens_at")),
       안전(sb.from("free_doc_access").select("offer_id")),
       안전(sb.from("tool_jobs").select("tool,result,done_at").eq("status", "done").order("done_at", { ascending: false }).limit(60)),
       안전(sb.from("report_requests").select("kind,status,created_at").order("created_at", { ascending: false })),
@@ -435,7 +435,7 @@ a.m-s:hover{filter:brightness(1.12)}
       var 가짐 = !!받은자료[o.id] || (o.product_id && !!가진상품[o.product_id]) || 권리.some(function (e) { return e.offer_id === o.id; });
       var 보는곳 = o.kind === "doc" ? "/free/" + o.id + "/view/" : "/vod/?v=lib";
       if (가짐) 칸[a].push({ k: "자료", n: o.title, s: "d", t: "다시 열기", h: 보는곳 });
-      else if (!o.locked) 칸[a].push({ k: "자료", n: o.title, s: "o", t: "무료로 받기 →", h: "/free/" + o.id + "/", 무료: 1 });
+      else if (!o.locked && (!o.opens_at || Date.parse(o.opens_at) <= Date.now())) 칸[a].push({ k: "자료", n: o.title, s: "o", t: "무료로 받기 →", h: "/free/" + o.id + "/", 무료: 1 });
       /* 잠긴 릴스 자료는 받은 사람에게만 보인다 — 릴스 댓글로 받는 자료라 여기서 권하지 않는다 */
     });
     무료프로그램.forEach(function (p) {
@@ -569,7 +569,7 @@ a.m-s:hover{filter:brightness(1.12)}
             '<a class="m-b g" href="/pay/?p=vod-4t-master">바꾸러 가기</a><p class="fine">프로그램은 들어 있지 않아요 (멤버십에 있어요)</p></div>');
         } else {
           카드.push('<div class="m-way"><p class="m-lab">강의를 한 번에 · 4T 트레이너 시스템</p><h3><b class="num">' + won(마스터.price) + '</b>원</h3><p class="big">강의 15편이 한 번에 열립니다</p><ul>' +
-            "<li><b>한 번에</b>수업 6편 · 세일즈 5편 · 회원관리 4편 · 12개월</li><li><b>나눠서</b>영역 하나만 따로 살 수도 있어요</li></ul>" +
+            "<li><b>한 번에</b>운동지도 6편 · 세일즈 5편 · 회원관리 4편 · 12개월</li><li><b>나눠서</b>영역 하나만 따로 살 수도 있어요</li></ul>" +
             '<a class="m-b g" href="/courses/">강의 화면에서 보기</a><p class="fine">프로그램은 들어 있지 않아요 (멤버십에 있어요)</p></div>');
         }
       }

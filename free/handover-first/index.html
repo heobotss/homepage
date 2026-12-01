@@ -187,14 +187,14 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 <header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
 
 <main>
-  <p class="state" id="state">언제든 받을 수 있음</p>
+  <p class="state" id="state">곧 열립니다</p>
   <h1>회원 인수인계&nbsp;매뉴얼</h1>
   <p class="lede">동료가 그만두거나 시간이 바뀌어 맡게 된 회원과의 첫 연락 · 첫 수업입니다. 첫 연락 카톡, 첫 수업 세 마디, 회원이 꺼낼 말과 답을 드립니다.</p>
 
   <ul class="facts">
     <li><span>열리는 것</span><b>앞 트레이너에게 물을 것 6 · 첫 연락 카톡 · 첫 수업 세 마디 · 안 오실 때 한 통 · 회원 말 5와 답</b></li>
     <li hidden><span>쓸 수 있는 기간</span><b>받은 때부터 90일</b></li>
-    <li hidden><span>신청 기간</span><b>11월 14일(토) ~ 12월 30일(수)</b></li>
+    <li hidden><span>신청 기간</span><b>1월 1일(목) ~ 12월 30일(수)</b></li>
     <li ><span>쓸 수 있는 기간</span><b>기간 없음 · 언제든 다시 열기</b></li>
     <li><span>필요한 것</span><b>메일 주소 하나 · 카드 등록 없음</b></li>
   </ul>
@@ -243,8 +243,8 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     <p>메일의 「지금 열기」를 누르면 로그인된 채로 바로 열립니다. 버튼은 1시간 동안 쓸 수 있어요. 안 보이면 스팸함도 확인해 주세요.</p>
   </div>
 
-  <div class="closed" id="closed" hidden>
-    <b id="closedT">11월 14일(토)에 열립니다.</b>
+  <div class="closed" id="closed" >
+    <b id="closedT">영상 업로드와 함께 공개됩니다.</b>
     <form id="earlyForm" novalidate hidden style="margin-top:14px">
       <label for="earlyEmail" style="display:block;font-size:.9375rem;color:var(--bone-2);margin-bottom:6px">열리는 날 먼저 알려 드릴 메일</label>
       <input type="email" id="earlyEmail" placeholder="you@example.com" autocomplete="email" style="width:100%;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;color:var(--bone);font:inherit;padding:13px 15px;outline:none">
@@ -333,7 +333,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 <script>
 (function () {
   "use strict";
-  const O = {"id": "handover-first", "opens_at": "2026-11-13T15:00:00+00:00", "closes_at": "2099-12-30T15:00:00+00:00", "paid_hint": null, "kind": "doc", "always_open": true, "target_url": "https://heobotss.com/free/handover-first/view/", "locked": false, "opens_txt": "11월 14일(토)", "undecided": false};
+  const O = {"id": "handover-first", "opens_at": "2098-12-31T15:00:00+00:00", "closes_at": "2099-12-30T15:00:00+00:00", "paid_hint": null, "kind": "doc", "always_open": true, "target_url": "https://heobotss.com/free/handover-first/view/", "locked": false, "opens_txt": "1월 1일(목)", "undecided": true};
   const FN = "https://kpubgeejyiupdvbbdxwt.supabase.co/functions/v1/free-claim";
   const $ = (s) => document.querySelector(s);
   /* 11-18 잠긴 자료(릴스 자료) — 댓글 DM 링크의 ?k=열쇠 를 이 기기에 적어 둔다(가입·로그인으로 화면이 바뀌어도 남게). 맞는지는 서버가 본다 */
@@ -359,7 +359,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     $("#lock").hidden = !(p === "open" && LOCKED);
     if (p === "open" && LOCKED) $("#state").textContent = "릴스 댓글로 받는 자료";
     $("#closed").hidden = p === "open";
-    if (p === "early") { $("#earlyForm").hidden = false; $("#closedT").textContent = O.undecided ? "여는 날을 정하는 중입니다." : O.opens_txt + "에 열립니다."; $("#closedP").textContent = O.undecided ? "지금 메일을 남겨 두시면 여는 날이 정해질 때 먼저 알려 드립니다." : "지금 메일을 남겨 두시면 여는 날 아침에 먼저 보내 드립니다."; $("#paid").hidden = true; }
+    if (p === "early") { $("#earlyForm").hidden = false; $("#closedT").textContent = O.undecided ? "영상 업로드와 함께 공개됩니다." : O.opens_txt + "에 열립니다."; $("#closedP").textContent = O.undecided ? "지금 메일을 남겨 두시면 공개되는 날 먼저 알려 드립니다." : "지금 메일을 남겨 두시면 여는 날 아침에 먼저 보내 드립니다."; $("#paid").hidden = true; }
     if (p === "closed") { $("#closedT").textContent = "신청 기간이 끝났습니다."; $("#closedP").textContent = O.paid_hint || ""; $("#paid").hidden = !O.paid_hint; }
   }
   show();

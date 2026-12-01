@@ -113,7 +113,7 @@ const 교육인원 = '';
       tool.dataset.band = r.out ? '' : r.top <= 50 ? 'hi' : 'lo';
       if (r.out) { nextSay.textContent = ''; return; }
       const nm = m.이름 + ' 기준, ';
-      nextSay.textContent = r.top <= 20 ? nm + '전국 상위 20% 안입니다. 다음은 내 글이 몇 위인지 — 내 블로그 순위판(멤버십, 열리면 바로)'
+      nextSay.textContent = r.top <= 20 ? nm + '전국 상위 20% 안입니다. 다음은 내 글이 몇 위인지 — 내 블로그 순위판(멤버십)'
         : r.top <= 50 ? nm + '전국 중앙값은 넘었습니다. 다음은 리뷰에 선생님 이름이 나오는지'
         : nm + '전국 ' + r.top + (m.역방향 ? '%가 우리보다 최근에 리뷰를 받았습니다. 리뷰가' : '%가 우리보다 많습니다. 리뷰가');
       if (r.top > 50) nextSay.textContent += ' 쌓이게 하는 것부터 — 광고비를 쓰기 전에, 플레이스 「찾아오는 길」 채우기와 수업 뒤 리뷰 부탁';
@@ -1234,8 +1234,8 @@ const 교육인원 = '';
       const jitter = cards.map((_, i) => ((i * 7919) % 13 - 6) * .6);
       function layout() {
         const W = rail.clientWidth, Hh = rail.clientHeight;
-        cw = Math.floor(Math.min(200, (W - GAP * (COLS - 1)) / COLS, (Hh - 60 - GAP) / 2 * .72)); hs.style.setProperty('--cw', cw + 'px');
-        ch = cards[0].offsetHeight; const gridW = COLS * cw + (COLS - 1) * GAP, gridH = 2 * ch + GAP, sx = (W - gridW) / 2, sy = (Hh - gridH) / 2;
+        cw = Math.floor(Math.min(200, (W - GAP * (COLS - 1)) / COLS, (Hh - 130 - GAP) / 2 * .72)); hs.style.setProperty('--cw', cw + 'px');
+        ch = cards[0].offsetHeight; const gridW = COLS * cw + (COLS - 1) * GAP, gridH = 2 * ch + GAP, sx = (W - gridW) / 2, sy = Math.max(0, (Hh - gridH) / 2);
         const baseTop = Hh - 32 - ch, baseCx = W / 2;
         pos = cards.map((c, i) => { const col = i % COLS, row = Math.floor(i / COLS); return { x: sx + col * (cw + GAP) + cw / 2 - baseCx, y: sy + row * (ch + GAP) - baseTop }; });
       }
@@ -1405,7 +1405,7 @@ const 교육인원 = '';
 })();
 
 /* 11-13 로그인돼 있으면 메뉴바 「로그인」을 「내 강의실」로 (계정 세션은 hb-auth 에 있다 · 주소는 같은 /vod/) */
-(function(){function f(){try{if(!localStorage.getItem("hb-auth"))return;var a=document.querySelector('a.me[href="/vod/"]');if(a){a.textContent="마이 페이지";a.href="/my/";}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();
+(function(){function f(){try{if(!localStorage.getItem("hb-auth"))return;[].forEach.call(document.querySelectorAll('a.me[href="/vod/"]'),function(a){a.textContent="마이 페이지";a.href="/my/";});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();
 /* ── 21판(12-01) 시작: 빛 자국 · 화면별 등장 · 스크롤 불티 ── */
 /* (19판(12-01): PC 마우스 자국 은 이 판의 빛 자국으로 바뀌었다 — 가안_19판.py 를 다시 돌려도 옛 선이 되살아나지 않게 이 줄을 둔다) */
 (function () {
@@ -1508,8 +1508,13 @@ const 교육인원 = '';
     var dr = document.querySelector('.door.d19');
     if (dr && 'MutationObserver' in window) { var fired = false, go = function () { if (fired || !dr.classList.contains('opened')) return; fired = true; [].forEach.call(dr.querySelectorAll('.doors a'), function (a, i) { beam(a, i * 70, 'one'); }); }; new MutationObserver(go).observe(dr, { attributes: true, attributeFilter: ['class'] }); go(); }
     if (!('IntersectionObserver' in window)) return;
-    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); e.target.classList.add('fx21on'); }); }, { threshold: .2 });
-    var k = 0; [].forEach.call(document.querySelectorAll('.crs-thumb, #ev-rail > li, .ev-say, .ev-fact, .ev-big, h2.mc-sec'), function (el) { el.classList.add('fx21'); if (!el.matches('.crs-thumb, .ev-big, h2.mc-sec')) el.style.setProperty('--d22', ((k++ % 3) * 60) + 'ms'); io2.observe(el); });
+    /* 26판: 전부 가려진 카드는 일부 휴대폰에서 「화면에 안 보임」으로 쳐져 끝내 안 걷혔다 → 결과 카드는 바깥 줄(#ev-rail)이 들어올 때 걷고, 스크롤 위치로 한 번 더 확인한다 */
+    var pend = [], show = function (el) { var i = pend.indexOf(el); if (i >= 0) pend.splice(i, 1); if (el.id === 'ev-rail') [].forEach.call(el.children, function (li) { li.classList.add('fx21on'); }); else el.classList.add('fx21on'); };
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); show(e.target); }); }, { threshold: .12 });
+    var k = 0; [].forEach.call(document.querySelectorAll('.crs-thumb, #ev-rail > li, .ev-say, .ev-fact, .ev-big, h2.mc-sec'), function (el) { el.classList.add('fx21'); if (!el.matches('.crs-thumb, .ev-big, h2.mc-sec')) el.style.setProperty('--d22', ((k++ % 3) * 60) + 'ms'); if (el.parentNode.id !== 'ev-rail') { pend.push(el); io2.observe(el); } });
+    var rail26 = document.getElementById('ev-rail'); if (rail26) { pend.push(rail26); io2.observe(rail26); }
+    var tick26 = 0, chk26 = function () { tick26 = 0; var vh = innerHeight; pend.slice().forEach(function (el) { var r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh * .9 && (r.width || r.height)) { io2.unobserve(el); show(el); } }); };
+    addEventListener('scroll', function () { if (pend.length && !tick26) tick26 = setTimeout(chk26, 140); }, { passive: true }); setTimeout(chk26, 900);
   }
   if (document.readyState === 'complete') setTimeout(start, 120); else addEventListener('load', function () { setTimeout(start, 120); });
 })();

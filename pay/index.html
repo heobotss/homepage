@@ -83,7 +83,7 @@
     <h2>구독 안내</h2>
     <table class="kv" id="subKv"></table>
     <p class="note" style="margin-top:10px">카드를 한 번 등록하면 다음부터는 자동으로 결제됩니다.
-      해지는 내 계정 화면에서 언제든 하실 수 있고, 해지하셔도 이미 결제한 기간은 끝까지 쓰십니다.</p>
+      해지는 내 구독 화면에서 언제든 하실 수 있고, 해지하셔도 이미 결제한 기간은 끝까지 쓰십니다.</p>
   </section>
 
   <section class="card" id="payCard" hidden>
@@ -121,7 +121,7 @@ function 업그레이드띠(u, 상품) {
   var d = document.createElement("div");
   d.className = "up4t";
   d.style.cssText = "margin:0 0 16px;padding:16px 18px;border:1px solid #5B8CFF;border-radius:14px;background:rgba(91,140,255,.12);line-height:1.65;text-align:left";
-  d.innerHTML = '<b style="color:#8FB0FF">' + 산것 + ' — 이미 갖고 계세요</b><br>지금 ' + 이름 + '(으)로 올리면 <b>' + 원(u.back) +
+  d.innerHTML = '<b style="color:#8FB0FF">' + 산것 + ' — 이미 갖고 계세요</b><br>지금 ' + 이름 + ' 전체를 결제하면 <b>' + 원(u.back) +
     '을 돌려드려</b>, 실제로는 <b style="font-size:1.3em;color:#fff">' + 원(실제) + '</b>입니다.<br><small style="opacity:.75">' + 날 +
     '까지 · ' + 원(값) + ' 결제가 확인되면 ' + 원(u.back) + '을 결제한 수단으로 돌려드립니다</small>';
   if (실제 <= 0) return null;   /* 낱개를 다 산 사람 — 「실제 -78,000원」이 뜨던 것 */
@@ -284,7 +284,7 @@ async function 받는것표(product) {
     const groups = {}; vids.forEach(v => { (groups[v.collection || v.product_id] = groups[v.collection || v.product_id] || []).push(v); });
     const secs = vids.reduce((a, v) => a + (v.length_sec || 0), 0), hh = Math.floor(secs / 3600), mm = Math.round((secs % 3600) / 60);
     const list = Object.keys(groups).map(g => '<div class="grp">' + esc(g) + " " + groups[g].length + "편</div><ul>" + groups[g].map(v => "<li>" + esc(v.title) + "</li>").join("") + "</ul>").join("");
-    rows.push(["받는 것", (vids.length ? "영상 " + vids.length + "편" + (secs ? " · " + (hh ? hh + "시간 " : "") + mm + "분" : "") : esc(product.description || "")) + list]);
+    rows.push(["받는 것", (vids.length ? "영상 " + vids.length + "편" : esc(product.description || "")) + list]);
     rows.push(["언제부터", "결제 즉시, 이 계정의 강의실에서"]);
     const until = new Date(); until.setDate(until.getDate() + (product.access_days || 365));
     rows.push(["언제까지", 날짜(until) + "까지 (" + Math.round((product.access_days || 365) / 30) + "개월)"]);
@@ -312,7 +312,7 @@ async function 받는것표(product) {
     if (isCenter) { var rfL = document.querySelectorAll("#rfSub li");
       if (rfL[0]) rfL[0].innerHTML = "결제한 회차마다 따로 셉니다 — 그 회차 결제 후 <b>7일 안이고 도구를 한 번도 쓰지 않았으면 전액</b> 환불";
       if (rfL[1]) rfL[1].innerHTML = "그 밖에는 그 회차의 남은 날짜만큼 환불 (연 결제 없음)"; }
-    $("#note-email").textContent = "— 영수 메일과 결제 안내가 갑니다"; $("#note-phone").textContent = "비워도 됩니다";
+    $("#note-email").textContent = "— 영수증 메일과 결제 안내가 갑니다"; $("#note-phone").textContent = "비워도 됩니다";
   } else if (k === "course") {
     rows.push(["받는 것", esc(product.description || product.name)]);
     rows.push(["환불", "시작 전 전액 · 시작 뒤에는 남은 주차만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
