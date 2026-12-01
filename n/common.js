@@ -690,7 +690,7 @@ const 교육인원 = '';
     function v19place() { /* 문구와 카드 사이가 벌어지지 않게: 둘을 붙여 무대 가운데에 세운다 */
       if (!D19 || !el.closest('.fx') || root.classList.contains('nostars')) return;
       const H = stick.clientHeight, th = title.offsetHeight, oh = open.offsetHeight, gap = innerWidth <= 720 ? 18 : 30;
-      const top0 = Math.max(H * .03, (H - (th + gap + oh)) / 2);
+      const top0 = Math.max(H * .03, (H - (th + gap + oh)) * .8); /* 23판: 들어오자마자 스크롤해도 카드가 화면에 남게 아래쪽에 세운다 */
       title.style.top = top0.toFixed(1) + 'px'; open.style.bottom = Math.max(8, H - (top0 + th + gap + oh)).toFixed(1) + 'px';
     }
     function v19cards(pp) {
@@ -1406,7 +1406,7 @@ const 교육인원 = '';
   var cv = document.createElement('canvas'); cv.className = 'fxl'; cv.setAttribute('aria-hidden', 'true');
   var x = cv.getContext('2d'); if (!x) return;
   (document.body || document.documentElement).appendChild(cv);
-  var W = 0, H = 0, D = Math.min(2, window.devicePixelRatio || 1), LIFE = 760;
+  var W = 0, H = 0, D = Math.min(2, window.devicePixelRatio || 1), LIFE = matchMedia('(pointer:fine)').matches ? 760 : 520;
   function size() { W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); x.setTransform(D, 0, 0, D, 0, 0); }
   size(); addEventListener('resize', size);
   var pts = [], sparks = [], comets = [], jobs = [], raf = 0;
@@ -1422,9 +1422,9 @@ const 교육인원 = '';
   /* 빛 자국: PC 는 마우스, 휴대폰은 손가락(스크롤을 막지 않게 듣기만 한다) */
   if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; add(e.clientX, e.clientY, performance.now()); }, { passive: true });
   var tv = null;
-  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (!t || e.touches.length > 1) return; pts.length = 0; tv = { x: t.clientX, y: t.clientY, t: performance.now(), vx: 0, vy: 0 }; add(tv.x, tv.y, tv.t); }, { passive: true });
+  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (!t || e.touches.length > 1) return; pts.length = 0; tv = { x: t.clientX, y: t.clientY, t: performance.now(), vx: 0, vy: 0, x0: t.clientX, y0: t.clientY, t0: performance.now() }; add(tv.x, tv.y, tv.t); }, { passive: true });
   addEventListener('touchmove', function (e) { var t = e.touches[0]; if (!t || !tv) return; var now = performance.now(), dt = Math.max(1, now - tv.t); tv.vx = tv.vx * .5 + (t.clientX - tv.x) / dt * .5; tv.vy = tv.vy * .5 + (t.clientY - tv.y) / dt * .5; tv.x = t.clientX; tv.y = t.clientY; tv.t = now; add(tv.x, tv.y, now); }, { passive: true });
-  function tend() { if (!tv) return; var sp = Math.sqrt(tv.vx * tv.vx + tv.vy * tv.vy); if (sp > .2) comets.push({ x: tv.x, y: tv.y, vx: tv.vx * 15, vy: tv.vy * 15, t: performance.now(), l: 480 }); burst(tv.x, tv.y, 8, 1.3); tv = null; kick(); }
+  function tend() { if (!tv) return; var mv = Math.abs(tv.x - tv.x0) + Math.abs(tv.y - tv.y0), dt = performance.now() - tv.t0; if (mv < 12 && dt < 400) { pts.length = 0; firework(tv.x0, tv.y0); } tv = null; kick(); } /* 23판: 손을 떼면 선은 그 자리에서 꺼진다(혼자 뻗지 않는다). 톡 누른 것이면 작은 불꽃 */
   addEventListener('touchend', tend, { passive: true }); addEventListener('touchcancel', tend, { passive: true });
 
   function ribbon(now) {
@@ -1456,11 +1456,30 @@ const 교육인원 = '';
     if (pts.length || sparks.length || comets.length || jobs.length) raf = requestAnimationFrame(frame);
   }
 
-  /* 22판: 화면별 등장은 꾸밈(CSS)이 하고, 여기서는 「지금 들어왔다」는 표시만 붙인다 */
+  /* 23판: 누르면 작은 불꽃 — 가는 고리 하나 + 작은 불티 */
+  var rings = [], ringJob = false;
+  function firework(px, py) { var now = performance.now(); rings.push({ x: px, y: py, t: now }); if (!ringJob) { ringJob = true; jobs.push(drawRings); } for (var i = 0; i < 12; i++) { var a = i / 12 * 6.283 + Math.random() * .5, v = 1.1 + Math.random() * 1.7; spark(px, py, Math.cos(a) * v, Math.sin(a) * v - .3, 360 + Math.random() * 300, .7 + Math.random() * .8); } kick(); }
+  function drawRings(now) {   /* 고리 그리기 — 고리가 다 꺼지면 일을 끝낸다 */
+    for (var i = rings.length - 1; i >= 0; i--) { var r = rings[i], k = (now - r.t) / 340; if (k >= 1) { rings.splice(i, 1); continue; } var e = 1 - Math.pow(1 - k, 3);
+      x.strokeStyle = 'rgba(190,216,255,' + ((1 - k) * .8).toFixed(3) + ')'; x.lineWidth = 1; x.beginPath(); x.arc(r.x, r.y, 3 + e * 26, 0, 6.283); x.stroke();
+      if (k < .3) { x.fillStyle = 'rgba(255,255,255,' + ((1 - k / .3) * .9).toFixed(3) + ')'; x.beginPath(); x.arc(r.x, r.y, 2.2, 0, 6.283); x.fill(); } }
+    if (!rings.length) { ringJob = false; return false; } return true; }
+  if (matchMedia('(pointer:fine)').matches) addEventListener('pointerdown', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; firework(e.clientX, e.clientY); }, { passive: true });
+
+  /* 23판: 테두리 길을 실제로 따라 도는 빛 줄(네모가 길어도 끊겨 보이지 않는다) */
+  function beam(el, delay, kind) {
+    var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'bm23 ' + kind); sv.setAttribute('aria-hidden', 'true'); sv.style.setProperty('--bd', (delay || 0) + 'ms');
+    var rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16, bw = el.offsetWidth, bh = el.offsetHeight;
+    (kind === 'duo' ? ['f', 'g cw', 'g ccw', 'w cw', 'w ccw'] : ['f', 'g cw', 'w cw']).forEach(function (c) { var r = document.createElementNS(NS, 'rect'); r.setAttribute('class', c); r.setAttribute('pathLength', '100'); r.setAttribute('rx', Math.max(0, rad - .75)); r.setAttribute('x', .75); r.setAttribute('y', .75); r.setAttribute('width', Math.max(1, bw - 1.5)); r.setAttribute('height', Math.max(1, bh - 1.5)); sv.appendChild(r); });
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.appendChild(sv); setTimeout(function () { if (sv.parentNode) sv.parentNode.removeChild(sv); }, (delay || 0) + 1500);
+  }
   function start() {
     var t = document.getElementById('t-main'), c = document.getElementById('c-main');
-    if (t && scrollY < 80) [].slice.call(t.querySelectorAll('.mc-duo:not(.one) .mc-c')).slice(0, 2).forEach(function (el, i) { el.style.setProperty('--d22', (i * 90) + 'ms'); el.classList.add('b22'); });
-    if (c && scrollY < 80) { var duo = c.querySelector('.mc-duo'); if (duo) { [].forEach.call(duo.querySelectorAll('.mc-c'), function (el, i) { el.style.setProperty('--d22', (80 + i * 220) + 'ms'); }); duo.classList.add('sp22'); } }
+    if (t && scrollY < 80) [].slice.call(t.querySelectorAll('.mc-duo:not(.one) .mc-c')).slice(0, 2).forEach(function (el, i) { el.style.setProperty('--d22', (i * 90) + 'ms'); el.classList.add('b22'); beam(el, i * 90 + 120, 'duo'); });
+    if (c && scrollY < 80) { var st = c.querySelector('.c-stack'); if (st) { [].forEach.call(st.querySelectorAll('.mc-c'), function (el, i) { el.style.setProperty('--d22', (i ? 260 + i * 110 : 60) + 'ms'); }); st.classList.add('sp22'); var hero = st.querySelector('.mc-c.hero'); if (hero) beam(hero, 420, 'one'); } }
+    var dr = document.querySelector('.door.d19');
+    if (dr && 'MutationObserver' in window) { var fired = false, go = function () { if (fired || !dr.classList.contains('opened')) return; fired = true; [].forEach.call(dr.querySelectorAll('.doors a'), function (a, i) { beam(a, i * 70, 'one'); }); }; new MutationObserver(go).observe(dr, { attributes: true, attributeFilter: ['class'] }); go(); }
     if (!('IntersectionObserver' in window)) return;
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); e.target.classList.add('fx21on'); }); }, { threshold: .2 });
     var k = 0; [].forEach.call(document.querySelectorAll('.crs-thumb, #ev-rail > li, .ev-say, .ev-fact, .ev-big, h2.mc-sec'), function (el) { el.classList.add('fx21'); if (!el.matches('.crs-thumb, .ev-big, h2.mc-sec')) el.style.setProperty('--d22', ((k++ % 3) * 60) + 'ms'); io2.observe(el); });

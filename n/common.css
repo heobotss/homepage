@@ -1784,3 +1784,66 @@ h2.mc-sec.fx21 b::before{transform:translateY(-1px) scale(0)}
 h2.mc-sec.fx21.fx21on b::before{animation:dot22 .32s cubic-bezier(.16,1,.3,1) .2s both}
 @media (prefers-reduced-motion:reduce){.fxl{display:none}.mc-c.b22::after,.mc-duo.sp22::before,.mc-duo.sp22 .mc-c::after,.crs-thumb.fx21::before,.crs-thumb.fx21::after{display:none}.crs-thumb.fx21 img,#ev-rail > li.fx21,.ev-say.fx21,.ev-fact.fx21{filter:none;transform:none;clip-path:none;opacity:1;animation:none}}
 /* ── 21판 12-01 끝 ── */
+/* ── 23판 12-01 시작 ── */
+/* 원뿔 모양 빛(끊겨 보이던 것)은 끈다 — 테두리 길을 따라가는 선(svg.bm23)으로 바꿨다 */
+.mc-c.b22::after,.door.d19.v19-a .doors a::after{content:none!important;animation:none!important}
+.bm23{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.bm23 rect{fill:none;stroke-linecap:round;opacity:0}
+.bm23 .g{stroke:#5B8FFA;stroke-width:1.5px;filter:drop-shadow(0 0 4px rgba(91,143,250,.7));stroke-dasharray:18 82}
+.bm23 .w{stroke:#fff;stroke-width:1.5px;stroke-dasharray:3 97}
+.bm23 .f{stroke:rgba(91,143,250,.55);stroke-width:1px}
+/* 두 줄이 왼쪽 위에서 갈라져 오른쪽 아래(둘레의 절반 지점)에서 만난다 */
+@keyframes gcw23{0%{stroke-dashoffset:0;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-32;opacity:0}}
+@keyframes gccw23{0%{stroke-dashoffset:-82;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-50;opacity:0}}
+@keyframes wcw23{0%{stroke-dashoffset:-15;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-47;opacity:0}}
+@keyframes wccw23{0%{stroke-dashoffset:-82;opacity:1}85%{opacity:1}100%{stroke-dashoffset:-50;opacity:0}}
+@keyframes f23{0%,100%{opacity:0}50%{opacity:1}}
+.bm23.duo .g.cw{animation:gcw23 .58s cubic-bezier(.3,0,.2,1) var(--bd,0ms) 1 both}
+.bm23.duo .g.ccw{animation:gccw23 .58s cubic-bezier(.3,0,.2,1) var(--bd,0ms) 1 both}
+.bm23.duo .w.cw{animation:wcw23 .58s cubic-bezier(.3,0,.2,1) var(--bd,0ms) 1 both}
+.bm23.duo .w.ccw{animation:wccw23 .58s cubic-bezier(.3,0,.2,1) var(--bd,0ms) 1 both}
+.bm23.duo .f{animation:f23 .5s ease-out calc(var(--bd,0ms) + .5s) 1 both}
+/* 한 줄이 한 바퀴(홈 카드 · 센터 메인 카드) */
+@keyframes one23{0%{stroke-dashoffset:0;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes onew23{0%{stroke-dashoffset:-15;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-115;opacity:0}}
+.bm23.one .g.cw{animation:one23 .72s cubic-bezier(.4,0,.2,1) var(--bd,0ms) 1 both}
+.bm23.one .w.cw{animation:onew23 .72s cubic-bezier(.4,0,.2,1) var(--bd,0ms) 1 both}
+.bm23.one .f{animation:f23 .5s ease-out calc(var(--bd,0ms) + .62s) 1 both}
+.mc-c.b22 .ft i{animation-delay:calc(var(--d22,0ms) + .7s)}
+.mc-c.b22 .ft i::after{animation-delay:calc(var(--d22,0ms) + .7s)}
+
+/* ── 센터: 프로그램 카드 하나가 메인, 무료 진단·세미나는 그 밑에 따로 ── */
+.c-stack{position:relative;margin-top:var(--s3)}
+.c-stack .mc-duo{margin-top:0}
+.mc-c.hero{padding:44px 52px 34px;box-shadow:inset 0 0 0 1px rgba(143,180,255,.34),0 30px 80px -30px rgba(40,90,220,.55)}
+.mc-c.hero .hk{font-size:17px}
+.mc-c.hero .nm{font-size:clamp(34px,3.9vw,54px);white-space:normal;line-height:1.14}
+.mc-c.hero .mt{font-size:18px}
+.mc-c.hero .ft{font-size:16px;margin-top:var(--s3)}
+.mc-c.hero .ft i{width:56px;height:56px;background:linear-gradient(180deg,#FF6A45,#FF5630 60%,#FA4A24);color:#160703}
+.mc-c.hero:hover .ft i,.mc-c.hero:focus-visible .ft i{background:var(--ink)}
+.c-stack h2.mc-sec{margin-top:var(--s4)}
+.c-stack .mc-duo.c-sub{margin-top:var(--s2)}
+.c-stack .c-sub .mc-c{padding:28px 32px 22px}
+.c-stack .c-sub .mc-c.sm .nm{font-size:clamp(22px,2.1vw,30px)}
+.c-stack .c-sub .mc-c .hk,.c-stack .c-sub .mc-c .mt{font-size:15px}
+.c-stack .c-sub .mc-c .ft{font-size:14px}
+/* 등장: 카드 옆 여백의 선이 자라며 메인 → 아래 두 장 순서로 켜진다 */
+.c-stack.sp22::before{content:"";position:absolute;left:-9px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(91,143,250,.7),rgba(91,143,250,.7) 92%,#fff);transform-origin:50% 0;animation:grow22 .6s cubic-bezier(.4,0,.2,1) both,fade22 .5s .7s ease forwards;pointer-events:none}
+@keyframes lit23{0%{opacity:.35;transform:translateX(-8px)}100%{opacity:1;transform:none}}
+.c-stack.sp22 .mc-c{animation:lit23 .42s cubic-bezier(.16,1,.3,1) var(--d22,0ms) both}
+@media (max-width:900px){
+  .mc-c.hero{padding:24px 22px 18px}
+  .mc-c.hero .hk{font-size:14px}
+  .mc-c.hero .nm{font-size:clamp(27px,7.6vw,32px)}
+  .mc-c.hero .mt{font-size:15px}
+  .mc-c.hero .ft{font-size:13.5px;margin-top:14px}
+  .mc-c.hero .ft i{width:46px;height:46px}
+  .c-stack{margin-top:16px}
+  .c-stack h2.mc-sec{margin-top:30px}
+  .c-stack .mc-duo.c-sub{margin-top:12px}
+  .c-stack .c-sub .mc-c{padding:18px 22px 14px}
+  .c-stack .c-sub .mc-c.sm .nm{font-size:clamp(21px,6vw,24px)}
+}
+@media (prefers-reduced-motion:reduce){.bm23{display:none}.c-stack.sp22 .mc-c{animation:none}}
+/* ── 23판 12-01 끝 ── */
