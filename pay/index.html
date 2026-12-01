@@ -307,7 +307,11 @@ async function 받는것표(product) {
   } else if (k === "sub") {
     rows.push(["받는 것", esc(product.description || product.name)]);
     rows.push(["결제", (product.period === "year" ? "1년마다" : "매달") + " 자동 결제 · 해지는 내 구독 화면에서 언제든, 다음 결제부터 멈추고 남은 기간은 끝까지"]);
-    rows.push(["환불", "회차 결제 뒤 7일 안이고 그 회차에 한 편도 재생하지 않았으면 전액 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    var isCenter = String(product.id || "").indexOf("center") === 0;
+    rows.push(["환불", (isCenter ? "회차 결제 뒤 7일 안이고 도구를 한 번도 쓰지 않았으면 전액 · 그 밖에는 남은 날짜만큼" : "회차 결제 뒤 7일 안이고 그 회차에 한 편도 재생하지 않았으면 전액") + " · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    if (isCenter) { var rfL = document.querySelectorAll("#rfSub li");
+      if (rfL[0]) rfL[0].innerHTML = "결제한 회차마다 따로 셉니다 — 그 회차 결제 후 <b>7일 안이고 도구를 한 번도 쓰지 않았으면 전액</b> 환불";
+      if (rfL[1]) rfL[1].innerHTML = "그 밖에는 그 회차의 남은 날짜만큼 환불 (연 결제 없음)"; }
     $("#note-email").textContent = "— 영수 메일과 결제 안내가 갑니다"; $("#note-phone").textContent = "비워도 됩니다";
   } else if (k === "course") {
     rows.push(["받는 것", esc(product.description || product.name)]);

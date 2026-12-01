@@ -128,6 +128,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 /* 안쪽 디테일 끝 */
 </style>
 <style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px}.hb-bar nav{gap:2px;font-size:13px}.hb-bar nav{overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar .hb-in{gap:8px}.hb-bar nav a{flex:none;min-width:0;padding:0 4px}.hb-bar nav a.hb-me{padding:0 10px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{font-size:12px}.hb-bar nav a{padding:0 3px}.hb-bar nav a.hb-me{padding:0 9px}}@media (max-width:359px){.hb-bar nav{mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
+<style>.nw{white-space:nowrap}.w9h{display:block;margin-top:6px;font-size:12.5px;color:#9FABBD}</style>
 </head>
 <body>
 <header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
@@ -143,11 +144,22 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
   </div>
 
   <form id="form" novalidate>
+    <div id="w9" hidden>
+      <div class="fld"><label for="w9name">이름</label><input type="text" id="w9name" autocomplete="name" maxlength="30" placeholder="홍길동"></div>
+      <div class="fld"><label for="w9center">센터 이름</label><input type="text" id="w9center" autocomplete="organization" maxlength="60" placeholder="○○ PT샵"></div>
+      <div class="fld"><label for="w9insta">인스타그램 아이디</label><input type="text" id="w9insta" autocapitalize="none" autocomplete="off" maxlength="40" placeholder="@ 없이 아이디만"><small class="w9h">신청하신 분이 맞는지 확인하는 데만 씁니다</small></div>
+    </div>
     <div class="fld">
       <label for="email">이메일</label>
       <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
     </div>
 
+    <label class="agree" id="w9agree" hidden>
+      <input type="checkbox" id="w9ok">
+      <span>[필수] 대기 신청에 필요한 정보를 받는 데 동의합니다
+        <small><span class="nw">받는 정보: 이름, 센터 이름,</span> <span class="nw">인스타그램 아이디, 이메일</span><br><span class="nw">쓰는 곳: 9기 일정 안내와</span> <span class="nw">신청하신 분 확인</span><br><span class="nw">보관: 9기 모집이 끝날 때까지</span></small>
+      </span>
+    </label>
     <label class="agree">
       <input type="checkbox" id="ad">
       <span>[필수] 광고성 정보 수신에 동의합니다
@@ -193,9 +205,21 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     document.querySelector(".lede").innerHTML = '월 9,900원 · 연 99,000원. 결제하면 프로그램과 첫 강의가 바로 열립니다. <a href="../pay/?p=membership-month" style="color:var(--blue)"><b>멤버십 시작하기 →</b></a><br>새 강의 소식만 받으시려면 아래에 메일을 적어 주세요.';
     document.title = "멤버십 — 허봇스";
   } else if (TIER === "센터") {
-    $("#h1").innerHTML = "센터 플랜이 열리는 날<br>먼저 알려 드립니다";
-    document.querySelector(".lede").innerHTML = "월 49,900원 · 설치 없이 웹에서 · 연 결제 없음. 메일 주소 <b>하나만</b> 적으시면 됩니다.";
-    document.title = TIER + " 알림 받기 — 허봇스";
+    /* 12-01 센터 플랜은 판매 중 — 옛 「알림 받기」 링크로 온 분은 바로 시작하는 길을 먼저 보여 준다 */
+    $("#h1").innerHTML = "센터 플랜은 지금<br>바로 시작하실 수 있습니다";
+    document.querySelector(".lede").innerHTML = '월 49,900원 · 설치 없이 웹에서 · 연 결제 없음. <a href="../pay/?p=center-month" style="color:var(--blue)"><b>센터 플랜 시작하기 →</b></a><br>새 소식만 받으시려면 아래에 메일을 적어 주세요.';
+    document.title = "센터 플랜 — 허봇스";
+  }
+
+  var W9 = TIER === "세미나9기";
+  if (W9) {
+    $("#h1").innerHTML = "센터 운영&amp;마케팅 세미나<br>9기 대기 신청";
+    document.querySelector(".lede").innerHTML = "8기 모집은 끝났습니다. 9기 일정이 잡히면 <b>대기 신청하신 분께 먼저</b> 알려 드립니다.";
+    document.title = "센터 세미나 9기 대기 신청 — 허봇스";
+    $("#w9").hidden = false; $("#w9agree").hidden = false; $("#go").textContent = "9기 대기 신청하기";
+    var wh = document.querySelector(".what"); if (wh) wh.innerHTML = "세미나에서 다루는 것<br>· <b>인스타그램 · 블로그 · 플레이스</b><br>· <b>체험단 · 재등록</b> — 대표님·관리자 누구나";
+    var ft = document.querySelector("p.foot"); if (ft && ft.firstChild) ft.firstChild.nodeValue = "적어 주신 정보는 9기 일정 안내와 신청하신 분 확인에만 씁니다. 지워 달라고 하시면 바로 지웁니다 — ";
+    var adT = $("#ad").parentNode.querySelector("span"); if (adT && adT.firstChild) adT.firstChild.nodeValue = "[선택] 새 강의·무료 자료 소식도 메일로 받겠습니다 ";
   }
 
   $("#ad").addEventListener("change", function () {
@@ -210,7 +234,13 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       $("#email").classList.add("err"); msg.textContent = "이메일을 확인해 주세요."; return;
     }
-    if (!$("#ad").checked) { msg.textContent = "알림을 보내려면 수신 동의가 필요합니다."; return; }
+    if (W9) {
+      var nm = $("#w9name").value.trim(), ct = $("#w9center").value.trim(), ig = $("#w9insta").value.trim().replace(/^@+/, "");
+      if (nm.length < 2) { msg.textContent = "이름을 적어 주세요."; return; }
+      if (ct.length < 2) { msg.textContent = "센터 이름을 적어 주세요."; return; }
+      if (!/^[A-Za-z0-9._]{2,40}$/.test(ig)) { msg.textContent = "인스타그램 아이디를 확인해 주세요. (@ 없이 아이디만)"; return; }
+      if (!$("#w9ok").checked) { msg.textContent = "대기 신청에 필요한 정보 동의가 필요합니다."; return; }
+    } else if (!$("#ad").checked) { msg.textContent = "알림을 보내려면 수신 동의가 필요합니다."; return; }
     $("#go").disabled = true; $("#go").textContent = "적는 중…";
     /* 명단 표는 본인 줄만 쓸 수 있게 잠겨 있다. 로그인 전에 하는 신청이라 전용 창구로 넣는다. */
     var 짐 = { _email: email, _ad: true, _night: $("#night").checked, _ver: CONSENT_VER };
@@ -221,23 +251,26 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     /* 유입 링크에 content 가 없을 때만 어느 요금제를 보고 왔는지 적는다 — 실제 utm 을 덮지 않는다 */
     if (!짐._content && (TIER === "멤버십" || TIER === "센터")) 짐._content = "plan-" + TIER;
     try {
-      var r = await sb.rpc("news_signup", 짐);
+      var r = W9
+        ? await sb.rpc("seminar_wait_signup", { _seminar: "center-9", _name: nm, _center: ct, _insta: ig, _email: email, _ad: $("#ad").checked, _night: $("#night").checked,
+            _ver: CONSENT_VER, _visitor: 짐._visitor || null, _source: 짐._source || null, _medium: 짐._medium || null, _campaign: 짐._campaign || null, _content: 짐._content || null })
+        : await sb.rpc("news_signup", 짐);
       if (r.error) throw r.error;
-      if (window.HBT) HBT.event("lead", "news" + (TIER ? ":" + TIER : ""));
+      if (window.HBT) HBT.event("lead", (W9 ? "seminar-wait" : "news") + (TIER ? ":" + TIER : ""));
       $("#form").hidden = true; $("#done").hidden = false;
-      $("#doneD").textContent = (TIER === "센터")
-        ? email + " 로 센터 플랜이 열리는 날 가장 먼저 보내 드리겠습니다."
+      $("#doneD").textContent = W9
+        ? "대기 신청을 받았습니다. 9기 일정이 잡히면 " + email + " 로 먼저 알려 드리겠습니다."
         : email + " 로 보내 드리겠습니다.";
     } catch (err) {
       msg.textContent = window.HB.kr(err) || "적지 못했습니다. 잠시 뒤 다시 해 주세요.";
-      $("#go").disabled = false; $("#go").textContent = "알림 받기";
+      $("#go").disabled = false; $("#go").textContent = W9 ? "9기 대기 신청하기" : "알림 받기";
     }
   });
 })();
 </script>
 <script src="../t.js"></script>
-<footer class="hb-legal" style="max-width:1312px;margin:0 auto;padding:32px 16px 48px;border-top:1px solid #24324A;font-family:&quot;Pretend&quot;,system-ui,sans-serif;font-size:13px;line-height:1.8;color:#9FABBD;word-break:keep-all">허봇스 · 대표 허재윤 · 사업자등록번호 636-04-03949 · 통신판매업 신고 면제(간이과세자)<br>
-강원특별자치도 원주시 혁신로 224, 612동 302호 · 010-8245-5022 · gjwodbs77@gmail.com · 호스팅 GitHub, Inc.<br>
+<footer class="hb-legal" style="max-width:1312px;margin:0 auto;padding:32px 16px 48px;border-top:1px solid #24324A;font-family:&quot;Pretend&quot;,system-ui,sans-serif;font-size:13px;line-height:1.8;color:#9FABBD;word-break:keep-all">허봇스 · 대표 허재윤 · <span class="nw">사업자등록번호 636-04-03949</span> · <span class="nw">통신판매업 신고 면제(간이과세자)</span><br>
+강원특별자치도 원주시 혁신로 224, 612동 302호 · <span class="nw">010-8245-5022</span> · gjwodbs77@gmail.com · 호스팅 GitHub, Inc.<br>
 <a style="color:#C3CBD8" href="/policy/terms.html">이용약관</a> · <a style="color:#C3CBD8" href="/policy/privacy.html">개인정보 처리방침</a> · <a style="color:#C3CBD8" href="/policy/refund.html">환불 규정</a></footer>
 </body>
 </html>

@@ -21,21 +21,54 @@
 <div class="bgfx" aria-hidden="true"><i class="glow"></i><i class="light"></i></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">허봇스</a>
-  <nav aria-label="주 메뉴"><a href="#t-check">30초 진단</a><a class="wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="wide" href="/free/">무료 자료</a><a class="me" href="/vod/">로그인</a></nav>
+  <nav aria-label="주 메뉴" class="gm"><a href="/trainer/">트레이너</a><a href="/center/">센터</a><div class="gm-d"><a href="/courses/" aria-haspopup="true">강의</a><div class="gm-p"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-d"><a href="/tools/" aria-haspopup="true">프로그램</a><div class="gm-p"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 플랜</b><span>센터 전체를 보는 도구 9개</span></a><a href="/atc/"><b>ATC 4주 챌린지</b><span>하루 과제 3개 · 4주 과정</span></a></div></div><div class="gm-d"><a href="/free/" aria-haspopup="true">무료 자료</a><div class="gm-p"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a><a class="me" href="/vod/">로그인</a></nav><div class="gm-m"><a class="me" href="/vod/">로그인</a><button type="button" class="gm-btn" aria-expanded="false" aria-controls="gm-sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg><span>메뉴</span></button></div>
 </div></header>
+<div id="gm-sheet" class="gm-sheet" hidden data-lenis-prevent><div class="gm-in"><div class="gm-two"><a href="/trainer/"><span>트레이너·필라테스 강사</span><b>트레이너</b></a><a href="/center/"><span>PT샵·헬스장·필라테스 대표</span><b>센터</b></a></div><div class="gm-flat"><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a></div><div class="gm-g"><a class="gm-t" href="/courses/">강의<em>트레이너·필라테스 강사 공통</em></a><div class="gm-s"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-g"><a class="gm-t" href="/tools/">프로그램</a><div class="gm-s"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 플랜</b><span>센터 전체를 보는 도구 9개</span></a><a href="/atc/"><b>ATC 4주 챌린지</b><span>하루 과제 3개 · 4주 과정</span></a></div></div><div class="gm-g"><a class="gm-t" href="/free/">무료 자료</a><div class="gm-s"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div></div></div><script>(function(){var b=document.querySelector(".gm-btn"),s=document.getElementById("gm-sheet");if(!b||!s)return;function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.querySelector("span").textContent=o?"닫기":"메뉴";s.hidden=!o;document.documentElement.classList.toggle("gm-open",o);}b.addEventListener("click",function(){set(b.getAttribute("aria-expanded")!=="true")});s.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});try{var p=location.pathname.replace(/index\.html$/,"");document.querySelectorAll("nav.gm>a,nav.gm>.gm-d>a").forEach(function(a){var u=a.getAttribute("href");if(u!=="/"&&p.indexOf(u)===0)a.setAttribute("aria-current","page")});if(localStorage.getItem("hb-auth"))document.querySelectorAll("a.me,a.gm-me").forEach(function(a){a.textContent="마이 페이지";a.href="/my/"})}catch(e){}})();</script>
 
 <main id="main">
-<section class="hero" data-glow="c" data-shape="scatter">
+<section class="blk mc" id="t-main" data-glow="c"><div class="wrap">
+  <p class="gain rv">트레이너·필라테스 강사를 위한 VOD 강의와 프로그램</p>
+  <h1 class="rv mc-h"><span class="nw">회원이 오게 하고,</span> <span class="nw">남게 하는 말과 순서</span></h1>
+  <p class="mc-who rv">전국 28,200곳을 재서 나온 순서<span class="pcd"> · </span><br class="mo"><span class="nw">현직 트레이너이자 센터 대표 <b>허봇스</b></span></p>
+  <h2 class="mc-sec rv"><b>강의</b><span>VOD · 대표 강의 두 가지</span></h2>
+  <div class="mc-duo">
+    <a class="card card-link glass rv mc-c" href="/courses/#c-mkt">
+      <span class="hk">수업은 자신 있는데, <span class="nw">회원이 안 늘어난다면</span></span>
+      <span class="nm"><i>4T</i> 트레이너 마케팅</span>
+      <span class="mt">블로그 17편 · 리뷰·플레이스 8편 · <span class="nw">인스타그램 13편</span></span>
+      <span class="ft"><em><span class="vod">VOD 강의</span>43편<span class="fs"> · </span><b class="free fl">가입하면 첫 2편 무료</b></em><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span>
+    </a>
+    <a class="card card-link glass rv mc-c" href="/courses/#c-4t-sec">
+      <span class="hk">회원은 오는데, <span class="nw">재등록으로 이어지지 않는다면</span></span>
+      <span class="nm"><i>4T</i> 트레이너 시스템</span>
+      <span class="mt">회원관리 4편 · 세일즈 5편 · <span class="nw">운동지도 6편</span></span>
+      <span class="ft"><em><span class="vod">VOD 강의</span>15편<span class="fs"> · </span><b class="fl sysl">상담부터 재등록까지, 하나의 순서로</b></em><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span>
+    </a>
+  </div>
+  <nav class="mc-more rv" aria-label="트레이너 화면에 더 있는 것"><a href="#t-route">어느 것부터일지 모르겠다면, 고민으로 찾기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a><a href="/free/#check">30초 진단 먼저 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/proof/?for=trainer">결과 화면 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></nav>
+  <h2 class="mc-sec rv"><b>프로그램</b><span>매일 쓰는 도구</span></h2>
+  <div class="mc-duo one">
+    <a class="card card-link glass rv mc-c sm row prog" href="#t-journal">
+      <span class="hk">마케팅·수업은 이미 하고 있다면</span>
+      <span class="nm">트레이너를 위한 프로그램</span>
+      <span class="mt"><span class="pg">수업일지</span><span class="pg">내 블로그 순위 확인</span><span class="pg">글 검수</span></span>
+      <span class="ft"><em><b class="free">수업일지는 무료</b><span class="sep"> · </span><span class="l2">시간을 줄여 주는 도구</span></em><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="hero" id="t-route" data-glow="c">
   <div class="hero-stage"><div class="wrap">
-    <h1 class="mask lead proxi"><span class="ln"><i>수업은 자신 있는데,</i></span><span class="ln"><i>회원이 안 늘어</i></span><span class="ln"><i><span class="nw"><b class="blue glint" data-glint="loop">답답</b>하신가요</span></i></span></h1>
-    <p class="sub rv">지금 막힌 곳 하나만 고르세요 — 누르면 그 자리로 바로 내려갑니다</p>
+    <h2 class="mask lead proxi"><span class="ln"><i>지금 막힌 곳,</i></span><span class="ln"><i><span class="nw"><b class="blue glint" data-glint="loop">하나만</b> 고르세요</span></i></span></h2>
+    <p class="sub rv">누르면 그 자리로 바로 내려갑니다</p>
     <nav class="route rv" aria-label="막힌 곳 고르기">
       <a href="#t-check">블로그를 써도 문의가 없다 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
       <a href="#t-report">리뷰에 내 이름이 안 나온다 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+      <a href="#t-vod">인스타는 하는데 문의가 없다 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
       <a href="#jn-1">회원 기록이 엑셀·카톡에 흩어져 있다 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
       <a href="#jn-3">재등록이 자꾸 끊긴다 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
-      <a href="#t-score">여기 없다 — 30문항으로 찾기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
-      <a href="/center/">팀원·센터 전체가 고민이다 — 원장 길로 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="#t-score">여기 없다 — 30문항 자가진단으로 찾기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+      <a href="/center/">팀원·센터 전체가 고민이다 — 대표 길로 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </nav>
   </div></div>
 </section>
@@ -83,7 +116,7 @@
 <section class="blk" id="t-flow" data-glow="r" data-tone="ink" data-shape="scatter">
   <div class="wrap">
     <p class="lab rv">직접 보내 주신 것 · 개별 사례</p>
-    <h2 class="rv" style="max-width:15em">선생님들이 보내 주신 결과물 86장</h2>  </div>
+    <h2 class="rv" style="max-width:15em">선생님들이 보내 주신 결과물</h2>  </div>
   <div class="wall" aria-label="교육생이 보내 주신 결과물들">
     <div class="rows wall-dim">
       <div class="row"><img src="/n/img/result-01.jpg" alt="한 달 신규 문의 77건 화면" loading="lazy" width="360" height="639"><img src="/n/img/result-03.jpg" alt="포항pt 플레이스 1·2위 화면" loading="lazy" width="360" height="640"><img src="/n/img/result-04.jpg" alt="김포 12개 검색어 상위 노출 화면" loading="lazy" width="360" height="640"><img src="/n/img/result-05.jpg" alt="블로그 리뷰 209개 화면" loading="lazy" width="360" height="640"><img src="/n/img/result-06.jpg" alt="블로그 순위 화면" loading="lazy" width="360" height="640"><img src="/n/img/result-08.jpg" alt="블로그 순위 화면" loading="lazy" width="360" height="640"><img src="/n/img/result-13.jpg" alt="블로그 순위 화면" loading="lazy" width="360" height="640"></div>
@@ -212,7 +245,7 @@
 <section class="blk" id="t-vod" data-glow="l" data-tone="black">
   <div class="wrap two top-align">
     <div>
-      <p class="gain rv">트레이너 마케팅 강의 · 43편 · 5시간 16분</p>
+      <p class="gain rv">트레이너 마케팅 강의 · 43편</p>
       <h2 class="rv">수업은 자신 있는데,<br> <span class="glint" data-glint="loop">회원이 안 늘어난다면</span></h2>
       <p class="big rv" style="margin-top:var(--s3);color:var(--ink2)">트레이너 마케팅 세미나를 오프라인으로 9기까지 열며 다듬었습니다.<br class="pc"> 10기부터는 온라인&nbsp;강의로 만납니다.</p>
       <ul class="inlist rv">
@@ -220,9 +253,9 @@
         <li><b>리뷰·플레이스 8편</b> — 리뷰에 들어갈 네 가지와 받는 법</li>
         <li><b>인스타그램 13편</b> — 프로필부터 우리 동네 릴스까지</li>
       </ul>
-      <div class="act rv"><a class="btn btn-sub" href="/courses/marketing/">먼저 2편 무료로 보기 →</a><span class="small">첫 2편(11분)은 가입하면 무료입니다</span></div>
+      <div class="act rv"><a class="btn btn-sub" href="/courses/marketing/">먼저 2편 무료로 보기 →</a><span class="small">첫 2편은 가입하면 무료입니다</span></div>
     </div>
-    <div class="form glass rv mkt-side" id="t-vod-buy" style="margin-top:0;padding:var(--s3)"><h3 class="mkt-name">4T 트레이너 마케팅</h3><p class="small mkt-who" style="margin:0">현직 센터 대표이자 트레이너 허봇스가 가르칩니다</p><p class="p numf">299,000<em>원</em><span class="was">셋을 따로 사면 <s>387,000원</s></span></p><p class="save"><b>88,000원 덜 냅니다</b></p><a class="btn btn-main" href="/courses/#c-mkt">강의 구성 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><p class="mkt-note">구매한 날부터 12개월 봅니다<br>7일 안, 한 편도 재생하지 않았다면 <span class="nw">전액 환불합니다</span> <span class="nw">(무료 2편은 세지 않습니다)</span></p><div class="mkt-pick"><p class="mkt-one">하나만 필요하면</p><div class="crs-sub mkt-sub"><a href="/pay/?p=vod-mkt-blog"><span>블로그 · 17편</span><b class="numf">169,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a href="/pay/?p=vod-mkt-review"><span>리뷰·플레이스 · 8편</span><b class="numf">89,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a href="/pay/?p=vod-mkt-insta"><span>인스타그램 · 13편</span><b class="numf">129,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a></div><p class="mkt-up">하나만 먼저 사도 됩니다. 30일 안에 전체로 올리면 낱개 값은 돌려드립니다.</p></div></div>
+    <div class="form glass rv mkt-side" id="t-vod-buy" style="margin-top:0;padding:var(--s3)"><h3 class="mkt-name">4T 트레이너 마케팅</h3><p class="small mkt-who" style="margin:0">현직 센터 대표이자 트레이너 허봇스가 가르칩니다</p><p class="p numf">299,000<em>원</em><span class="was">셋을 따로 사면 <s>387,000원</s></span></p><p class="save"><b>88,000원 덜 냅니다</b></p><a class="btn btn-main" href="/courses/#c-mkt">강의 구성 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><p class="mkt-note">구매한 날부터 12개월 봅니다</p><div class="mkt-pick"><p class="mkt-one">하나만 필요하면</p><div class="crs-sub mkt-sub"><a href="/pay/?p=vod-mkt-blog"><span>블로그 · 17편</span><b class="numf">169,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a href="/pay/?p=vod-mkt-review"><span>리뷰·플레이스 · 8편</span><b class="numf">89,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a href="/pay/?p=vod-mkt-insta"><span>인스타그램 · 13편</span><b class="numf">129,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a></div><p class="mkt-up">하나만 먼저 사도 됩니다. 30일 안에 전체로 올리면 낱개 값은 돌려드립니다.</p></div></div>
   </div>
 </section>
 

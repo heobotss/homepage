@@ -15,53 +15,423 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="/n/common.css">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
+<style>
+/* 증거·신뢰 자료 화면 — 이 화면 전용(다른 화면·공용 꾸밈은 건드리지 않는다). 휴대폰 390 기준 */
+.ev{--sub:#B7C1D2;--dim:#8A96AD;--hi:#8FB4FF;--card:linear-gradient(180deg,#18243C 0%,#111A2C 46%)}
+.ev .glass{background:var(--card);border-color:rgba(var(--ink-rgb),.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 48px -28px rgba(0,0,0,.7);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ev-sec{position:relative;padding-top:60px}
+.ev-head{padding-top:28px}
+#ev-top{padding-top:20px}
+.ev h1,.ev h2,.ev h3{text-wrap:balance}
+.ev p,.ev li{text-wrap:pretty}
+.ev-k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;letter-spacing:.01em;color:#C9D3E6;line-height:1.5}
+.ev-k::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px 2px rgba(var(--blue-rgb),.55)}
+h1.ev-h1{margin-top:10px;font-size:clamp(28px,7.3vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.22}
+.ev-sub{margin-top:10px;color:var(--sub);font-size:16px;line-height:1.55}
+h2.ev-h2{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.24}
+.ev-src{margin-top:10px;color:var(--sub);font-size:14px;line-height:1.6}
+.ev-src.two{margin-top:4px;color:#9FABBD;font-size:13px}
+.ev-q{font-size:13px;font-weight:600;letter-spacing:.04em;color:#C9D3E6}
+.ev-note{margin-top:14px;color:#9FABBD;font-size:13px;line-height:1.5}
+.ev-note.end{margin-top:20px;text-align:center}
+.ev-pick button,.ev-tabs button,.ev-more button{font-family:var(--sans);cursor:pointer}
+
+/* 고르기 — 두 칸 */
+.ev-pick{display:grid;grid-template-columns:1.55fr 1fr;gap:4px;margin-top:20px;padding:4px;border-radius:999px;background:rgba(var(--ink-rgb),.06);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.12)}
+.ev-pick button{min-height:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--sub);font-size:15px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:background-color .25s,color .25s}
+.ev-pick button.on{background:var(--blue);color:#06101F}
+/* 이 화면에 있는 것 — 네 칸 */
+.ev-idx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.ev-idx a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 8px;text-align:center;border-radius:14px}
+.ev-idx svg{width:13px;height:13px;margin-top:3px;stroke:var(--hi);fill:none;stroke-width:1.6}
+.ev-idx b{font:500 21px/1.1 var(--num);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.ev-idx b em{font:500 12px var(--sans);font-style:normal;color:var(--sub);margin-left:1px}
+.ev-idx span{font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap;letter-spacing:-.02em}
+
+/* 가장 센 증거 하나 */
+.ev-top{padding:22px 20px 18px;isolation:isolate}
+.ev-top::before{content:"";position:absolute;z-index:-1;left:-22%;top:-34%;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--blue-rgb),.2),transparent);pointer-events:none}
+.ev-js[data-ev-who="t"] [data-ev-for="c"],.ev-js[data-ev-who="c"] [data-ev-for="t"]{display:none}
+.ev-top+.ev-top{margin-top:12px}
+.ev-top-m{display:grid;gap:16px}
+.ev-lead{margin-top:12px;color:#D5DCEA;font-size:16px;font-weight:500;line-height:1.4}
+.ev-big{margin-top:2px;font:500 60px/1 var(--num);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.ev-big em{font:500 20px var(--sans);font-style:normal;color:var(--sub);margin-left:4px}
+.ev-tail{margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--ink)}
+.ev-by{margin-top:10px;color:var(--sub);font-size:13.5px;line-height:1.5}
+.ev-by a,.ev-card .small a,.ev-say-by b a,.ev-top-q a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(var(--ink-rgb),.3);text-underline-offset:3px}
+.ev-shot{position:relative;display:block;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(var(--ink-rgb),.14),0 18px 32px -18px rgba(0,0,0,.8)}
+.ev-shot img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:50% 66%}
+[data-ev-for="c"] .ev-shot img{object-position:50% 60%}
+.ev-shot-n{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:8px;color:#9FABBD;font-size:12.5px;line-height:1.5}
+.ev-full{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:24px;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(var(--ink-rgb),.3);text-underline-offset:3px}
+.ev-full svg{width:12px;height:12px;stroke:var(--hi);fill:none;stroke-width:1.8}
+.ev-top-q{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:rgba(var(--ink-rgb),.05)}
+.ev-top-q p{font-size:15.5px;font-weight:400;line-height:1.6;color:#C9D3E6}
+.ev-top-q p b{font-weight:700;color:var(--ink)}
+.ev-top-q footer{margin-top:8px;font-size:13px;color:var(--sub)}
+.ev-also{display:grid;gap:8px;margin-top:16px}
+.ev-also a{display:grid;grid-template-columns:40px 1fr 20px;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(var(--ink-rgb),.05)}
+.ev-th{display:block;width:40px;height:52px;border-radius:7px;overflow:hidden}
+.ev-th img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ev-al b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
+.ev-al em{display:block;margin-top:1px;font-style:normal;font-size:12.5px;color:var(--sub)}
+.ev-also i{display:grid;place-items:center;color:var(--hi)}
+.ev-also svg,.ev-more svg,.ev-det summary svg,.ev-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* 결과 화면 28장 */
+.ev-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.ev-tabs::-webkit-scrollbar,.ev-rail::-webkit-scrollbar{display:none}
+.ev-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(var(--ink-rgb),.06);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.14);color:var(--ink);font-size:14.5px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}
+.ev-tabs button i{font:500 13px var(--num);font-style:normal;color:var(--sub)}
+.ev-tabs button.on{background:var(--ink);color:#06101F;box-shadow:none;font-weight:700}
+.ev-tabs button.on i{color:#3A4760}
+.ev-rail{display:flex;gap:12px;margin-top:14px;padding:4px var(--gut) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.ev-card{flex:none;width:min(68vw,280px);scroll-snap-align:start}
+.ev-card[hidden]{display:none}
+.ev-ph{display:block;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(var(--ink-rgb),.12);background:#0C1322}
+.ev-ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 4%}
+.ev-card h3{margin-top:12px;font-size:16.5px;font-weight:700;letter-spacing:-.025em;line-height:1.42;color:var(--ink)}
+.ev-card .small{margin-top:4px;font-size:13px;letter-spacing:0;color:var(--sub)}
+.ev-card .small em{display:block;font-style:normal}
+.ev-card h3 span,.ev-al b span{display:block}
+.ev-hint{display:flex;align-items:center;gap:12px;margin-top:8px;color:#B7C1D2;font-size:13.5px}
+.ev-hint b{flex:none;font:500 14px var(--num);color:var(--ink);white-space:nowrap}
+.ev-mid{margin-top:20px;padding:16px;border-radius:16px;background:rgba(var(--blue-rgb),.09);box-shadow:inset 0 0 0 1px rgba(var(--blue-rgb),.3)}
+.ev-mid p b{display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}.ev-mid p span{display:block;margin-top:2px;color:var(--sub);font-size:13px}
+.ev-mid .btn{width:100%;margin-top:12px;gap:8px;min-height:50px;font-size:15.5px;color:#06101F}.ev-mid svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+.ev-bar{flex:none;position:relative;width:56px;height:3px;border-radius:3px;background:rgba(var(--ink-rgb),.14);overflow:hidden}
+.ev-bar i{position:absolute;left:0;top:0;bottom:0;width:22%;border-radius:3px;background:var(--hi)}
+
+/* 직접 쓴 후기 */
+.ev-says{display:grid;gap:10px;margin-top:20px}
+.ev-say{padding:20px 20px 16px}
+.ev-say blockquote{margin:0;font-size:16.5px;font-weight:400;letter-spacing:-.025em;line-height:1.62;color:#C9D3E6}
+.ev-say blockquote b{font-weight:700;color:var(--ink)}
+.ev-say-by{display:flex;align-items:center;gap:12px;margin-top:14px}
+.ev-mini{flex:none;display:block;width:36px;height:48px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px rgba(var(--ink-rgb),.16)}
+.ev-mini img{width:100%;height:100%;object-fit:cover}
+.ev-say-by span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ev-say-by b{font-size:14px;font-weight:600}
+.ev-say-by em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.ev-js .ev-says:not(.all) .ev-say.more{display:none}
+.ev-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
+.ev-more .btn{gap:8px;min-height:46px;padding:0 18px;font-size:15px;font-weight:600;color:var(--ink)}
+.ev-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--sub);font-size:14px;text-decoration:underline;text-decoration-color:rgba(var(--ink-rgb),.3);text-underline-offset:3px}
+
+/* 순위 캡처 86장 */
+.ev-wall{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:18px}
+.ev-wall img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:7px;background:#0C1322;filter:saturate(.55) brightness(.82)}
+.ev-js .ev-wall:not(.all){max-height:232px;overflow:hidden}
+.ev-js .ev-wall:not(.all)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,rgba(7,13,25,0),#070D19 92%);pointer-events:none}
+
+/* 숫자의 근거 */
+.ev-count{margin-top:20px;padding:24px 20px 20px}
+.ev-count-n{font:500 52px/1 var(--num);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.ev-count-n em{font:400 18px var(--sans);font-style:normal;color:var(--sub);margin-left:5px}
+.ev-count-t{margin-top:12px;font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.45;color:var(--ink)}
+.ev-live{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--hi);font-size:13.5px;font-weight:500}
+.ev-live i{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.ev-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(var(--blue-rgb),.5)}
+.ev-fold{margin-top:16px;border-top:1px solid rgba(var(--ink-rgb),.09)}
+.ev-fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;color:var(--ink)}
+.ev-fold summary::-webkit-details-marker{display:none}
+.ev-fold summary svg{flex:none;width:14px;height:14px;stroke:var(--hi);fill:none;stroke-width:1.6;transition:transform .25s}
+.ev-fold[open] summary svg{transform:rotate(45deg)}
+.ev-count{padding-bottom:6px!important}
+.ev-rules{display:grid;gap:9px;padding:2px 0 16px}
+.ev-rules li{position:relative;padding-left:16px;color:#D5DCEA;font-size:14.5px;line-height:1.55}
+.ev-rules li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:rgba(var(--ink-rgb),.4)}
+.ev-h3{margin-top:36px;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.ev-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ev-fact{display:flex;flex-direction:column;padding:16px 14px 14px;border-radius:14px}
+.ev-fact>b{font:500 34px/1 var(--num);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.ev-fact>b em{font:400 15px var(--sans);font-style:normal;color:var(--sub);margin-left:3px}
+.ev-fact h3{margin-top:10px;font-size:14.5px;font-weight:600;letter-spacing:-.025em;line-height:1.45;color:var(--ink)}
+.ev-base{margin-top:auto;padding-top:8px;color:#9FABBD;font-size:13px;line-height:1.45}
+.ev-det{margin-top:8px;border-radius:14px}
+.ev-det summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 16px;cursor:pointer;list-style:none;font-size:15px;font-weight:600;color:var(--ink)}
+.ev-det summary::-webkit-details-marker{display:none}
+.ev-det summary svg{flex:none;color:var(--hi);transition:transform .25s}
+.ev-det[open] summary svg{transform:rotate(45deg)}
+.ev-det .ev-facts.in{margin:2px 12px 14px;gap:8px}
+.ev-det .ev-facts.in .ev-fact{background:rgba(var(--ink-rgb),.045);box-shadow:none;border-color:transparent}
+.ev-det .ev-exp{display:grid;gap:12px;padding:4px 16px 18px}
+.ev-det .ev-exp li{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:baseline;font-size:14px;line-height:1.55;color:#D5DCEA}
+.ev-det .ev-exp li b{font:500 16px var(--num);color:var(--ink);white-space:nowrap}
+.ev-myth{margin-top:8px;padding:22px 20px;border-color:rgba(var(--blue-rgb),.42)!important}
+.ev-myth h3{margin-top:10px;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.ev-myth p:last-child{margin-top:8px;color:#D5DCEA;font-size:14.5px;line-height:1.6}
+.ev-myth p b{font:700 1em var(--sans);color:var(--ink)}
+.ev-act{margin-top:20px}
+.ev-act .btn{width:100%;gap:8px;color:#06101F}
+.ev-act .btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* 가르치는 사람 */
+.ev-who{padding:22px 20px}
+h2.ev-who-h{margin-top:8px;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.36}
+.ev-who-s{margin-top:10px;color:#9FABBD;font-size:13px;line-height:1.55}
+.ev-who-s .pcd{display:none}
+
+/* 다음 걸음 */
+.ev-steps{display:grid;gap:10px;margin-top:20px}
+.ev-js[data-ev-who="c"] .ev-steps [data-ev-step="c"]{order:-1}
+.ev-js[data-ev-who="t"] .ev-steps [data-ev-step="c"]{display:none}
+.ev .giant{min-height:0;padding-block:44px 0}
+.ev-step{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:18px 20px}
+.ev-step .k{grid-column:1;color:var(--sub);font-size:13px;line-height:1.5}
+.ev-step b{grid-column:1;margin-top:2px;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:var(--ink)}
+.ev-step .m{grid-column:1;margin-top:5px;color:#C3CBD8;font-size:13.5px;line-height:1.5}
+.ev-step i{grid-column:2;grid-row:1 / span 3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(var(--ink-rgb),.08);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.22);color:var(--ink);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.ev-step i svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ev-steps li:first-child .ev-step i,.ev-js[data-ev-who="c"] .ev-steps [data-ev-step="c"] .ev-step i{background:var(--blue);color:#06101F;box-shadow:none}
+.ev-js[data-ev-who="c"] .ev-steps [data-ev-step="a"] .ev-step i{background:rgba(var(--ink-rgb),.08);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.22);color:var(--ink)}
+.ev-step:active i{transform:translateX(4px)}
+
+/* 크게 보기 */
+.ev-zoom{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 16px 20px;background:#050912}
+.ev-zoom img{max-width:100%;max-height:calc(100dvh - 190px);width:auto;height:auto;border-radius:12px;box-shadow:0 0 0 1px rgba(var(--ink-rgb),.16)}
+.ev-zoom p{max-width:30em;text-align:center;font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.ev-zoom p small{display:block;margin-top:8px;font-size:12.5px;font-weight:400;color:#9FABBD}
+.ev-zoom p a{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+.ev-zoom button{position:absolute;right:12px;top:10px;min-width:64px;min-height:44px;border:0;border-radius:999px;background:rgba(var(--ink-rgb),.1);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+
+@media (max-width:374px){
+  .ev-pick button{font-size:14px}
+  .ev-idx b{font-size:19px}.ev-idx span{font-size:11.5px}
+  .ev-big{font-size:54px}
+}
+@media (min-width:721px){
+  .ev-sec{padding-top:112px}.ev-head{padding-top:56px}#ev-top{padding-top:32px}
+  .ev-head .wrap{text-align:center}.ev-k{justify-content:center;font-size:16px}
+  h1.ev-h1{font-size:clamp(40px,4.4vw,60px);line-height:1.16}
+  .ev-sub{font-size:19px}
+  .ev-pick{max-width:440px;margin:28px auto 0}.ev-pick button{min-height:50px;font-size:16px}
+  .ev-idx{max-width:760px;margin:16px auto 0;gap:12px}.ev-idx a{padding:18px 8px 16px}.ev-idx b{font-size:30px}.ev-idx b em{font-size:15px}.ev-idx span{font-size:14px}
+  h2.ev-h2{font-size:clamp(34px,3.6vw,48px)}
+  .ev-src{font-size:16px}
+  .ev-top{padding:44px 48px 32px}
+  .ev-top-m{grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+  .ev-mid{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px}.ev-mid .btn{width:auto;margin-top:0;padding-inline:28px}
+  .ev-lead{font-size:22px}.ev-big{font-size:104px}.ev-big em{font-size:32px}.ev-tail{font-size:30px}.ev-shot-n{font-size:14px}
+  .ev-by{font-size:16px}.ev-top-q p{font-size:18px}
+  .ev-also{grid-template-columns:1fr 1fr}
+  .ev-rail{padding-inline:max(var(--gut),calc((100vw - 1312px) / 2 + var(--gut)));scroll-padding-left:max(var(--gut),calc((100vw - 1312px) / 2 + var(--gut)))}
+  .ev-card{width:280px}
+  .ev-says{grid-template-columns:repeat(3,1fr);gap:16px}.ev-say{padding:28px}
+  .ev-wall{grid-template-columns:repeat(12,1fr);gap:8px}
+  .ev-js .ev-wall:not(.all){max-height:330px}
+  .ev-count{display:grid;grid-template-columns:auto 1fr;column-gap:48px;align-items:center;padding:40px 48px}
+  .ev-count-n{grid-row:1 / span 2;font-size:84px}.ev-count-t{margin-top:0;font-size:22px}
+  .ev-fold{grid-column:1 / -1}.ev-rules{grid-template-columns:1fr 1fr;gap:10px 40px}
+  .ev-facts{grid-template-columns:repeat(2,1fr);gap:16px}.ev-det .ev-facts.in{grid-template-columns:repeat(4,1fr);margin:4px 20px 20px}.ev-fact{padding:28px}.ev-fact>b{font-size:56px}.ev-fact h3{font-size:18px}.ev-base{font-size:13.5px}
+  .ev-det,.ev-myth{margin-top:16px}.ev-myth{padding:36px 40px}.ev-myth h3{font-size:24px}
+  .ev-act .btn{width:auto}
+  .ev-who{padding:40px 48px}h2.ev-who-h{font-size:32px}.ev-who-s{font-size:15px}.ev-who-s br.mo{display:none}.ev-who-s .pcd{display:inline}
+  .ev-steps{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.ev-step{padding:28px;height:100%}.ev-step b{font-size:24px}
+  .ev-step:hover i{transform:translateX(5px)}
+  .ev-ph:hover,.ev-shot:hover{box-shadow:0 0 0 1px var(--blue)}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <div class="bgfx" aria-hidden="true"><i class="glow"></i><i class="light"></i></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">허봇스</a>
-  <nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="wide" href="/free/">무료 자료</a><a class="me" href="/vod/">로그인</a></nav>
+  <nav aria-label="주 메뉴" class="gm"><a href="/trainer/">트레이너</a><a href="/center/">센터</a><div class="gm-d"><a href="/courses/" aria-haspopup="true">강의</a><div class="gm-p"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-d"><a href="/tools/" aria-haspopup="true">프로그램</a><div class="gm-p"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 플랜</b><span>센터 전체를 보는 도구 9개</span></a><a href="/atc/"><b>ATC 4주 챌린지</b><span>하루 과제 3개 · 4주 과정</span></a></div></div><div class="gm-d"><a href="/free/" aria-haspopup="true">무료 자료</a><div class="gm-p"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a><a class="me" href="/vod/">로그인</a></nav><div class="gm-m"><a class="me" href="/vod/">로그인</a><button type="button" class="gm-btn" aria-expanded="false" aria-controls="gm-sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg><span>메뉴</span></button></div>
 </div></header>
+<div id="gm-sheet" class="gm-sheet" hidden data-lenis-prevent><div class="gm-in"><div class="gm-two"><a href="/trainer/"><span>트레이너·필라테스 강사</span><b>트레이너</b></a><a href="/center/"><span>PT샵·헬스장·필라테스 대표</span><b>센터</b></a></div><div class="gm-flat"><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a></div><div class="gm-g"><a class="gm-t" href="/courses/">강의<em>트레이너·필라테스 강사 공통</em></a><div class="gm-s"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-g"><a class="gm-t" href="/tools/">프로그램</a><div class="gm-s"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 플랜</b><span>센터 전체를 보는 도구 9개</span></a><a href="/atc/"><b>ATC 4주 챌린지</b><span>하루 과제 3개 · 4주 과정</span></a></div></div><div class="gm-g"><a class="gm-t" href="/free/">무료 자료</a><div class="gm-s"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div></div></div><script>(function(){var b=document.querySelector(".gm-btn"),s=document.getElementById("gm-sheet");if(!b||!s)return;function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.querySelector("span").textContent=o?"닫기":"메뉴";s.hidden=!o;document.documentElement.classList.toggle("gm-open",o);}b.addEventListener("click",function(){set(b.getAttribute("aria-expanded")!=="true")});s.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});try{var p=location.pathname.replace(/index\.html$/,"");document.querySelectorAll("nav.gm>a,nav.gm>.gm-d>a").forEach(function(a){var u=a.getAttribute("href");if(u!=="/"&&p.indexOf(u)===0)a.setAttribute("aria-current","page")});if(localStorage.getItem("hb-auth"))document.querySelectorAll("a.me,a.gm-me").forEach(function(a){a.textContent="마이 페이지";a.href="/my/"})}catch(e){}})();</script>
 
-<main id="main">
-<section class="blk" id="pf-head" data-glow="r" data-tone="ink"><div class="wrap">
-  <p class="gain rv">전국 28,200곳 · 직접 수집 · 같은 잣대</p>
-  <h1 class="rv">어디를 고치면<br> <span class="blue">회원이 늘어나는지</span> 찾았습니다</h1>
-  <p class="sub rv">흔한 조언을 전국 28,200곳에 대고 하나씩 검증했습니다. 걸러 내고 남은 것만 「할 것」에 올립니다.</p>
-</div></section>
-
-<section class="blk" id="pf-facts" data-glow="l" data-tone="deep"><div class="wrap">
-  <p class="gain rv">검증 · 네이버 플레이스 공개 정보</p>
-  <h2 class="rv">대부분이 멈춰 있는 곳</h2>
-  <div class="pf-grid">
-    <article class="card glass rv pf-fact"><p class="pf-n numf">60<em>%</em></p><p class="small">전국 10곳 중 6곳</p><h3>최근 30일 안에 새 리뷰가 한 건도 없던 곳</h3><p>전체로 보면 네 곳 중 한 곳은 반년 넘게 멈춰 있습니다.</p></article>
-    <article class="card glass rv pf-fact"><p class="pf-n numf">19.7<em>%</em></p><p class="small">밖에 쓴 글이 있는 27,139곳 중 5,349곳</p><h3>선생님이 한 편이라도 직접 글을 쓰는 센터</h3><p>이 5,349곳은 방문자 리뷰가 나머지의 2.3배였습니다. 누가 쓰느냐가 갈림길이었습니다.</p></article>
-    <article class="card glass rv pf-fact"><p class="pf-n numf">36<em>%</em></p><p class="small">전국 28,200곳 중 10,235곳</p><h3>리뷰에 답글을 한 번도 달지 않은 센터</h3><p>답글을 다는 곳도 열 건 중 세 건에만 답니다.</p></article>
-    <article class="card glass rv pf-fact"><p class="pf-n numf">50<em>%</em></p><p class="small">전국 28,200곳 중 14,125곳</p><h3>「찾아오는 길」이 비어 있습니다</h3><p>가격을 안 적어 둔 곳도 46%였습니다.</p></article>
-    <article class="card glass rv pf-fact"><p class="pf-n numf">8<em>칸</em></p><p class="small">플레이스 세팅 10칸 중 채운 칸 중앙값</p><h3>플레이스 세팅 중 두 칸은 그냥 비어 있습니다</h3><p>넷 중 하나는 절반도 못 채웠습니다. 채우는 데 드는 돈은 0원입니다.</p></article>
-    <article class="card glass rv pf-fact"><p class="pf-n numf">34<em>%</em></p><p class="small">체험단·기자단 글쓴이 중</p><h3>블로그 글을 한 번 쓰고 다시 안 씁니다</h3><p>한 번 쓰는 사람 열 명보다 계속 쓰는 사람 한 명이 셉니다.</p></article>
+<main id="main" class="ev" data-ev-who="t">
+<section class="ev-sec ev-head" id="ev-head" data-glow="r" data-tone="ink"><div class="wrap">
+  <p class="ev-k rv">먼저 해 본 선생님·센터가 직접 보내 주신 것</p>
+  <h1 class="rv ev-h1">같은 고민으로 시작한 분들의 <span class="nw">결과를 <span class="blue">화면 그대로</span></span></h1>
+  <p class="ev-sub rv">오프라인 세미나를 9기까지 열며 <span class="nw">받은 인스타 스토리 원본입니다.</span> <span class="nw">10기부터는 온라인 강의로 만납니다.</span></p>
+  <div class="ev-pick rv" role="group" aria-label="어느 쪽이신가요 — 고르면 맞는 자료부터 보여 드립니다">
+    <button type="button" class="on" data-ev-who="t" aria-pressed="true">트레이너·필라테스 강사</button>
+    <button type="button" data-ev-who="c" aria-pressed="false">센터 대표</button>
   </div>
-  <article class="card glass rv pf-myth">
-    <p class="lab">걸러 낸 조언</p>
+  <nav class="ev-idx rv" aria-label="이 화면에 있는 것">
+    <a class="glass" href="#ev-results"><b class="ev-w">결과 화면</b><span>보내 주신 그대로</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+    <a class="glass" href="#ev-voices"><b class="ev-w">후기</b><span>직접 쓰신 글</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+    <a class="glass" href="#ev-wall"><b class="ev-w">순위 캡처</b><span>지금도 계속</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+    <a class="glass" href="#ev-data"><b class="numf">28,200<em>곳</em></b><span>어떻게 셌나</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+  </nav>
+</div></section>
+<section class="ev-sec" id="ev-top" data-tone="ink"><div class="wrap">
+  <article class="glass ev-top rv" data-ev-for="t">
+    <div class="ev-top-m">
+      <div class="ev-top-t">
+        <p class="ev-q">블로그가 실제로 올라갔을까</p>
+        <p class="ev-lead">「강남구청역피티」 검색</p>
+        <p class="ev-big numf">1등~4등<em></em></p>
+        <p class="ev-tail">전부 내 블로그</p>
+        <p class="ev-by"><a href="https://www.instagram.com/padocoach/" target="_blank" rel="noopener">@padocoach</a></p>
+      </div>
+      <div class="ev-shotbox">
+        <a class="ev-z ev-shot" href="/img/result-13.webp" data-ev-zoom data-src="/img/result-13.webp" data-cap="「강남구청역피티」 1등부터 4등까지 전부 내 블로그" data-ig="padocoach"><img src="/img/result-13.webp" alt="@padocoach 님이 보내 주신 결과 화면" width="360" height="640" decoding="async"></a>
+        <p class="ev-shot-n"><span>위쪽 상자 글은 허봇스가 덧붙인 말, <span class="nw">안쪽이 보내 주신 화면</span></span><a class="ev-z ev-full" href="/img/result-13.webp" data-ev-zoom data-src="/img/result-13.webp" data-cap="「강남구청역피티」 1등부터 4등까지 전부 내 블로그" data-ig="padocoach">전체 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></a></p>
+      </div>
+    </div>
+    <ul class="ev-also" aria-label="같이 볼 결과"><li><a class="ev-z" href="/img/result-18.webp" data-ev-zoom data-src="/img/result-18.webp" data-cap="제주 영어교육도시 필라테스 1위 + 체험 문의 1건" data-ig="yeeun.12"><span class="ev-th"><img src="/img/result-18.webp" alt="" loading="lazy" width="72" height="128" decoding="async"></span><span class="ev-al"><b><span>제주 영어교육도시 필라테스 1위 + 체험 문의 1건</span></b><em>@yeeun.12 · 지난주 → 이번 주</em></span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></a></li><li><a class="ev-z" href="/img/result-01.webp" data-ev-zoom data-src="/img/result-01.webp" data-cap="한 달간 신규 문의 77건" data-ig="tz_h.i.t"><span class="ev-th"><img src="/img/result-01.webp" alt="" loading="lazy" width="72" height="128" decoding="async"></span><span class="ev-al"><b><span>한 달간 신규 문의 77건</span></b><em>@tz_h.i.t · 2026.6.10~7.10</em></span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></a></li></ul>
+    <p class="ev-note">개별 사례이며, 같은 결과를 보장하지 않습니다.</p>
+  </article>
+  <article class="glass ev-top rv" data-ev-for="c">
+    <div class="ev-top-m">
+      <div class="ev-top-t">
+        <p class="ev-q">동네 검색에서 실제로 올라갔을까</p>
+        <p class="ev-lead">플레이스 순위</p>
+        <p class="ev-big numf">1위<em></em></p>
+        <p class="ev-tail">딱 7일 만에</p>
+        <p class="ev-by"><a href="https://www.instagram.com/broad_minded94/" target="_blank" rel="noopener">@broad_minded94</a> · 7일</p>
+      </div>
+      <div class="ev-shotbox">
+        <a class="ev-z ev-shot" href="/img/result-10.webp" data-ev-zoom data-src="/img/result-10.webp" data-cap="플레이스 순위 1위 — 딱 7일 만에" data-ig="broad_minded94"><img src="/img/result-10.webp" alt="@broad_minded94 님이 보내 주신 결과 화면" width="360" height="640" decoding="async"></a>
+        <p class="ev-shot-n"><span>위쪽 상자 글은 허봇스가 덧붙인 말, <span class="nw">안쪽이 보내 주신 화면</span></span><a class="ev-z ev-full" href="/img/result-10.webp" data-ev-zoom data-src="/img/result-10.webp" data-cap="플레이스 순위 1위 — 딱 7일 만에" data-ig="broad_minded94">전체 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></a></p>
+      </div>
+    </div>
+    <blockquote class="ev-top-q"><p>초보도 알아듣기 쉽게 설명해주셔서 <b>4시간이 40분처럼</b> 느껴졌어요.. 대표님 덕분에 정말 많은 시간과 기회비용을 절약했습니다</p><footer><a href="https://www.instagram.com/broad_minded94/" target="_blank" rel="noopener">@broad_minded94</a> · 센터 세미나</footer></blockquote>
+    <ul class="ev-also" aria-label="같이 볼 결과"><li><a class="ev-z" href="/img/result-28.webp" data-ev-zoom data-src="/img/result-28.webp" data-cap="만수동 헬스장·PT·필라테스 핵심 검색어 플레이스 1위" data-ig="spaworldgym_yoon"><span class="ev-th"><img src="/img/result-28.webp" alt="" loading="lazy" width="72" height="128" decoding="async"></span><span class="ev-al"><b><span>만수동 헬스장·PT·필라테스 핵심 검색어 플레이스 1위</span></b><em>@spaworldgym_yoon</em></span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></a></li><li><a class="ev-z" href="/img/result-03.webp" data-ev-zoom data-src="/img/result-03.webp" data-cap="「포항pt」 플레이스 1위와 2위를 한 센터가" data-ig="park_coach_h.i.t"><span class="ev-th"><img src="/img/result-03.webp" alt="" loading="lazy" width="72" height="128" decoding="async"></span><span class="ev-al"><b><span>「포항pt」 플레이스 1위와 2위를 한 센터가</span></b><em>@park_coach_h.i.t · 2달</em></span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></a></li></ul>
+    <p class="ev-note">개별 사례이며, 같은 결과를 보장하지 않습니다.</p>
+  </article>
+</div></section>
+<section class="ev-sec" id="ev-results" data-glow="l" data-tone="deep">
+  <div class="wrap">
+    <h2 class="rv ev-h2">보내 주신 <span class="nw">결과 화면</span></h2>
+    <p class="ev-src rv">오프라인 세미나에서 먼저 해 본 선생님들이 인스타그램으로 직접 보내 주신 것 · <span class="nw">원문 그대로 · 개별 사례</span></p>
+    <p class="ev-hit rv">아이디가 <b>_h.i.t</b> 로 끝나는 분들은 <span class="nw">히트핏 한 센터의</span> <span class="nw">선생님·관리자입니다.</span> <span class="nw">허봇스 강의를 모두 듣고,</span> <span class="nw">1년 가까이 피드백을 받고 있는 수강생입니다.</span></p>
+    <div class="ev-tabs rv" role="group" aria-label="결과 종류 고르기">
+      <button type="button" class="on" data-ev-k="all" aria-pressed="true">전체</button>
+      <button type="button" data-ev-k="q" aria-pressed="false">문의·등록</button>
+      <button type="button" data-ev-k="b" aria-pressed="false">블로그 순위</button>
+      <button type="button" data-ev-k="p" aria-pressed="false">플레이스·리뷰</button>
+      <button type="button" data-ev-k="pl" aria-pressed="false">필라테스</button>
+    </div>
+  </div>
+  <ul class="ev-rail" id="ev-rail" tabindex="0" aria-label="보내 주신 결과 화면 — 옆으로 넘겨 봅니다">
+    <li class="ev-card" data-k="b" data-ot="0" data-oc="22"><a class="ev-z ev-ph" href="/img/result-24.webp" data-ev-zoom data-src="/img/result-24.webp" data-cap="하루 만에 하위권에서 4위로" data-ig="kimdongho_classic"><img src="/img/result-24.webp" alt="@kimdongho_classic 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>하루 만에 하위권에서 4위로</span></h3><p class="small"><a href="https://www.instagram.com/kimdongho_classic/" target="_blank" rel="noopener">@kimdongho_classic</a><em>하루</em></p></li>
+    <li class="ev-card" data-k="q" data-pl="1" data-ot="1" data-oc="24"><a class="ev-z ev-ph" href="/img/result-18.webp" data-ev-zoom data-src="/img/result-18.webp" data-cap="제주 영어교육도시 필라테스 1위 + 체험 문의 1건" data-ig="yeeun.12"><img src="/img/result-18.webp" alt="@yeeun.12 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>제주 영어교육도시 필라테스 1위 + 체험 문의 1건</span></h3><p class="small"><a href="https://www.instagram.com/yeeun.12/" target="_blank" rel="noopener">@yeeun.12</a><em>지난주 → 이번 주</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="2" data-oc="18"><a class="ev-z ev-ph" href="/img/result-22.webp" data-ev-zoom data-src="/img/result-22.webp" data-cap="목동재활pt 등 최근 글 3개가 전부 1·2위" data-ig="k_hyuntae_im"><img src="/img/result-22.webp" alt="@k_hyuntae_im 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>목동재활pt 등 최근 글 3개가 전부 1·2위</span></h3><p class="small"><a href="https://www.instagram.com/k_hyuntae_im/" target="_blank" rel="noopener">@k_hyuntae_im</a></p></li>
+    <li class="ev-card" data-k="q" data-ot="3" data-oc="15"><a class="ev-z ev-ph" href="/img/result-09.webp" data-ev-zoom data-src="/img/result-09.webp" data-cap="블로그를 보고 온 체험 회원이 30회 등록까지" data-ig="sohyeon_h.i.t"><img src="/img/result-09.webp" alt="@sohyeon_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>블로그를 보고 온 체험 회원이 30회 등록까지</span></h3><p class="small"><a href="https://www.instagram.com/sohyeon_h.i.t/" target="_blank" rel="noopener">@sohyeon_h.i.t</a></p></li>
+    <li class="ev-card" data-k="b" data-ot="4" data-oc="20"><a class="ev-z ev-ph" href="/img/result-19.webp" data-ev-zoom data-src="/img/result-19.webp" data-cap="3월에 쓴 9개 중 1위 3개 · 2위 3개" data-ig="ssam_movement"><img src="/img/result-19.webp" alt="@ssam_movement 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>3월에 쓴 9개 중 1위 3개</span><span>2위 3개</span></h3><p class="small"><a href="https://www.instagram.com/ssam_movement/" target="_blank" rel="noopener">@ssam_movement</a><em>2026년 3월</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="5" data-oc="23"><a class="ev-z ev-ph" href="/img/result-27.webp" data-ev-zoom data-src="/img/result-27.webp" data-cap="「대구중동pt」 블로그탭·인기글 1위" data-ig="tyrannoxaurus"><img src="/img/result-27.webp" alt="@tyrannoxaurus 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「대구중동pt」 블로그탭·인기글 1위</span></h3><p class="small"><a href="https://www.instagram.com/tyrannoxaurus/" target="_blank" rel="noopener">@tyrannoxaurus</a></p></li>
+    <li class="ev-card" data-k="b" data-ot="6" data-oc="17"><a class="ev-z ev-ph" href="/img/result-07.webp" data-ev-zoom data-src="/img/result-07.webp" data-cap="쓴 글 37개 중 35개가 4위 안 (94.5%)" data-ig="k_imtaeyeong"><img src="/img/result-07.webp" alt="@k_imtaeyeong 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>쓴 글 37개 중 35개가 4위 안 (94.5%)</span></h3><p class="small"><a href="https://www.instagram.com/k_imtaeyeong/" target="_blank" rel="noopener">@k_imtaeyeong</a></p></li>
+    <li class="ev-card" data-k="b" data-ot="7" data-oc="14"><a class="ev-z ev-ph" href="/img/result-23.webp" data-ev-zoom data-src="/img/result-23.webp" data-cap="「천안쌍용동피티」 1·2·3위" data-ig="grow_do_build"><img src="/img/result-23.webp" alt="@grow_do_build 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「천안쌍용동피티」 1·2·3위</span></h3><p class="small"><a href="https://www.instagram.com/grow_do_build/" target="_blank" rel="noopener">@grow_do_build</a></p></li>
+    <li class="ev-card" data-k="b" data-ot="8" data-oc="19"><a class="ev-z ev-ph" href="/img/result-17.webp" data-ev-zoom data-src="/img/result-17.webp" data-cap="교육 다음 날 쓴 첫 글이 인기글·블로그탭 1위" data-ig="sohyeon_h.i.t"><img src="/img/result-17.webp" alt="@sohyeon_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>교육 다음 날 쓴 첫 글이 인기글·블로그탭 1위</span></h3><p class="small"><a href="https://www.instagram.com/sohyeon_h.i.t/" target="_blank" rel="noopener">@sohyeon_h.i.t</a><em>교육 다음 날</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="9" data-oc="13"><a class="ev-z ev-ph" href="/img/result-26.webp" data-ev-zoom data-src="/img/result-26.webp" data-cap="이천피티 2위 · 이천터미널헬스장 1위 · 마장면헬스 1위" data-ig="next_jw"><img src="/img/result-26.webp" alt="@next_jw 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>이천피티 2위</span><span>이천터미널헬스장 1위</span><span>마장면헬스 1위</span></h3><p class="small"><a href="https://www.instagram.com/next_jw/" target="_blank" rel="noopener">@next_jw</a></p></li>
+    <li class="ev-card" data-k="b" data-ot="10" data-oc="21"><a class="ev-z ev-ph" href="/img/result-20.webp" data-ev-zoom data-src="/img/result-20.webp" data-cap="글 하나에 2~3시간 걸리던 것이 3시간에 10개" data-ig="ssam_movement"><img src="/img/result-20.webp" alt="@ssam_movement 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>글 하나에 2~3시간 걸리던 것이 3시간에 10개</span></h3><p class="small"><a href="https://www.instagram.com/ssam_movement/" target="_blank" rel="noopener">@ssam_movement</a><em>블로그 2달 차</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="11" data-oc="12"><a class="ev-z ev-ph" href="/img/result-08.webp" data-ev-zoom data-src="/img/result-08.webp" data-cap="글 35개 중 31개 상위 노출 · 평균 2.16위" data-ig="sheep.coach"><img src="/img/result-08.webp" alt="@sheep.coach 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>글 35개 중 31개 상위 노출</span><span>평균 2.16위</span></h3><p class="small"><a href="https://www.instagram.com/sheep.coach/" target="_blank" rel="noopener">@sheep.coach</a></p></li>
+    <li class="ev-card" data-k="q" data-ot="12" data-oc="11"><a class="ev-z ev-ph" href="/img/result-16.webp" data-ev-zoom data-src="/img/result-16.webp" data-cap="「포항여성pt」 1위 + 이번 주 체험 문의 2건" data-ig="sohyeon_h.i.t"><img src="/img/result-16.webp" alt="@sohyeon_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「포항여성pt」 1위 + 이번 주 체험 문의 2건</span></h3><p class="small"><a href="https://www.instagram.com/sohyeon_h.i.t/" target="_blank" rel="noopener">@sohyeon_h.i.t</a><em>이번 주</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="13" data-oc="10"><a class="ev-z ev-ph" href="/img/result-04.webp" data-ev-zoom data-src="/img/result-04.webp" data-cap="김포 12개 검색어 전부 상위 노출 (1위 8개)" data-ig="sheep.coach"><img src="/img/result-04.webp" alt="@sheep.coach 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>김포 12개 검색어 전부 상위 노출 (1위 8개)</span></h3><p class="small"><a href="https://www.instagram.com/sheep.coach/" target="_blank" rel="noopener">@sheep.coach</a><em>교육 다음 날부터</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="14" data-oc="9"><a class="ev-z ev-ph" href="/img/result-21.webp" data-ev-zoom data-src="/img/result-21.webp" data-cap="하단·사하구 4개 검색어 전부 1위, 2~3주 유지" data-ig="blossom_start.t"><img src="/img/result-21.webp" alt="@blossom_start.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>하단·사하구 4개 검색어 전부 1위, 2~3주 유지</span></h3><p class="small"><a href="https://www.instagram.com/blossom_start.t/" target="_blank" rel="noopener">@blossom_start.t</a><em>2~3주</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="15" data-oc="6"><a class="ev-z ev-ph" href="/img/result-25.webp" data-ev-zoom data-src="/img/result-25.webp" data-cap="「정발산pt」 인기글 1페이지 전부 진입" data-ig="develop_rokssaem"><img src="/img/result-25.webp" alt="@develop_rokssaem 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「정발산pt」 인기글 1페이지 전부 진입</span></h3><p class="small"><a href="https://www.instagram.com/develop_rokssaem/" target="_blank" rel="noopener">@develop_rokssaem</a></p></li>
+    <li class="ev-card" data-k="b" data-ot="16" data-oc="7"><a class="ev-z ev-ph" href="/img/result-15.webp" data-ev-zoom data-src="/img/result-15.webp" data-cap="서울역·시청역 10개 검색어에서 상위권" data-ig="workout.bang"><img src="/img/result-15.webp" alt="@workout.bang 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>서울역·시청역 10개 검색어에서 상위권</span></h3><p class="small"><a href="https://www.instagram.com/workout.bang/" target="_blank" rel="noopener">@workout.bang</a><em>올해</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="17" data-oc="2"><a class="ev-z ev-ph" href="/img/result-14.webp" data-ev-zoom data-src="/img/result-14.webp" data-cap="「회현역헬스장」 1위부터 5위까지 팀으로 장악" data-ig="workout.bang"><img src="/img/result-14.webp" alt="@workout.bang 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「회현역헬스장」 1위부터 5위까지 팀으로 장악</span></h3><p class="small"><a href="https://www.instagram.com/workout.bang/" target="_blank" rel="noopener">@workout.bang</a></p></li>
+    <li class="ev-card" data-k="q" data-ot="18" data-oc="5"><a class="ev-z ev-ph" href="/img/result-11.webp" data-ev-zoom data-src="/img/result-11.webp" data-cap="신당역pt 블로그 3~4위 점령 · 플레이스 1위 · 신규 유입 4.5배" data-ig="k_imtaeyeong"><img src="/img/result-11.webp" alt="@k_imtaeyeong 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>신당역pt 블로그 3~4위 점령</span><span>플레이스 1위</span><span>신규 유입 4.5배</span></h3><p class="small"><a href="https://www.instagram.com/k_imtaeyeong/" target="_blank" rel="noopener">@k_imtaeyeong</a></p></li>
+    <li class="ev-card" data-k="q" data-ot="19" data-oc="4"><a class="ev-z ev-ph" href="/img/result-06.webp" data-ev-zoom data-src="/img/result-06.webp" data-cap="센터 블로그 유입 94회 → 436회" data-ig="k_imtaeyeong"><img src="/img/result-06.webp" alt="@k_imtaeyeong 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>센터 블로그 유입 94회 → 436회</span></h3><p class="small"><a href="https://www.instagram.com/k_imtaeyeong/" target="_blank" rel="noopener">@k_imtaeyeong</a><em>주말 빼고 19일</em></p></li>
+    <li class="ev-card" data-k="q" data-ot="20" data-oc="3"><a class="ev-z ev-ph" href="/img/result-12.webp" data-ev-zoom data-src="/img/result-12.webp" data-cap="단가 올린 지 12일, 신규 예약 8명 · 저녁 수업 마감" data-ig="shoulder_hak"><img src="/img/result-12.webp" alt="@shoulder_hak 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>단가 올린 지 12일, 신규 예약 8명</span><span>저녁 수업 마감</span></h3><p class="small"><a href="https://www.instagram.com/shoulder_hak/" target="_blank" rel="noopener">@shoulder_hak</a><em>12일</em></p></li>
+    <li class="ev-card" data-k="p" data-ot="21" data-oc="1"><a class="ev-z ev-ph" href="/img/result-05.webp" data-ev-zoom data-src="/img/result-05.webp" data-cap="블로그 리뷰 209개 — 업체·기자단 없이" data-ig="shoulder_hak"><img src="/img/result-05.webp" alt="@shoulder_hak 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>블로그 리뷰 209개</span><span>업체·기자단 없이</span></h3><p class="small"><a href="https://www.instagram.com/shoulder_hak/" target="_blank" rel="noopener">@shoulder_hak</a><em>7개월</em></p></li>
+    <li class="ev-card" data-k="p" data-ot="22" data-oc="0"><a class="ev-z ev-ph" href="/img/result-02.webp" data-ev-zoom data-src="/img/result-02.webp" data-cap="광교 3개 검색어가 23위→6위 · 7위→3위 · 13위→4위" data-ig="godjuuuuu_haise"><img src="/img/result-02.webp" alt="@godjuuuuu_haise 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>광교 3개 검색어가 23위→6위</span><span>7위→3위</span><span>13위→4위</span></h3><p class="small"><a href="https://www.instagram.com/godjuuuuu_haise/" target="_blank" rel="noopener">@godjuuuuu_haise</a><em>3개월</em></p></li>
+    <li class="ev-card" data-k="p" data-ot="23" data-oc="25"><a class="ev-z ev-ph" href="/img/result-03.webp" data-ev-zoom data-src="/img/result-03.webp" data-cap="「포항pt」 플레이스 1위와 2위를 한 센터가" data-ig="park_coach_h.i.t"><img src="/img/result-03.webp" alt="@park_coach_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「포항pt」 플레이스 1위와 2위를 한 센터가</span></h3><p class="small"><a href="https://www.instagram.com/park_coach_h.i.t/" target="_blank" rel="noopener">@park_coach_h.i.t</a><em>2달</em></p></li>
+    <li class="ev-card" data-k="p" data-pl="1" data-ot="24" data-oc="26"><a class="ev-z ev-ph" href="/img/result-28.webp" data-ev-zoom data-src="/img/result-28.webp" data-cap="만수동 헬스장·PT·필라테스 핵심 검색어 플레이스 1위" data-ig="spaworldgym_yoon"><img src="/img/result-28.webp" alt="@spaworldgym_yoon 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>만수동 헬스장·PT·필라테스 핵심 검색어 플레이스 1위</span></h3><p class="small"><a href="https://www.instagram.com/spaworldgym_yoon/" target="_blank" rel="noopener">@spaworldgym_yoon</a></p></li>
+    <li class="ev-card" data-k="p" data-ot="25" data-oc="27"><a class="ev-z ev-ph" href="/img/result-10.webp" data-ev-zoom data-src="/img/result-10.webp" data-cap="플레이스 순위 1위 — 딱 7일 만에" data-ig="broad_minded94"><img src="/img/result-10.webp" alt="@broad_minded94 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>플레이스 순위 1위</span><span>딱 7일 만에</span></h3><p class="small"><a href="https://www.instagram.com/broad_minded94/" target="_blank" rel="noopener">@broad_minded94</a><em>7일</em></p></li>
+    <li class="ev-card" data-k="q" data-ot="26" data-oc="8"><a class="ev-z ev-ph" href="/img/result-01.webp" data-ev-zoom data-src="/img/result-01.webp" data-cap="한 달간 신규 문의 77건" data-ig="tz_h.i.t"><img src="/img/result-01.webp" alt="@tz_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>한 달간 신규 문의 77건</span></h3><p class="small"><a href="https://www.instagram.com/tz_h.i.t/" target="_blank" rel="noopener">@tz_h.i.t</a><em>2026.6.10~7.10</em></p></li>
+    <li class="ev-card" data-k="b" data-ot="27" data-oc="16"><a class="ev-z ev-ph" href="/img/result-13.webp" data-ev-zoom data-src="/img/result-13.webp" data-cap="「강남구청역피티」 1등부터 4등까지 전부 내 블로그" data-ig="padocoach"><img src="/img/result-13.webp" alt="@padocoach 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640" decoding="async"></a><h3><span>「강남구청역피티」 1등부터 4등까지 전부 내 블로그</span></h3><p class="small"><a href="https://www.instagram.com/padocoach/" target="_blank" rel="noopener">@padocoach</a></p></li>
+  </ul>
+  <div class="wrap"><p class="ev-hint"><b class="numf" id="ev-cnt" aria-hidden="true">1 / 28</b><span>옆으로 넘겨 보세요 · 사진을 누르면 전체가 보입니다</span></p>
+    <div class="ev-mid" data-ev-for="t"><p><b>4T 트레이너 마케팅</b><span>VOD 강의 43편</span></p><a class="btn btn-main" href="/courses/marketing/">같은 내용, 첫 2편은 무료로 봅니다 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    <div class="ev-mid" data-ev-for="c"><p><b>센터 진단 카드 12장 안팎</b><span>하루 안에 메일로 · 연락하지 않습니다</span></p><a class="btn btn-main" href="/center/#c5">우리 센터 숫자부터 무료로 받아 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+  </div>
+</section>
+<section class="ev-sec" id="ev-voices" data-glow="r" data-tone="ink"><div class="wrap">
+  <h2 class="rv ev-h2">들은 분들이 <span class="nw">직접 쓴 후기</span></h2>
+  <p class="ev-src rv">직접 올려 주신 후기<br><span class="nw">인스타그램에 남겨 주신 글을</span> <span class="nw">고치지 않고 옮겼습니다</span></p>
+  <ul class="ev-says" id="ev-says">
+    <li class="glass ev-say" data-ev-side="t" data-o="0"><blockquote>하나부터 열까지 ‘하는 방법’을 너무 쉽게 알려주시니 <b>안 할 수가 없을 정도</b>입니다.. 강추하는 강의</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-12.webp" data-ev-zoom data-src="/img/review-12.webp" data-cap="하나부터 열까지 ‘하는 방법’을 너무 쉽게 알려주시니 안 할 수가 없을 정도입니다.. 강추하는 강의" data-ig="pila_jay"><img src="/img/review-12.webp" alt="@pila_jay 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/pila_jay/" target="_blank" rel="noopener">@pila_jay</a></b><em>트레이너 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="t" data-o="1"><blockquote>프리랜서 트레이너라 마케팅을 어떻게 해야 할지 고민이 많던 중… <b>갈 곳을 딱! 정해준 세미나</b></blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-03.webp" data-ev-zoom data-src="/img/review-03.webp" data-cap="프리랜서 트레이너라 마케팅을 어떻게 해야 할지 고민이 많던 중… 갈 곳을 딱! 정해준 세미나" data-ig="woo_h.i.t"><img src="/img/review-03.webp" alt="@woo_h.i.t 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/woo_h.i.t/" target="_blank" rel="noopener">@woo_h.i.t</a></b><em>트레이너 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="t" data-o="2"><blockquote>혼자 삽질 그만하고 모르면 배우자라는 마인드로 세미나 듣고 오니 <b>로직과 틀이 있고</b> 때려 맞추는 형식이 아니었다</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-06.webp" data-ev-zoom data-src="/img/review-06.webp" data-cap="혼자 삽질 그만하고 모르면 배우자라는 마인드로 세미나 듣고 오니 로직과 틀이 있고 때려 맞추는 형식이 아니었다" data-ig="css_gym"><img src="/img/review-06.webp" alt="@css_gym 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/css_gym/" target="_blank" rel="noopener">@css_gym</a></b><em>트레이너 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="t" data-o="3"><blockquote>일단 하라는 대로 실행했고 그 과정에서 <b>분명한 성과도 경험했습니다</b></blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-08.webp" data-ev-zoom data-src="/img/review-08.webp" data-cap="일단 하라는 대로 실행했고 그 과정에서 분명한 성과도 경험했습니다" data-ig="ch_h.i.t"><img src="/img/review-08.webp" alt="@ch_h.i.t 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/ch_h.i.t/" target="_blank" rel="noopener">@ch_h.i.t</a></b><em>트레이너 · 재수강</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="t" data-o="4"><blockquote>왜 성공했는지 모르고 다시 인스타를 파고 블로그를 해도 아무런 변화가 없었죠. 덕분에 <b>왜 안됐는지 어떻게 해야하는지</b> 많이 배웠습니다</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-10.webp" data-ev-zoom data-src="/img/review-10.webp" data-cap="왜 성공했는지 모르고 다시 인스타를 파고 블로그를 해도 아무런 변화가 없었죠. 덕분에 왜 안됐는지 어떻게 해야하는지 많이 배웠습니다" data-ig="wonsun2_"><img src="/img/review-10.webp" alt="@wonsun2_ 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/wonsun2_/" target="_blank" rel="noopener">@wonsun2_</a></b><em>트레이너 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="0"><blockquote>센터운영자 강의때도 듣고서 아직도 부족하지만 <b>순위가 많이 오르고 그로인해 신규회원이 많이 늘어남</b>으로써 …</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-05.webp" data-ev-zoom data-src="/img/review-05.webp" data-cap="센터운영자 강의때도 듣고서 아직도 부족하지만 순위가 많이 오르고 그로인해 신규회원이 많이 늘어남으로써 …" data-ig="ji_hyun_1202"><img src="/img/review-05.webp" alt="@ji_hyun_1202 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/ji_hyun_1202/" target="_blank" rel="noopener">@ji_hyun_1202</a></b><em>필라테스 센터 운영</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="1"><blockquote>블로그를 업체에 몇백만 원을 주고 배워보기도 하고 … 이번 교육은 “왜 이렇게 해야 <span class="nw">하는지”에</span> 대한 <b>명확한 이유와 근거</b>를 설명해주는 교육이었습니다.</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-02.webp" data-ev-zoom data-src="/img/review-02.webp" data-cap="블로그를 업체에 몇백만 원을 주고 배워보기도 하고 … 이번 교육은 “왜 이렇게 해야 하는지”에 대한 명확한 이유와 근거를 설명해주는 교육이었습니다." data-ig="jknife_life"><img src="/img/review-02.webp" alt="@jknife_life 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/jknife_life/" target="_blank" rel="noopener">@jknife_life</a></b><em>센터 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="2"><blockquote>그동안 막연하게 생각만 했던 <b>마케팅의 방향이 조금 더 또렷해졌고</b></blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-11.webp" data-ev-zoom data-src="/img/review-11.webp" data-cap="그동안 막연하게 생각만 했던 마케팅의 방향이 조금 더 또렷해졌고" data-ig="mediel_pilates"><img src="/img/review-11.webp" alt="@mediel_pilates 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/mediel_pilates/" target="_blank" rel="noopener">@mediel_pilates</a></b><em>필라테스 센터 대표</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="3"><blockquote>트레이너 강의 4번, 대표자 강의 5번 <b>총 9번 들은 강의</b>. 곧 10번 듣게 될 강의. 이것이 바로 최고의 강의후기</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-01.webp" data-ev-zoom data-src="/img/review-01.webp" data-cap="트레이너 강의 4번, 대표자 강의 5번 총 9번 들은 강의. 곧 10번 듣게 될 강의. 이것이 바로 최고의 강의후기" data-ig="park_coach_h.i.t"><img src="/img/review-01.webp" alt="@park_coach_h.i.t 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/park_coach_h.i.t/" target="_blank" rel="noopener">@park_coach_h.i.t</a></b><em>센터 대표 · 재수강</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="4"><blockquote>센터가 나아가야 할 길과 앞으로 해나가야 할 것들, 그리고 바꾸어야 할 것들이 <b>가닥이 잡히고 명확해지는 시간</b>이었습니다.</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-09.webp" data-ev-zoom data-src="/img/review-09.webp" data-cap="센터가 나아가야 할 길과 앞으로 해나가야 할 것들, 그리고 바꾸어야 할 것들이 가닥이 잡히고 명확해지는 시간이었습니다." data-ig="rryuburi"><img src="/img/review-09.webp" alt="@rryuburi 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/rryuburi/" target="_blank" rel="noopener">@rryuburi</a></b><em>PT 센터 인수 대표</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="5"><blockquote>알려주시는 모든 내용들은 대표님이 <b>직접 모두 해본 후 근거 있는 결과값</b>들을 알려주시니 더 이해가 빠르고 명확해서 너무 좋음</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-04.webp" data-ev-zoom data-src="/img/review-04.webp" data-cap="알려주시는 모든 내용들은 대표님이 직접 모두 해본 후 근거 있는 결과값들을 알려주시니 더 이해가 빠르고 명확해서 너무 좋음" data-ig="seonnn_keyver"><img src="/img/review-04.webp" alt="@seonnn_keyver 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/seonnn_keyver/" target="_blank" rel="noopener">@seonnn_keyver</a></b><em>센터 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="6"><blockquote>초보도 알아듣기 쉽게 설명해주셔서 <b>4시간이 40분처럼</b> 느껴졌어요.. 대표님 덕분에 정말 많은 시간과 기회비용을 절약했습니다</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-07.webp" data-ev-zoom data-src="/img/review-07.webp" data-cap="초보도 알아듣기 쉽게 설명해주셔서 4시간이 40분처럼 느껴졌어요.. 대표님 덕분에 정말 많은 시간과 기회비용을 절약했습니다" data-ig="broad_minded94"><img src="/img/review-07.webp" alt="@broad_minded94 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/broad_minded94/" target="_blank" rel="noopener">@broad_minded94</a></b><em>센터 세미나</em></span></p></li>
+    <li class="glass ev-say" data-ev-side="c" data-o="7"><blockquote>빈말은 잘 못 하는 성격인데, <b>진짜 강추</b>.</blockquote><p class="ev-say-by"><a class="ev-z ev-mini" href="/img/review-13.webp" data-ev-zoom data-src="/img/review-13.webp" data-cap="빈말은 잘 못 하는 성격인데, 진짜 강추." data-ig="korean_kaori"><img src="/img/review-13.webp" alt="@korean_kaori 님이 인스타그램에 올린 후기 원본" loading="lazy" width="72" height="128" decoding="async"></a><span><b><a href="https://www.instagram.com/korean_kaori/" target="_blank" rel="noopener">@korean_kaori</a></b><em>센터 오픈 준비</em></span></p></li>
+  </ul>
+  <p class="ev-more"><button type="button" class="btn btn-sub" id="ev-says-more" hidden>나머지 10건 더 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><a class="ev-link" href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">후기 전체 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+</div></section>
+<section class="ev-sec" id="ev-wall" data-glow="c" data-tone="deep"><div class="wrap">
+  <h2 class="rv ev-h2">이 밖에도 <span class="nw">계속 옵니다</span></h2>
+  <p class="ev-src rv">보내 주신 순위 캡처</p>
+  <div class="ev-wall" id="ev-wallbox" role="group" aria-label="보내 주신 순위 캡처">
+<img src="/img/shot-01.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-02.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-03.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-04.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-05.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-06.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-07.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-08.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-09.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-10.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-11.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-12.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-13.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-14.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-15.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-16.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-17.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-18.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-19.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-20.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-21.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-22.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-23.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-24.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-25.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-26.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-27.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-28.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-29.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-30.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-31.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-32.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-33.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-34.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-35.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-36.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-37.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-38.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-39.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-40.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-41.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-42.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-43.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-44.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-45.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-46.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-47.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-48.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-49.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-50.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-51.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-52.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-53.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-54.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-55.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-56.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-57.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-58.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-59.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-60.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-61.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-62.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-63.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-64.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-65.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-66.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-67.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-68.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-69.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-70.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-71.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-72.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-73.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-74.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-75.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-76.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-77.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-78.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-79.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-80.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-81.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-82.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-83.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-84.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-85.webp" alt="" loading="lazy" width="150" height="267" decoding="async"><img src="/img/shot-86.webp" alt="" loading="lazy" width="150" height="267" decoding="async">
+  </div>
+  <p class="ev-more"><button type="button" class="btn btn-sub" id="ev-wall-more" hidden>전부 펼치기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><a class="ev-link" href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">인스타그램에서 전부 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+</div></section>
+<section class="ev-sec" id="ev-data" data-glow="l" data-tone="black"><div class="wrap">
+  <h2 class="rv ev-h2">저희 숫자는 <span class="nw">이렇게 셌습니다</span></h2>
+  <div class="glass ev-count rv">
+    <p class="ev-count-n numf">28,200<em>곳</em></p>
+    <p class="ev-count-t">전국 헬스장·PT샵·필라테스를 <span class="nw">한 곳씩 직접 셌습니다</span></p>
+    <p class="ev-live"><i aria-hidden="true"></i>지금도 매달 3,000곳을 다시 재는 중</p>
+    <details class="ev-fold">
+      <summary>세는 기준 다섯 가지 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+      <ul class="ev-rules">
+        <li>네이버 플레이스 공개 정보를 같은 잣대로</li>
+        <li>공개된 플레이스 정보만 봅니다. <span class="nw">매출·회원 정보는 보지 않습니다.</span></li>
+        <li>글 비교는 밖에 쓴 글이 하나라도 있는 <span class="nw">27,139곳 기준</span></li>
+        <li>글이 없는 1,061곳은 <span class="nw">비교에서 뺐습니다</span></li>
+        <li>원인이라고 단정하지는 않습니다</li>
+      </ul>
+    </details>
+  </div>
+  <h3 class="ev-h3 rv"><span class="nw">그렇게 재 보니,</span> <span class="nw">대부분이 멈춰 있는 곳</span></h3>
+  <ul class="ev-facts">
+      <li class="glass ev-fact"><b class="numf">60<em>%</em></b><h3>최근 30일 안에 새 리뷰가 한 건도 없던 곳</h3><p class="ev-base">전국 10곳 중 6곳</p></li>
+      <li class="glass ev-fact"><b class="numf">19.7<em>%</em></b><h3>선생님이 한 편이라도 직접 글을 쓰는 센터</h3><p class="ev-base">밖에 쓴 글이 있는 27,139곳 중 5,349곳</p></li>
+  </ul>
+  <details class="glass ev-det">
+    <summary>나머지 네 가지와 한 줄 설명 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <ul class="ev-facts in">
+      <li class="glass ev-fact"><b class="numf">36<em>%</em></b><h3>리뷰에 답글을 한 번도 달지 않은 센터</h3><p class="ev-base">전국 28,200곳 중 10,235곳</p></li>
+      <li class="glass ev-fact"><b class="numf">50<em>%</em></b><h3><span class="nw">「찾아오는 길」이</span> 비어 있습니다</h3><p class="ev-base">전국 28,200곳 중 14,125곳</p></li>
+      <li class="glass ev-fact"><b class="numf">8<em>칸</em></b><h3>플레이스 세팅 중 두 칸은 그냥 비어 있습니다</h3><p class="ev-base">플레이스 세팅 10칸 중 채운 칸 중앙값</p></li>
+      <li class="glass ev-fact"><b class="numf">34<em>%</em></b><h3>블로그 글을 한 번 쓰고 다시 안 씁니다</h3><p class="ev-base">체험단·기자단 글쓴이 중</p></li>
+    </ul>
+    <ul class="ev-exp">
+        <li><b class="numf">60%</b><span>전체로 보면 네 곳 중 한 곳은 반년 넘게 멈춰 있습니다.</span></li>
+        <li><b class="numf">19.7%</b><span>이 5,349곳은 방문자 리뷰가 나머지의 2.3배였습니다. 누가 쓰느냐가 갈림길이었습니다.</span></li>
+        <li><b class="numf">36%</b><span>답글을 다는 곳도 열 건 중 세 건에만 답니다.</span></li>
+        <li><b class="numf">50%</b><span>가격을 안 적어 둔 곳도 46%였습니다.</span></li>
+        <li><b class="numf">8칸</b><span>넷 중 하나는 절반도 못 채웠습니다. 채우는 데 드는 돈은 0원입니다.</span></li>
+        <li><b class="numf">34%</b><span>한 번 쓰는 사람 열 명보다 계속 쓰는 사람 한 명이 셉니다.</span></li>
+    </ul>
+  </details>
+  <article class="glass ev-myth rv">
+    <p class="ev-q">걸러 낸 조언</p>
     <h3>「리뷰 균형을 맞추면 순위가 오른다」 — 사실상 관계 없음</h3>
     <p>순위 차이 100 중 이 조언이 설명하는 것은 <b class="numf">0.2</b>였습니다. 이런 조언은 저희가 먼저 뺐습니다.</p>
   </article>
-  <div class="act rv"><a class="btn btn-main" href="/trainer/#t-check">내 숫자는 어디쯤인지 30초로 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-sub" href="/center/check/">센터 진단 카드 받기</a></div>
+  <div class="ev-act rv"><a class="btn btn-main" href="/free/#check">내 숫자는 어디쯤인지 30초로 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 </div></section>
-
-<section class="blk" id="pf-results" data-glow="c" data-tone="black"><div class="wrap">
-  <p class="gain rv">인스타그램으로 직접 보내 주신 것 · 개별 사례</p>
-  <h2 class="rv">먼저 해 본 분들의 결과</h2>
-  <p class="small rv" style="margin-top:var(--s2)">사진을 누르면 보내 주신 분의 계정으로 갑니다</p>
-  <div class="pf-shots">
-    <figure class="pf-shot rv"><a href="https://www.instagram.com/park_coach_h.i.t/" target="_blank" rel="noopener"><img src="/n/img/result-03.jpg" alt="@park_coach_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640"></a><figcaption><h3>「포항pt」 플레이스 1위와 2위를 한 센터가</h3><p class="small"><a href="https://www.instagram.com/park_coach_h.i.t/" target="_blank" rel="noopener">@park_coach_h.i.t</a> · 2달</p></figcaption></figure>
-    <figure class="pf-shot rv"><a href="https://www.instagram.com/broad_minded94/" target="_blank" rel="noopener"><img src="/n/img/result-10.jpg" alt="@broad_minded94 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640"></a><figcaption><h3>플레이스 순위 1위 — 딱 7일 만에</h3><p class="small"><a href="https://www.instagram.com/broad_minded94/" target="_blank" rel="noopener">@broad_minded94</a> · 7일</p></figcaption></figure>
-    <figure class="pf-shot rv"><a href="https://www.instagram.com/godjuuuuu_haise/" target="_blank" rel="noopener"><img src="/n/img/result-02.jpg" alt="@godjuuuuu_haise 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640"></a><figcaption><h3>광교 3개 검색어가 23위→6위 · 7위→3위 · 13위→4위</h3><p class="small"><a href="https://www.instagram.com/godjuuuuu_haise/" target="_blank" rel="noopener">@godjuuuuu_haise</a> · 3개월</p></figcaption></figure>
-    <figure class="pf-shot rv"><a href="https://www.instagram.com/sheep.coach/" target="_blank" rel="noopener"><img src="/n/img/result-04.jpg" alt="@sheep.coach 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640"></a><figcaption><h3>김포 12개 검색어 전부 상위 노출 (1위 8개)</h3><p class="small"><a href="https://www.instagram.com/sheep.coach/" target="_blank" rel="noopener">@sheep.coach</a> · 교육 다음 날부터</p></figcaption></figure>
-    <figure class="pf-shot rv"><a href="https://www.instagram.com/shoulder_hak/" target="_blank" rel="noopener"><img src="/n/img/result-05.jpg" alt="@shoulder_hak 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640"></a><figcaption><h3>블로그 리뷰 209개 — 업체·기자단 없이</h3><p class="small"><a href="https://www.instagram.com/shoulder_hak/" target="_blank" rel="noopener">@shoulder_hak</a> · 7개월</p></figcaption></figure>
-    <figure class="pf-shot rv"><a href="https://www.instagram.com/tz_h.i.t/" target="_blank" rel="noopener"><img src="/n/img/result-01.jpg" alt="@tz_h.i.t 님이 보내 주신 결과 화면" loading="lazy" width="360" height="640"></a><figcaption><h3>한 달간 신규 문의 77건</h3><p class="small"><a href="https://www.instagram.com/tz_h.i.t/" target="_blank" rel="noopener">@tz_h.i.t</a> · 2026.6.10~7.10</p></figcaption></figure>
+<section class="ev-sec" id="ev-who" data-glow="c" data-tone="deep"><div class="wrap">
+  <div class="glass ev-who rv">
+    <p class="ev-q">가르치는 사람</p>
+    <h2 class="ev-who-h"><span class="nw">현직 트레이너이자</span> <span class="nw">현직 센터 대표,</span> <span class="nw">허봇스가 직접 해 보고</span> <span class="nw">적용한 것만 알려 드립니다.</span></h2>
+    <p class="ev-who-s">허재윤 · 대한트레이닝교육협회 협회장<br class="mo"><span class="pcd"> · </span>트레이너 마케팅 세미나 9기 진행</p>
   </div>
+</div></section>
+<section class="ev-sec" id="ev-next" data-glow="r" data-tone="ink"><div class="wrap">
+  <h2 class="rv ev-h2">다음 걸음은 <span class="nw"><span class="blue">무료</span>부터</span></h2>
+  <ul class="ev-steps">
+    <li data-ev-step="a"><a class="glass ev-step" href="/free/#check"><span class="k">가입 없음 · 30초</span><b>30초 진단</b><span class="m">내 리뷰가 전국 28,200곳 중 상위 몇 %인지</span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></li>
+    <li data-ev-step="t"><a class="glass ev-step" href="/courses/marketing/"><span class="k">가입하면 첫 2편 무료</span><b>4T 트레이너 마케팅</b><span class="m">VOD 강의 43편</span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></li>
+    <li data-ev-step="c"><a class="glass ev-step" href="/center/#c5"><span class="k">무료 · 하루 안에 메일로</span><b>센터 진단 카드 12장 안팎</b><span class="m">우리 센터 숫자로 · 연락하지 않습니다</span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a></li>
+  </ul>
 </div></section>
 
 <div class="giant" aria-hidden="true" data-tone="black" data-shape="text" data-shape-el="b"><b>허봇스</b></div>
@@ -70,12 +440,12 @@
 <footer class="foot"><div class="wrap">
   <p class="lab">허봇스에 있는 것</p>
   <nav class="ladder" aria-label="다음 단계">
-    <a class="glass" href="/trainer/#t-check"><b>30초 진단</b><span>무료</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-    <a class="glass" href="/trainer/"><b>트레이너·필라테스 강사</b><span>들어가기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-    <a class="glass" href="/center/"><b>PT샵·헬스장·<wbr>필라테스&nbsp;원장</b><span>들어가기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-    <a class="glass" href="/courses/"><b>강의</b><span>목록 보기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="glass" href="/free/#check"><b>30초 진단</b><span>무료 · 가입 없음</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="glass" href="/plan/"><b>멤버십</b><span>월 9,900 · 연 99,000</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="glass" href="/courses/#c-4t"><b>트레이너 시스템 강의</b><span>15편 · 지금 볼 수 있음</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="glass" href="/courses/marketing/"><b>트레이너 마케팅 강의</b><span>43편 · 첫 2편 무료</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </nav>
-  <nav class="sublinks" aria-label="그 밖"><a href="/tools/">프로그램</a><a href="/plan/">가격</a><a href="/free/">무료 자료</a><a href="/about/">소개</a></nav>
+  <nav class="sublinks" aria-label="그 밖"><a href="/proof/">결과·검증</a><a href="/tools/">프로그램</a><a href="/free/">무료 자료</a><a href="/about/">소개</a></nav>
   <p class="notice">개별 사례이며, 같은 결과를 보장하지 않습니다.</p>
   <p class="legal">허봇스 · 대표 허재윤 · 사업자등록번호 636-04-03949 · 통신판매업 신고 면제(간이과세자)<br>
 강원특별자치도 원주시 혁신로 224, 612동 302호 · 010-8245-5022 · gjwodbs77@gmail.com · 호스팅 GitHub, Inc.<br>
@@ -87,5 +457,46 @@
 <script src="/n/lib/lenis.min.js"></script>
 <script src="/n/common.js"></script>
 <script src="/t.js" defer></script>
+<div class="ev-zoom" id="ev-zoom" role="dialog" aria-modal="true" aria-label="보내 주신 화면 크게 보기" data-lenis-prevent hidden><button type="button">닫기</button><img alt=""><p></p></div>
+<script>
+(function(){
+  var d=document,root=d.getElementById('main'); if(!root) return;
+  root.classList.add('ev-js');
+  var q=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+  // ① 어느 쪽인지 — 주소(?for=center|trainer)가 먼저, 다음은 이 탭에서 고른 값
+  var who='t'; try{var m=/[?&]for=(center|trainer)/.exec(location.search); if(m) who=m[1]==='center'?'c':'t'; else { var sv=sessionStorage.getItem('ev-who'); if(sv==='c'||sv==='t') who=sv; }}catch(e){}
+  var rail=d.getElementById('ev-rail'),says=d.getElementById('ev-says'),moreS=d.getElementById('ev-says-more'),kind='all';
+  function bar(){ var b=d.getElementById('ev-cnt'); if(!b||!rail) return; var c=q('.ev-card',rail).filter(function(li){return !li.hidden}); if(!c.length) return; var w=c[0].getBoundingClientRect().width+12; var mx=rail.scrollWidth-rail.clientWidth; var i=(mx>0&&rail.scrollLeft>=mx-2)?c.length:Math.min(c.length,Math.round(rail.scrollLeft/w)+1); b.textContent=i+' / '+c.length; }
+  function order(){
+    var key=who==='c'?'oc':'ot';
+    q('.ev-card',rail).sort(function(a,b){return a.dataset[key]-b.dataset[key]}).forEach(function(li){ li.hidden=!(kind==='all'||(kind==='pl'?li.dataset.pl==='1':li.dataset.k===kind)); rail.appendChild(li); });
+    rail.scrollLeft=0; bar();
+    var mine=q('.ev-say',says).filter(function(li){return li.dataset.evSide===who}).sort(function(a,b){return a.dataset.o-b.dataset.o});
+    var rest=q('.ev-say',says).filter(function(li){return li.dataset.evSide!==who}).sort(function(a,b){return a.dataset.o-b.dataset.o});
+    mine.concat(rest).forEach(function(li,i){ li.classList.toggle('more',i>2); says.appendChild(li); });
+  }
+  function setWho(w,save){ who=w; root.setAttribute('data-ev-who',w);
+    q('[data-ev-who]',root).forEach(function(b){ if(b===root) return; var on=b.dataset.evWho===w; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    order(); if(save){ try{sessionStorage.setItem('ev-who',w)}catch(e){} } }
+  q('.ev-pick button').forEach(function(b){ b.addEventListener('click',function(){ setWho(b.dataset.evWho,true); }); });
+  q('.ev-tabs button').forEach(function(b){ b.addEventListener('click',function(){ kind=b.dataset.evK;
+    q('.ev-tabs button').forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); order(); }); });
+  if(rail) rail.addEventListener('scroll',bar,{passive:true});
+  // ② 접어 둔 것 펼치기
+  if(moreS){ moreS.hidden=false; moreS.addEventListener('click',function(){ says.classList.add('all'); moreS.hidden=true; }); }
+  var wall=d.getElementById('ev-wallbox'),moreW=d.getElementById('ev-wall-more');
+  if(wall&&moreW){ moreW.hidden=false; moreW.addEventListener('click',function(){ wall.classList.add('all'); moreW.hidden=true; }); }
+  setWho(who,false);
+  // ③ 사진 크게 보기
+  var z=d.getElementById('ev-zoom'),zi=z.querySelector('img'),zp=z.querySelector('p'),zb=z.querySelector('button'),last=null;
+  function shut(){ z.hidden=true; zi.removeAttribute('src'); if(last) last.focus(); }
+  d.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('[data-ev-zoom]'); if(!a) return; e.preventDefault(); last=a;
+    zi.src=a.dataset.src||a.getAttribute('href'); zi.alt=a.dataset.cap||''; zp.textContent=a.dataset.cap||'';
+    if(a.dataset.ig){ var l=d.createElement('a'); l.href='https://www.instagram.com/'+a.dataset.ig+'/'; l.target='_blank'; l.rel='noopener'; l.textContent='@'+a.dataset.ig+' 계정에서 보기'; zp.appendChild(l); }
+    var n=d.createElement('small'); n.textContent='위쪽 상자 글은 허봇스가 덧붙인 말, 안쪽이 보내 주신 화면'; zp.appendChild(n); z.hidden=false; zb.focus(); });
+  zb.addEventListener('click',shut); z.addEventListener('click',function(e){ if(e.target===z) shut(); });
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!z.hidden) shut(); });
+})();
+</script>
 </body>
 </html>

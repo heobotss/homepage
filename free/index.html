@@ -21,24 +21,61 @@
 <div class="bgfx" aria-hidden="true"><i class="glow"></i><i class="light"></i></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">허봇스</a>
-  <nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="wide" href="/free/" aria-current="page">무료 자료</a><a class="me" href="/vod/">로그인</a></nav>
+  <nav aria-label="주 메뉴" class="gm"><a href="/trainer/">트레이너</a><a href="/center/">센터</a><div class="gm-d"><a href="/courses/" aria-haspopup="true">강의</a><div class="gm-p"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-d"><a href="/tools/" aria-haspopup="true">프로그램</a><div class="gm-p"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 플랜</b><span>센터 전체를 보는 도구 9개</span></a><a href="/atc/"><b>ATC 4주 챌린지</b><span>하루 과제 3개 · 4주 과정</span></a></div></div><div class="gm-d"><a href="/free/" aria-haspopup="true">무료 자료</a><div class="gm-p"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a><a class="me" href="/vod/">로그인</a></nav><div class="gm-m"><a class="me" href="/vod/">로그인</a><button type="button" class="gm-btn" aria-expanded="false" aria-controls="gm-sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg><span>메뉴</span></button></div>
 </div></header>
+<div id="gm-sheet" class="gm-sheet" hidden data-lenis-prevent><div class="gm-in"><div class="gm-two"><a href="/trainer/"><span>트레이너·필라테스 강사</span><b>트레이너</b></a><a href="/center/"><span>PT샵·헬스장·필라테스 대표</span><b>센터</b></a></div><div class="gm-flat"><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a></div><div class="gm-g"><a class="gm-t" href="/courses/">강의<em>트레이너·필라테스 강사 공통</em></a><div class="gm-s"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-g"><a class="gm-t" href="/tools/">프로그램</a><div class="gm-s"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 플랜</b><span>센터 전체를 보는 도구 9개</span></a><a href="/atc/"><b>ATC 4주 챌린지</b><span>하루 과제 3개 · 4주 과정</span></a></div></div><div class="gm-g"><a class="gm-t" href="/free/">무료 자료</a><div class="gm-s"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div></div></div><script>(function(){var b=document.querySelector(".gm-btn"),s=document.getElementById("gm-sheet");if(!b||!s)return;function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.querySelector("span").textContent=o?"닫기":"메뉴";s.hidden=!o;document.documentElement.classList.toggle("gm-open",o);}b.addEventListener("click",function(){set(b.getAttribute("aria-expanded")!=="true")});s.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});try{var p=location.pathname.replace(/index\.html$/,"");document.querySelectorAll("nav.gm>a,nav.gm>.gm-d>a").forEach(function(a){var u=a.getAttribute("href");if(u!=="/"&&p.indexOf(u)===0)a.setAttribute("aria-current","page")});if(localStorage.getItem("hb-auth"))document.querySelectorAll("a.me,a.gm-me").forEach(function(a){a.textContent="마이 페이지";a.href="/my/"})}catch(e){}})();</script>
 
 <main id="main">
+<section class="blk" id="check" data-glow="r" data-tone="deep" data-shape="scatter">
+  <div class="wrap two">
+    <div>
+      <p class="gain rv">가입 없음 · 저장 없음 · 30초</p>
+      <h2 class="rv h-big">플레이스 속<br class="pc"> 내 리뷰 수를 <span class="nw">넣어 보세요</span></h2>
+      <p class="sub rv">전국 28,200곳 중 <b>상위 몇 %인지</b> 바로 나옵니다. 숫자 하나면 되고, 저장되지 않습니다.</p>
+      <p class="small rv ck-hint">선생님은 <span class="nw">현재 근무하는 센터의 리뷰 수</span>를 넣으면 됩니다<span class="pcd"> · </span><br class="mo"><span class="nw">네이버 지도에서 센터 이름을 검색하면 보입니다</span></p>
+      <a class="ck-jump rv" href="#f-head">진단 말고 자료만 받으려면 — 수업 자료 7가지 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+    </div>
+    <form class="tool glass rv" data-tool data-fx="slot" autocomplete="off">
+      <label class="fld"><span>방문자 리뷰</span><span class="in"><input class="inp" type="number" inputmode="numeric" min="0" max="99999" step="1" data-k="리뷰수" placeholder="예: 120" aria-label="방문자 리뷰 건수"><i>건</i></span></label>
+      <div class="res" aria-live="polite">
+        <p class="rank">상위 —%</p>
+        <p class="say">전국 28,200곳 기준</p>
+        <div class="ridge-box">
+          <svg class="ridge" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d=""/></svg>
+          <i class="mid"></i><i class="mark"></i>
+        </div>
+        <p class="ridge-foot small"><span class="foot-l"></span><span>헬스장·PT샵·필라테스 28,200곳</span></p>
+      </div>
+      <div class="next" hidden>
+        <p class="lab next-lab">그래서, 먼저 손댈 곳</p>
+        <p class="small next-say"></p>
+        <p class="small ns-me">소속·프리랜서 선생님이 직접 할 수 있는 것<span class="pcd"> — </span><br class="mo"><span class="nw">수업 뒤 리뷰에 내 이름이 나오게 부탁하기</span></p>
+        <p class="tl-row"><span>무료로 더 받기</span><a href="/trainer/#t-report">소속 선생님 · 내 이름 리뷰 카드 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="/center/#c5">대표님 · 센터 진단 카드 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+        <a class="glass tool-bridge" href="/courses/marketing/"><span class="tk">이 순서를 처음부터 끝까지</span><b><span class="vodt">VOD 강의</span>4T 트레이너 마케팅</b><span class="tm">리뷰·플레이스 8편을 포함한 43편<b class="tf">가입하면 첫 2편 무료</b></span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        <a class="glass tool-bridge tb2" href="/courses/#c-4t-sec"><span class="tk">회원은 오는데 재등록이 끊긴다면</span><b><span class="vodt">VOD 강의</span>4T 트레이너 시스템</b><span class="tm">회원관리 · 세일즈 · 운동지도 15편</span><i aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        <a class="tb-proof" href="/courses/#c-mkt">인스타는 하는데 문의가 없다면 — 인스타그램 13편 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="tb-proof" href="/proof/">같은 고민으로 시작한 분들의 결과 화면 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <noscript><p class="small">이 칸은 자바스크립트가 필요합니다. <a href="/check/">30초 진단으로 가기</a></p></noscript>
+    </form>
+  </div>
+</section>
+
 <section class="blk" id="f-head" data-glow="r" data-tone="ink"><div class="wrap">
   <p class="gain rv">메일 주소 하나면 받습니다 · 전부 무료</p>
   <h1 class="rv">내일 수업에<br> <span class="blue">바로 쓰는</span> 자료</h1>
   <p class="sub rv">계산기, 문자 키트, 진단 테스트, 전자책. 받아서 내일 수업에 그대로 씁니다.</p>
   <p class="lab rv fr-count"><!--COUNT-->지금 받을 수 있는 자료 7개<!--/COUNT--></p>
+  <nav class="fr-jump rv" aria-label="자료 이름으로 바로 가기"><a href="#fm-cycle">재등록 이탈 계산기</a><a href="#fm-log-ocr">수업일지 사진 변환 키트</a><a href="#fm-ot-paper">OT 결과 리포트 양식</a><a href="#fm-ot-text">OT 재연락 문자 키트</a><a href="#fm-handover-first">회원 인수인계 매뉴얼</a><a href="#fm-mock-vol1">트레이너 실력 진단 테스트 VOL 1</a><a href="#fm-rereg">4T 재등록 시스템 전자책</a></nav>
   <div class="fr-grid">
 <!--ITEMS-->
-    <a class="card card-link glass rv fr" href="/free/cycle/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="table"></canvas></div><span class="no numf">01</span><h3>재등록 이탈 계산기</h3><p>회원이 몇 번째 결제에서 떠나는지 1분 만에 찾습니다</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="card card-link glass rv fr" href="/free/log-ocr/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="ocr"></canvas></div><span class="no numf">02</span><h3>수업일지 사진 변환 키트</h3><p>손글씨 일지를 사진만 찍어 정리된 기록으로 바꿉니다</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="card card-link glass rv fr" href="/free/ot-paper/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="clip"></canvas></div><span class="no numf">03</span><h3>OT 결과 리포트 양식</h3><p>손님이 나를 기억하게 만드는 한 장 · 채우는 순서 포함</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="card card-link glass rv fr" href="/free/ot-text/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="chat"></canvas></div><span class="no numf">04</span><h3>OT 재연락 문자 키트</h3><p>「생각해 볼게요」 손님을 다시 잡는 문자 2개와 답장별 대응</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="card card-link glass rv fr" href="/free/handover-first/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="relay"></canvas></div><span class="no numf">05</span><h3>회원 인수인계 매뉴얼</h3><p>넘겨받은 회원을 놓치지 않는 첫 카톡과 첫 수업 멘트</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="card card-link glass rv fr" href="/free/mock-vol1/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="omr"></canvas></div><span class="no numf">06</span><h3>트레이너 실력 진단 테스트 VOL 1</h3><p>현장 20문제로 내 약한 부분이 바로 보입니다</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a class="card card-link glass rv fr" href="/free/rereg/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="ebook"></canvas></div><span class="no numf">07</span><h3>4T 재등록 시스템 전자책</h3><p>마지막 날 부탁하지 않는 재등록 방법 42쪽</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-cycle" href="/free/cycle/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="table"></canvas></div><span class="no numf">01</span><h3>재등록 이탈 계산기</h3><p>회원이 몇 번째 결제에서 떠나는지 1분 만에 찾습니다</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-log-ocr" href="/free/log-ocr/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="ocr"></canvas></div><span class="no numf">02</span><h3>수업일지 사진 변환 키트</h3><p>손글씨 일지를 사진만 찍어 정리된 기록으로 바꿉니다</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-ot-paper" href="/free/ot-paper/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="clip"></canvas></div><span class="no numf">03</span><h3>OT 결과 리포트 양식</h3><p>손님이 나를 기억하게 만드는 한 장 · 채우는 순서 포함</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-ot-text" href="/free/ot-text/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="chat"></canvas></div><span class="no numf">04</span><h3>OT 재연락 문자 키트</h3><p>「생각해 볼게요」 손님을 다시 잡는 문자 2개와 답장별 대응</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-handover-first" href="/free/handover-first/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="relay"></canvas></div><span class="no numf">05</span><h3>회원 인수인계 매뉴얼</h3><p>넘겨받은 회원을 놓치지 않는 첫 카톡과 첫 수업 멘트</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-mock-vol1" href="/free/mock-vol1/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="omr"></canvas></div><span class="no numf">06</span><h3>트레이너 실력 진단 테스트 VOL 1</h3><p>현장 20문제로 내 약한 부분이 바로 보입니다</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="card card-link glass rv fr" id="fm-rereg" href="/free/rereg/"><div class="tl-fig" aria-hidden="true"><canvas data-p3d="ebook"></canvas></div><span class="no numf">07</span><h3>4T 재등록 시스템 전자책</h3><p>마지막 날 부탁하지 않는 재등록 방법 42쪽</p><span class="tl-go">받기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
 <!--/ITEMS-->
 </div>
 </div></section>
