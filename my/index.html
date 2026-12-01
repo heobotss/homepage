@@ -628,7 +628,7 @@ a.m-s:hover{filter:brightness(1.12)}
     var 구독칸 = 산구독
       ? '<div><p class="m-lab">구독</p><h4>' + esc((상품[산구독.product_id] && 상품[산구독.product_id].name) || "허봇스 구독") + '</h4><p class="t">' + (상태말[산구독.status] || "") + " · " + won(산구독.amount) + "원 · " +
         (산구독.status === "canceled" ? 긴날(산구독.next_charge_at) + "까지 씁니다" : "다음 결제일 " + 긴날(산구독.next_charge_at)) + '</p><div class="m-links"><a href="/pay/my.html">구독 관리 · 해지</a><a href="/me/tools/">내 프로그램</a></div></div>'
-      : '<div><p class="m-lab">구독</p><h4>쓰고 있는 멤버십이 없습니다</h4><p class="t">멤버십에는 프로그램 4개와 강의, 문제지, ATC 챌린지가 들어 있어요.</p><div class="m-links"><a href="/plan/">멤버십 알아보기</a><a href="/pay/my.html">내 구독 화면</a></div></div>';
+      : '<div><p class="m-lab">구독</p><h4>쓰고 있는 멤버십이 없습니다</h4><p class="t">멤버십에는 프로그램 4개와 강의, 문제지가 들어 있어요.</p><div class="m-links"><a href="/plan/">멤버십 알아보기</a><a href="/pay/my.html">내 구독 화면</a></div></div>';
     var own = '<h2 class="m-h2">내 구매 · 구독</h2><section class="m-own">' + 구매칸 + 구독칸 + "</section>" +
       '<p class="m-foot"><span>' + esc(메일) + '</span><a href="/me/">내 프로필 고치기</a><a href="/policy/refund.html">환불 규정</a><a href="#" id="myOut">로그아웃</a></p>';
 
