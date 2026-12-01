@@ -691,8 +691,9 @@ const 교육인원 = '';
       if (!D19 || !el.closest('.fx') || root.classList.contains('nostars')) return;
       const ph = innerWidth <= 720, Hv = Math.max(420, innerHeight - BAR), th = title.offsetHeight, oh = open.offsetHeight;
       const dz = open.querySelector('.doors'), dzTop = dz ? dz.offsetTop : 0, dzH = dz ? dz.offsetHeight : oh;
-      const topT = Hv * (ph ? .08 : .1);
-      let openTop = Hv / 2 + (ph ? 150 : 96) - dzH / 2 - dzTop;
+      const cs = getComputedStyle(el), tf = parseFloat(cs.getPropertyValue('--t24')), dn = parseFloat(cs.getPropertyValue('--d24'));   /* 25판: 문구 높이·카드 내림 양을 CSS 값으로 조절 */
+      const topT = Hv * (isNaN(tf) ? (ph ? .08 : .1) : tf);
+      let openTop = Hv / 2 + (isNaN(dn) ? (ph ? 150 : 96) : dn) - dzH / 2 - dzTop;
       openTop = Math.max(openTop, topT + th + (ph ? 34 : 84));
       const total = Math.max(Hv, openTop + oh + (ph ? 22 : 40));
       stick.style.height = total.toFixed(0) + 'px'; stick.style.minHeight = '0';
