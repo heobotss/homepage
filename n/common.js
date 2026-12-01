@@ -679,6 +679,32 @@ const 교육인원 = '';
     const stick = el.querySelector('.door-stick'), me = el.querySelector('.who');
     const title = el.querySelector('.door-title'), h1 = title.querySelector('h1'), open = el.querySelector('.door-open');
     const cue = el.querySelector('.door-cue');
+
+    /* ── 20판(12-01): 대표 문구+카드를 한 덩이로 가운데에 · 전환 효과 버전(가 a 폭발 · 나 b 빛줄기 · 다 c 갈라짐) ── */
+    const D19 = el.classList.contains('d19'); let V19 = '';
+    if (D19) { try { V19 = (new URLSearchParams(location.search).get('fx') || el.dataset.v || '').toLowerCase(); } catch (err) {} if (!/^[abc]$/.test(V19)) V19 = ''; if (V19) el.classList.add('v19-' + V19); }
+    const lis19 = D19 ? [...open.querySelectorAll('.doors li')] : [], free19 = D19 ? open.querySelector('.pk-free') : null, both19 = D19 ? open.querySelector('.pk-both') : null;
+    const bk19 = t => { t = t - 1; return t * t * (2.70158 * t + 1.70158) + 1; };
+    const bump19 = (v, a, b) => Math.sin(seg(v, a, b) * Math.PI);
+    function v19clear() { lis19.forEach(li => { li.style.transform = ''; li.style.filter = ''; }); if (free19) free19.style.transform = ''; }
+    function v19place() { /* 문구와 카드 사이가 벌어지지 않게: 둘을 붙여 무대 가운데에 세운다 */
+      if (!D19 || !el.closest('.fx') || root.classList.contains('nostars')) return;
+      const H = stick.clientHeight, th = title.offsetHeight, oh = open.offsetHeight, gap = innerWidth <= 720 ? 18 : 30;
+      const top0 = Math.max(H * .03, (H - (th + gap + oh)) / 2);
+      title.style.top = top0.toFixed(1) + 'px'; open.style.bottom = Math.max(8, H - (top0 + th + gap + oh)).toFixed(1) + 'px';
+    }
+    function v19cards(pp) {
+      if (!V19) return;
+      lis19.forEach((li, i) => {
+        const d = i * .05;
+        if (V19 === 'a') { const d2 = i * .035, t = 1 - Math.pow(1 - seg(pp, .575 + d2, .8 + d2), 4); li.style.opacity = seg(pp, .575 + d2, .66 + d2).toFixed(3); li.style.transform = 'perspective(900px) translateY(' + ((1 - t) * 24).toFixed(1) + 'px) rotateX(' + ((1 - t) * -18).toFixed(1) + 'deg) scale(' + (.92 + .08 * t).toFixed(3) + ')'; }
+        else if (V19 === 'b') { const t = easeIO(seg(pp, .6 + d, .92 + d)); li.style.opacity = t.toFixed(3); li.style.transform = 'translateY(' + ((1 - t) * 44).toFixed(1) + 'px) scale(' + (1.08 - .08 * t).toFixed(3) + ')'; li.style.filter = t < .999 ? 'blur(' + ((1 - t) * 12).toFixed(1) + 'px)' : ''; }
+        else { const t = bk19(seg(pp, .6 + d * 1.6, .94 + d * 1.6)), dir = i % 2 ? 1 : -1; li.style.opacity = seg(pp, .6 + d, .76 + d).toFixed(3); li.style.transform = 'perspective(1000px) translateX(' + (dir * (1 - t) * Math.min(innerWidth * .7, 620)).toFixed(1) + 'px) rotateY(' + (dir * (1 - t) * -52).toFixed(1) + 'deg)'; }
+      });
+      const tf = V19 === 'a' ? 1 - Math.pow(1 - seg(pp, .66, .9), 4) : bk19(seg(pp, .8, 1)), of = V19 === 'a' ? seg(pp, .66, .78) : seg(pp, .78, .94);
+      if (free19) { free19.style.opacity = of.toFixed(3); free19.style.transform = V19 === 'c' ? 'perspective(900px) rotateX(' + ((1 - tf) * 78).toFixed(1) + 'deg)' : 'translateY(' + ((1 - tf) * 34).toFixed(1) + 'px)'; }
+      if (both19) both19.style.opacity = of.toFixed(3);
+    }
     const countEl = el.querySelector('.count-in'), countNum = countEl && countEl.querySelector('b'), burst = el.querySelector('.burst');
     if (!FX || !spine) return noop;
     const gl = spine.gl;
@@ -752,7 +778,7 @@ const 교육인원 = '';
       const k = (1.9 / 2.7) * Math.min(1, asp / 1.2);
       for (let i = 0; i < N; i++) {
         const R = rs[i % 2]; let x, y;
-        if (Math.random() < .8) { const p = roundRectAt(R, Math.random()); x = R.left + p[0] + g() * .6; y = R.top + p[1] + g() * .6; }
+        if (Math.random() < (D19 ? 1 : .8)) { const p = roundRectAt(R, Math.random()); x = R.left + p[0] + g() * .6; y = R.top + p[1] + g() * .6; }
         else { x = R.left + Math.random() * R.w; y = R.top + Math.random() * R.h; }
         /* 무대 px → 클립(−1~1). 셰이더의 원근(pz=1.9/(2.7−z))·fit(k) 을 되돌려 넣는다. z 는 0 — 테두리가 원근으로 어긋나지 않게 */
         const cx = x / R.sw * 2 - 1, cy = 1 - y / R.sh * 2;
@@ -791,7 +817,7 @@ const 교육인원 = '';
       const ty = parseFloat((open.style.transform.match(/translateY\(([-\d.]+)px\)/) || [0, 0])[1]) || 0;
       tight = title.getBoundingClientRect().bottom + 12 > open.getBoundingClientRect().top - ty;
     }
-    function size() { asp = stick.clientWidth / Math.max(1, stick.clientHeight); fitCheck(); doors(); letters(); upload(); }
+    function size() { v19clear(); v19place(); asp = stick.clientWidth / Math.max(1, stick.clientHeight); fitCheck(); doors(); letters(); upload(); if (V19) v19cards(p); }
     const lp = { x: .5, y: .5, sx: .5, sy: .5, in: false };
     if (hoverable) {
       stick.addEventListener('pointermove', e => { const r = stick.getBoundingClientRect(); lp.x = (e.clientX - r.left) / r.width; lp.y = (e.clientY - r.top) / r.height; lp.in = true; });
@@ -801,15 +827,15 @@ const 교육인원 = '';
     let p = 0, p1 = 0, p2 = 0, intro = true;
     const st = { rev: 0, g: 0 }, auto = { p: 0 };
     function apply() {
-      p1 = easeIO(seg(p, 0, .55)); p2 = easeIO(seg(p, .42, .9));
-      const o = easeIO(seg(p, .62, .94));
+      if (V19 === 'a') { p1 = easeIO(seg(p, .44, .56)); p2 = 1 - Math.pow(1 - seg(p, .56, .8), 4); } else { p1 = easeIO(seg(p, 0, .55)); p2 = easeIO(seg(p, .42, .9)); } /* 22판: 흰 상자가 서 있는 박자를 없앤다 — 한 점으로 모였다가 바로 카드 테두리로 */
+      const o = V19 === 'a' ? seg(p, .56, .6) : easeIO(seg(p, .62, .94));
       open.style.opacity = o.toFixed(3); open.style.visibility = o > .01 ? 'visible' : 'hidden'; open.style.pointerEvents = o > .4 ? 'auto' : 'none';
       if (!intro) title.style.opacity = (el.classList.contains('d19') ? tight : (innerWidth <= 720 || tight)) ? (1 - seg(p, .56, .72)).toFixed(3) : 1; /* 19판: 제목(대표 문구)은 겹칠 때만 빠진다 */
       if (cue) cue.style.opacity = !intro && p < .6 ? 1 : 0;
-      open.style.transform = 'translateY(' + (16 * (1 - o)).toFixed(1) + 'px)';
-      el.classList.toggle('opened', p > .9);
+      open.style.transform = 'translateY(' + (V19 ? 0 : 16 * (1 - o)).toFixed(1) + 'px)'; v19cards(p);
+      el.classList.toggle('opened', p > (V19 === 'a' ? .84 : .9)); if (V19 === 'a') el.classList.toggle('fl22', p > .555);
       me.style.opacity = clamp(1 - p1 * 6, 0, 1).toFixed(3);
-      if (burst) { const bu = Math.sin(seg(p, .7, .92) * Math.PI); burst.style.opacity = (bu * .7).toFixed(2); burst.style.transform = 'scale(' + (.6 + bu * 1.4).toFixed(2) + ')'; }
+      if (burst) { const bu = Math.sin(seg(p, .7, .92) * Math.PI); burst.style.opacity = (bu * (V19 === 'a' ? 1 : .7)).toFixed(2); burst.style.transform = 'scale(' + (.6 + bu * (V19 === 'a' ? 2.6 : 1.4)).toFixed(2) + ')'; }
     }
     /* 등뼈가 매 프레임 부른다. 무대 자리(sticky 화면)에만 그리고, 무대가 화면을 얼마나 덮는지(0~1) 돌려준다 */
     function draw(t) {
@@ -817,14 +843,17 @@ const 교육인원 = '';
       const top = Math.max(0, r.top), bot = Math.min(H, r.bottom); if (bot <= top) return 0;
       const cover = (bot - top) / H;
       lp.sx += (lp.x - lp.sx) * .05; lp.sy += (lp.y - lp.sy) * .05;
-      const rx = .46 + (lp.sy - .5) * .34 + p * .18, ry = (lp.sx - .5) * .9 + p * .5, sc = 1 + .22 * seg(p, 0, .5) * (1 - seg(p, .5, 1));
+      let rx = .46 + (lp.sy - .5) * .34 + p * .18, ry = (lp.sx - .5) * .9 + p * .5, sc = 1 + .22 * seg(p, 0, .5) * (1 - seg(p, .5, 1));
+      if (V19 === 'a') { const c22 = p < .54 ? Math.pow(seg(p, .14, .54), 3) : 1 - (1 - Math.pow(1 - seg(p, .54, .68), 4)); sc *= 1 - .93 * c22; ry += Math.pow(seg(p, .14, .56), 2) * 3.4; }            /* 한 점으로 빨려 들며 빠르게 돈다 → 터진다 */
+      else if (V19 === 'b') { sc *= 1 + 1.5 * bump19(p, .28, .72); rx -= .24 * bump19(p, .28, .72); }          /* 별 사이를 뚫고 들어가듯 다가온다 */
+      else if (V19 === 'c') { ry -= easeIO(seg(p, .18, .78)) * 1.7; rx += .38 * bump19(p, .22, .72); sc *= 1 + .18 * bump19(p, .2, .7); } /* 크게 돌며 기운다 */
       /* 휴대폰(720px 이하): 나선이 제목 뒤를 지나지 않게 제목 아래(화면 55~85%)로 내리고 0.6배·밝기 60%. 상자·문으로 모이는 단계(p2)에서는 원래 자리로 돌아온다. PC 는 그대로 */
       const ph = innerWidth <= 720, ps = ph ? .55 + .45 * p2 : 1, oy = ph ? -.56 * (1 - p2) : 0, br = ph ? .6 + .4 * p2 : 1; /* 6-6: 폰은 나선을 제목 아래(화면 65~90%)로 더 내리고 0.55배 — 제목 뒤 어둠 없이도 대비가 선다 */
       gl.viewport(Math.round(r.left * dpr), Math.round((H - r.bottom) * dpr), Math.round(r.width * dpr), Math.round(r.height * dpr));
       gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.round(r.left * dpr), Math.round((H - bot) * dpr), Math.round(r.width * dpr), Math.round((bot - top) * dpr));
       bind();
       gl.uniform1f(PG.U.T, t); gl.uniform1f(PG.U.P1, p1); gl.uniform1f(PG.U.P2, p2); gl.uniform1f(PG.U.RX, rx); gl.uniform1f(PG.U.RY, ry); gl.uniform1f(PG.U.ASP, asp); gl.uniform1f(PG.U.PX, dpr); gl.uniform1f(PG.U.SC, sc);
-      gl.uniform1f(PG.U.REV, st.rev); gl.uniform1f(PG.U.G, st.g); gl.uniform1f(PG.U.GS, GS); gl.uniform1f(PG.U.PS, ps); gl.uniform1f(PG.U.OY, oy); gl.uniform1f(PG.U.A, br);
+      gl.uniform1f(PG.U.REV, st.rev); gl.uniform1f(PG.U.G, st.g); gl.uniform1f(PG.U.GS, GS); gl.uniform1f(PG.U.PS, ps); gl.uniform1f(PG.U.OY, oy); gl.uniform1f(PG.U.A, br * (D19 ? 1 - .45 * seg(p, .82, 1) : 1)); /* 22판: 다 선 뒤에는 테두리 점을 가라앉혀 카드 이름이 가장 밝게 */
       gl.drawArrays(gl.POINTS, 0, N);
       gl.disable(gl.SCISSOR_TEST); gl.viewport(0, 0, Math.round(W * dpr), Math.round(H * dpr));
       const x = .98, y = asp < .95 ? -.88 : -.42, z = .42, a = t * .05 + ry, cA = Math.cos(a), sA = Math.sin(a), x1 = cA * x + sA * z, z1 = -sA * x + cA * z, cX = Math.cos(rx), sX = Math.sin(rx), y2 = cX * y - sX * z1, z2 = sX * y + cX * z1, pz = 1.9 / (2.7 - z2), fit = Math.min(1, asp / 1.2) * sc * ps;
@@ -853,7 +882,7 @@ const 교육인원 = '';
     function runAuto(fast) {
       if (autoTw) autoTw.kill();
       const A19 = el.classList.contains('d19'); /* 19판: 스크롤하지 않아도 문 둘까지 저절로 펼친다 */
-      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? .2 : .9), duration: A19 ? (fast ? 1.3 : 2.4) : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
+      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? .2 : .9), duration: A19 ? (fast ? (V19 ? 1.2 : 1.3) : (V19 ? 2.3 : 2.4)) : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
     }
     open.addEventListener('focusin', () => { if (p < .9) scrollTo(0, endY()); });
     open.querySelectorAll('.doors a').forEach(a => a.addEventListener('click', e => {
@@ -1370,37 +1399,72 @@ const 교육인원 = '';
 
 /* 11-13 로그인돼 있으면 메뉴바 「로그인」을 「내 강의실」로 (계정 세션은 hb-auth 에 있다 · 주소는 같은 /vod/) */
 (function(){function f(){try{if(!localStorage.getItem("hb-auth"))return;var a=document.querySelector('a.me[href="/vod/"]');if(a){a.textContent="마이 페이지";a.href="/my/";}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();
-
-/* ── 19판(12-01): PC 마우스 자국 — 얇은 파란 선이 따라오고, 지나간 자국은 서서히 사라진다 ── */
+/* ── 21판(12-01) 시작: 빛 자국 · 화면별 등장 · 스크롤 불티 ── */
+/* (19판(12-01): PC 마우스 자국 은 이 판의 빛 자국으로 바뀌었다 — 가안_19판.py 를 다시 돌려도 옛 선이 되살아나지 않게 이 줄을 둔다) */
 (function () {
-  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var c = document.createElement('canvas'); c.className = 'mtrail'; c.setAttribute('aria-hidden', 'true');
-  var x = c.getContext('2d'); if (!x) return;
-  (document.body || document.documentElement).appendChild(c);
-  var W = 0, H = 0, d = Math.min(2, window.devicePixelRatio || 1), pts = [], raf = 0, LIFE = 620;
-  function size() { W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.createElement('canvas'); cv.className = 'fxl'; cv.setAttribute('aria-hidden', 'true');
+  var x = cv.getContext('2d'); if (!x) return;
+  (document.body || document.documentElement).appendChild(cv);
+  var W = 0, H = 0, D = Math.min(2, window.devicePixelRatio || 1), LIFE = 760;
+  function size() { W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D); x.setTransform(D, 0, 0, D, 0, 0); }
   size(); addEventListener('resize', size);
-  addEventListener('pointermove', function (e) {
-    if (e.pointerType && e.pointerType !== 'mouse') return;
-    var n = pts.length, t = performance.now();
-    if (n && Math.abs(pts[n - 1].x - e.clientX) + Math.abs(pts[n - 1].y - e.clientY) < 2) return;
-    pts.push({ x: e.clientX, y: e.clientY, t: t }); if (pts.length > 120) pts.shift();
-    if (!raf) raf = requestAnimationFrame(draw);
-  }, { passive: true });
-  function draw(now) {
-    raf = 0; x.clearRect(0, 0, W, H);
-    while (pts.length && now - pts[0].t > LIFE) pts.shift();
-    if (pts.length > 2) {
-      x.lineCap = 'round'; x.lineJoin = 'round';
-      for (var i = 1; i < pts.length - 1; i++) {
-        var a = pts[i - 1], b = pts[i], n2 = pts[i + 1], k = 1 - (now - b.t) / LIFE; if (k <= 0) continue;
-        var mx0 = (a.x + b.x) / 2, my0 = (a.y + b.y) / 2, mx1 = (b.x + n2.x) / 2, my1 = (b.y + n2.y) / 2;
-        x.strokeStyle = 'rgba(132,174,255,' + (k * k * .8).toFixed(3) + ')'; x.lineWidth = .5 + k * 1.3;
-        x.beginPath(); x.moveTo(mx0, my0); x.quadraticCurveTo(b.x, b.y, mx1, my1); x.stroke();
-      }
-      var h = pts[pts.length - 1], hk = 1 - (now - h.t) / LIFE;
-      if (hk > 0) { x.fillStyle = 'rgba(200,220,255,' + (hk * .9).toFixed(3) + ')'; x.beginPath(); x.arc(h.x, h.y, 1.6, 0, 6.283); x.fill(); }
-    }
-    if (pts.length) raf = requestAnimationFrame(draw);
+  var pts = [], sparks = [], comets = [], jobs = [], raf = 0;
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function spark(px, py, vx, vy, life, r) { if (sparks.length < 260) sparks.push({ x: px, y: py, vx: vx, vy: vy, t: performance.now(), l: life, r: r }); }
+  function burst(px, py, n, sp) { for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, v = (.3 + Math.random()) * sp; spark(px, py, Math.cos(a) * v, Math.sin(a) * v, 500 + Math.random() * 600, .6 + Math.random() * 1.4); } kick(); }
+  function add(px, py, t) {
+    var n = pts.length;
+    if (n) { var l = pts[n - 1], dx = px - l.x, dy = py - l.y, d = Math.sqrt(dx * dx + dy * dy); if (d < 2) return;
+      if (Math.random() < Math.min(.85, d / 30)) spark(px + (Math.random() - .5) * 10, py + (Math.random() - .5) * 10, (Math.random() - .5) * .5 - dx * .012, (Math.random() - .5) * .5 - dy * .012, 520 + Math.random() * 520, .6 + Math.random() * 1.2); }
+    pts.push({ x: px, y: py, t: t }); if (pts.length > 150) pts.shift(); kick();
   }
+  /* 빛 자국: PC 는 마우스, 휴대폰은 손가락(스크롤을 막지 않게 듣기만 한다) */
+  if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; add(e.clientX, e.clientY, performance.now()); }, { passive: true });
+  var tv = null;
+  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (!t || e.touches.length > 1) return; pts.length = 0; tv = { x: t.clientX, y: t.clientY, t: performance.now(), vx: 0, vy: 0 }; add(tv.x, tv.y, tv.t); }, { passive: true });
+  addEventListener('touchmove', function (e) { var t = e.touches[0]; if (!t || !tv) return; var now = performance.now(), dt = Math.max(1, now - tv.t); tv.vx = tv.vx * .5 + (t.clientX - tv.x) / dt * .5; tv.vy = tv.vy * .5 + (t.clientY - tv.y) / dt * .5; tv.x = t.clientX; tv.y = t.clientY; tv.t = now; add(tv.x, tv.y, now); }, { passive: true });
+  function tend() { if (!tv) return; var sp = Math.sqrt(tv.vx * tv.vx + tv.vy * tv.vy); if (sp > .2) comets.push({ x: tv.x, y: tv.y, vx: tv.vx * 15, vy: tv.vy * 15, t: performance.now(), l: 480 }); burst(tv.x, tv.y, 8, 1.3); tv = null; kick(); }
+  addEventListener('touchend', tend, { passive: true }); addEventListener('touchcancel', tend, { passive: true });
+
+  function ribbon(now) {
+    if (pts.length < 3) return;
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    for (var pass = 0; pass < 2; pass++) {
+      for (var i = 1; i < pts.length - 1; i += 5) {
+        var j = Math.min(pts.length - 2, i + 5), mid = pts[Math.min(pts.length - 1, (i + j) >> 1)], k = 1 - (now - mid.t) / LIFE; if (k <= 0) continue; var e = k * k;
+        if (pass === 0) { x.strokeStyle = 'rgba(52,112,255,' + (e * .42).toFixed(3) + ')'; x.lineWidth = 2 + e * 10; x.shadowColor = 'rgba(64,126,255,.95)'; x.shadowBlur = 20; }
+        else { x.strokeStyle = 'rgba(214,232,255,' + (e * .96).toFixed(3) + ')'; x.lineWidth = .5 + e * 1.5; x.shadowColor = 'rgba(126,174,255,.9)'; x.shadowBlur = 6; }
+        x.beginPath(); x.moveTo((pts[i - 1].x + pts[i].x) / 2, (pts[i - 1].y + pts[i].y) / 2);
+        for (var q = i; q <= j; q++) { var b = pts[q], n2 = pts[q + 1]; x.quadraticCurveTo(b.x, b.y, (b.x + n2.x) / 2, (b.y + n2.y) / 2); }
+        x.stroke();
+      }
+    }
+    x.shadowBlur = 0;
+    var h = pts[pts.length - 1], hk = 1 - (now - h.t) / LIFE;
+    if (hk > 0) { var g = x.createRadialGradient(h.x, h.y, 0, h.x, h.y, 30); g.addColorStop(0, 'rgba(226,238,255,' + (hk * .95).toFixed(3) + ')'); g.addColorStop(.22, 'rgba(112,162,255,' + (hk * .5).toFixed(3) + ')'); g.addColorStop(1, 'rgba(56,116,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(h.x, h.y, 30, 0, 6.283); x.fill(); }
+  }
+  function frame(now) {
+    raf = 0; x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+    for (var c = comets.length - 1; c >= 0; c--) { var m = comets[c], ck = (now - m.t) / m.l; if (ck >= 1) { comets.splice(c, 1); continue; } m.x += m.vx * (1 - ck); m.y += m.vy * (1 - ck); pts.push({ x: m.x, y: m.y, t: now }); }
+    while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    ribbon(now);
+    for (var jn = jobs.length - 1; jn >= 0; jn--) { if (jobs[jn](now) === false) jobs.splice(jn, 1); }
+    x.shadowBlur = 0;
+    for (var s = sparks.length - 1; s >= 0; s--) { var p = sparks[s], kk = (now - p.t) / p.l; if (kk >= 1) { sparks.splice(s, 1); continue; } p.x += p.vx; p.y += p.vy; p.vy += .004; var al = (1 - kk) * (kk < .15 ? kk / .15 : 1); x.fillStyle = 'rgba(176,208,255,' + (al * .9).toFixed(3) + ')'; x.beginPath(); x.arc(p.x, p.y, p.r * (1 - kk * .5), 0, 6.283); x.fill(); }
+    x.globalCompositeOperation = 'source-over';
+    if (pts.length || sparks.length || comets.length || jobs.length) raf = requestAnimationFrame(frame);
+  }
+
+  /* 22판: 화면별 등장은 꾸밈(CSS)이 하고, 여기서는 「지금 들어왔다」는 표시만 붙인다 */
+  function start() {
+    var t = document.getElementById('t-main'), c = document.getElementById('c-main');
+    if (t && scrollY < 80) [].slice.call(t.querySelectorAll('.mc-duo:not(.one) .mc-c')).slice(0, 2).forEach(function (el, i) { el.style.setProperty('--d22', (i * 90) + 'ms'); el.classList.add('b22'); });
+    if (c && scrollY < 80) { var duo = c.querySelector('.mc-duo'); if (duo) { [].forEach.call(duo.querySelectorAll('.mc-c'), function (el, i) { el.style.setProperty('--d22', (80 + i * 220) + 'ms'); }); duo.classList.add('sp22'); } }
+    if (!('IntersectionObserver' in window)) return;
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; io2.unobserve(e.target); e.target.classList.add('fx21on'); }); }, { threshold: .2 });
+    var k = 0; [].forEach.call(document.querySelectorAll('.crs-thumb, #ev-rail > li, .ev-say, .ev-fact, .ev-big, h2.mc-sec'), function (el) { el.classList.add('fx21'); if (!el.matches('.crs-thumb, .ev-big, h2.mc-sec')) el.style.setProperty('--d22', ((k++ % 3) * 60) + 'ms'); io2.observe(el); });
+  }
+  if (document.readyState === 'complete') setTimeout(start, 120); else addEventListener('load', function () { setTimeout(start, 120); });
 })();
+/* ── 21판(12-01) 끝 ── */

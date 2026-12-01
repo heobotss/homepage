@@ -1689,3 +1689,98 @@ html.gm-open,html.gm-open body{overflow:hidden}
 /* PC 마우스 자국 */
 .mtrail{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none;mix-blend-mode:screen}
 /* ── 19판 12-01 끝 ── */
+/* ── 20판 12-01 시작 ── */
+/* 문구와 카드를 한 덩이로(자리는 공용 스크립트가 무대 높이에 맞춰 잡는다) */
+.door.d19 .doors li{will-change:transform,opacity;transform-origin:50% 60%}
+.door.d19 .doors a{position:relative}
+.door.d19 .pk-free{transform-origin:50% 0}
+@property --a19{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* 가(a) 폭발: 다 펼쳐진 뒤 화살표가 한 번 튄다 · 터지는 순간 고리가 퍼진다 */
+@keyframes pop19{0%{transform:scale(.4)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes ring19{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(3.4)}}
+.v19-a.opened .doors .go svg{animation:pop19 .6s cubic-bezier(.2,.7,.2,1) both}
+.v19-a.opened .doors li:nth-child(2) .go svg{animation-delay:.12s}
+.fx:not(.nostars) .v19-a .door-stick::after{content:"";position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:1.5px solid rgba(143,180,255,.9);opacity:0;pointer-events:none;z-index:1}
+.fx:not(.nostars) .v19-a.opened .door-stick::after{animation:ring19 1.1s cubic-bezier(.2,.7,.2,1) 1 both}
+/* 나(b) 빛줄기: 카드 테두리를 빛이 한 바퀴 돈다 */
+@keyframes sweep19{0%{--a19:0deg;opacity:1}85%{opacity:1}100%{--a19:360deg;opacity:0}}
+.v19-b .doors a::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a19),transparent 0 62%,rgba(91,143,250,.9) 80%,#fff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none}
+.v19-b.opened .doors a::after{animation:sweep19 1.9s cubic-bezier(.4,0,.2,1) 1 both}
+.v19-b.opened .doors li:nth-child(2) a::after{animation-delay:.25s}
+/* 다(c) 갈라짐: 다 들어온 뒤 화살표가 굴러 들어온다 */
+@keyframes roll19{0%{transform:rotate(-200deg) scale(.5)}100%{transform:rotate(0) scale(1)}}
+.v19-c.opened .doors .go svg{animation:roll19 .7s cubic-bezier(.2,.7,.2,1) both}
+.v19-c.opened .doors li:nth-child(2) .go svg{animation-delay:.14s}
+@media (prefers-reduced-motion:reduce){.door.d19 .doors a::after,.door.d19 .door-stick::after{display:none}}
+/* ── 20판 12-01 끝 ── */
+/* ── 21판 12-01 시작 ── */
+.fxl{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+.mtrail{display:none}
+@property --a22{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* 재료 하나: 테두리를 도는 1px 빛 줄(머리는 흰빛, 꼬리는 파랑) */
+@keyframes beam22{0%{--a22:0deg;opacity:1}80%{opacity:1}100%{--a22:360deg;opacity:0}}
+@keyframes pop22{0%{transform:scale(.84)}100%{transform:scale(1)}}
+@keyframes ring22{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+
+/* ── 홈(가 버전) 다듬기: 붉은 점·흐린 원·튀는 화살표를 빼고, 정점은 가로 빛 줄 한 가닥 + 얇은 고리 ── */
+.door.d19 .who,.door.d19 .burst{display:none!important}
+.fx:not(.nostars) .door.d19 .count-in b{font-weight:600;color:#fff}
+.door.d19.v19-a .doors .go svg{animation:none}
+.door.d19.v19-a.opened .doors .go svg{animation:pop22 .2s cubic-bezier(.16,1,.3,1) both}
+.door.d19.v19-a .doors a::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;filter:drop-shadow(0 0 5px rgba(91,143,250,.55));background:conic-gradient(from var(--a22),transparent 0 80%,rgba(91,143,250,.85) 93%,#fff 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none}
+.door.d19.v19-a.opened .doors a::after{animation:beam22 .62s cubic-bezier(.4,0,.2,1) 1 both}
+.door.d19.v19-a.opened .doors li:nth-child(2) a::after{animation-delay:.07s}
+.fx:not(.nostars) .door.d19.v19-a .door-stick::before{content:"";position:absolute;left:-10%;right:-10%;top:var(--fy22,52%);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 30%,rgba(255,255,255,.95) 70%,transparent);transform:scaleX(0);opacity:0;pointer-events:none;z-index:2}
+@keyframes line22{0%{transform:scaleX(0);opacity:1}28%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.fx:not(.nostars) .door.d19.v19-a.fl22 .door-stick::before{animation:line22 .42s cubic-bezier(.16,1,.3,1) 1 both}
+.fx:not(.nostars) .door.d19.v19-a .door-stick::after{content:"";position:absolute;left:50%;top:var(--fy22,52%);width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1px solid rgba(143,180,255,.9);opacity:0;animation:none;pointer-events:none;z-index:1}
+@keyframes halo22{0%{opacity:.55;transform:scale(.1)}100%{opacity:0;transform:scale(4.4)}}
+.fx:not(.nostars) .door.d19.v19-a.fl22 .door-stick::after{animation:halo22 .42s cubic-bezier(.16,1,.3,1) 1 both}
+
+/* ── 트레이너: 강의 카드 테두리를 빛 한 줄이 돌고, 화살표 단추에서 닫힌다 ── */
+@keyframes rise22{0%{opacity:0;transform:translateY(18px) scale(.985)}100%{opacity:1;transform:none}}
+.mc-c.b22{animation:rise22 .4s cubic-bezier(.16,1,.3,1) var(--d22,0ms) both}
+.mc-c.b22::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;filter:drop-shadow(0 0 5px rgba(91,143,250,.55));background:conic-gradient(from var(--a22),transparent 0 70%,rgba(91,143,250,.9) 90%,#fff 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none;animation:beam22 .6s cubic-bezier(.4,0,.2,1) calc(var(--d22,0ms) + .12s) 1 both}
+.mc-c.b22 .ft i{position:relative;animation:pop22 .18s cubic-bezier(.16,1,.3,1) calc(var(--d22,0ms) + .66s) both}
+.mc-c.b22 .ft i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(143,180,255,.9);opacity:0;animation:ring22 .28s ease-out calc(var(--d22,0ms) + .66s) 1 both;pointer-events:none}
+/* ── 센터: 카드 옆 여백의 등뼈 선이 자라며 카드가 차례로 켜진다 ── */
+.mc-duo.sp22{position:relative}
+.mc-duo.sp22::before{content:"";position:absolute;left:-9px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(91,143,250,.7),rgba(91,143,250,.7) 92%,#fff);transform-origin:50% 0;animation:grow22 .6s cubic-bezier(.4,0,.2,1) both,fade22 .5s .7s ease forwards;pointer-events:none}
+@keyframes grow22{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes fade22{to{opacity:.12}}
+@keyframes lit22{0%{opacity:.4;transform:translateX(-8px);box-shadow:inset 1px 0 0 rgba(143,180,255,.9)}60%{opacity:1;transform:none}100%{opacity:1;transform:none;box-shadow:inset 0 0 0 rgba(143,180,255,0)}}
+.mc-duo.sp22 .mc-c{animation:lit22 .42s cubic-bezier(.16,1,.3,1) var(--d22,0ms) both}
+@keyframes top22{0%,100%{opacity:0}35%{opacity:.75}}
+.mc-duo.sp22 .mc-c::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);opacity:0;animation:top22 .34s ease-out .64s 1 both;pointer-events:none}
+@media (min-width:901px){
+  .mc-duo.sp22::before{left:0;right:0;top:-12px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,rgba(91,143,250,.7),rgba(91,143,250,.7) 92%,#fff);transform-origin:0 50%;animation:growx22 .6s cubic-bezier(.4,0,.2,1) both,fade22 .5s .7s ease forwards}
+  @keyframes growx22{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+  @keyframes lit22{0%{opacity:.4;transform:translateY(-8px);box-shadow:inset 0 1px 0 rgba(143,180,255,.9)}60%{opacity:1;transform:none}100%{opacity:1;transform:none;box-shadow:inset 0 0 0 rgba(143,180,255,0)}}
+}
+/* ── 강의: 꺼져 있던 화면이 켜지고 바로 선다 ── */
+.crs-thumb.fx21{position:relative}
+.crs-thumb.fx21 img{filter:brightness(.34) saturate(.6);transform:perspective(900px) rotateY(-9deg) scale(.97)}
+@keyframes on22{0%{filter:brightness(.34) saturate(.6);transform:perspective(900px) rotateY(-9deg) scale(.97)}33%{filter:brightness(.34) saturate(.6)}47%{filter:brightness(1.1) saturate(1)}70%{filter:brightness(1) saturate(1)}100%{filter:none;transform:none}}
+.crs-thumb.fx21.fx21on img{animation:on22 .9s cubic-bezier(.16,1,.3,1) both}
+.crs-thumb.fx21::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff 60%,rgba(143,180,255,.9));transform:scaleX(0);transform-origin:0 50%;opacity:0;z-index:2;pointer-events:none}
+@keyframes edge22{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.crs-thumb.fx21.fx21on::before{animation:edge22 .42s cubic-bezier(.16,1,.3,1) both}
+.crs-thumb.fx21::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(214,232,255,.16),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none}
+@keyframes shine22{to{transform:translateX(560%) skewX(-18deg)}}
+.crs-thumb.fx21.fx21on::after{animation:shine22 .45s .38s cubic-bezier(.4,0,.2,1) 1 both}
+/* ── 결과·후기: 돌리지 않는다. 가림막이 걷히고, 큰 숫자 밑에 빛 줄이 그어진다 ── */
+#ev-rail > li.fx21{clip-path:inset(0 0 100% 0);transition:clip-path .44s cubic-bezier(.16,1,.3,1) var(--d22,0ms)}
+#ev-rail > li.fx21 img{transform:scale(1.06);transition:transform .75s cubic-bezier(.16,1,.3,1) var(--d22,0ms)}
+#ev-rail > li.fx21.fx21on{clip-path:inset(0 0 0 0)}
+#ev-rail > li.fx21.fx21on img{transform:none}
+.ev-say.fx21,.ev-fact.fx21{opacity:0;transform:translateY(12px);transition:opacity .36s ease var(--d22,0ms),transform .36s cubic-bezier(.16,1,.3,1) var(--d22,0ms)}
+.ev-say.fx21.fx21on,.ev-fact.fx21.fx21on{opacity:1;transform:none}
+.ev-big.fx21{position:relative;display:inline-block}
+.ev-big.fx21::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,#fff,rgba(91,143,250,.5));transform:scaleX(0);transform-origin:0 50%;transition:transform .18s cubic-bezier(.16,1,.3,1) .45s}
+.ev-big.fx21.fx21on::after{transform:scaleX(1)}
+/* ── 스크롤: 불티 대신 단락 표시 점만 한 번 켜진다 ── */
+@keyframes dot22{0%{transform:translateY(-1px) scale(0);box-shadow:0 0 0 0 rgba(255,255,255,.9)}60%{transform:translateY(-1px) scale(1.25);box-shadow:0 0 0 5px rgba(255,255,255,0)}100%{transform:translateY(-1px) scale(1)}}
+h2.mc-sec.fx21 b::before{transform:translateY(-1px) scale(0)}
+h2.mc-sec.fx21.fx21on b::before{animation:dot22 .32s cubic-bezier(.16,1,.3,1) .2s both}
+@media (prefers-reduced-motion:reduce){.fxl{display:none}.mc-c.b22::after,.mc-duo.sp22::before,.mc-duo.sp22 .mc-c::after,.crs-thumb.fx21::before,.crs-thumb.fx21::after{display:none}.crs-thumb.fx21 img,#ev-rail > li.fx21,.ev-say.fx21,.ev-fact.fx21{filter:none;transform:none;clip-path:none;opacity:1;animation:none}}
+/* ── 21판 12-01 끝 ── */
