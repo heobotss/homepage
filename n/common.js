@@ -853,7 +853,7 @@ const 교육인원 = '';
     function runAuto(fast) {
       if (autoTw) autoTw.kill();
       const A19 = el.classList.contains('d19'); /* 19판: 스크롤하지 않아도 문 둘까지 저절로 펼친다 */
-      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : .9, duration: A19 ? (fast ? 1.5 : 4.2) : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
+      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? .2 : .9), duration: A19 ? (fast ? 1.3 : 2.4) : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
     }
     open.addEventListener('focusin', () => { if (p < .9) scrollTo(0, endY()); });
     open.querySelectorAll('.doors a').forEach(a => a.addEventListener('click', e => {
