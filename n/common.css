@@ -1847,3 +1847,21 @@ h2.mc-sec.fx21.fx21on b::before{animation:dot22 .32s cubic-bezier(.16,1,.3,1) .2
 }
 @media (prefers-reduced-motion:reduce){.bm23{display:none}.c-stack.sp22 .mc-c{animation:none}}
 /* ── 23판 12-01 끝 ── */
+/* ── 24판 12-01 시작 ── */
+/* 홈: 대표 문구는 언제나 두 줄 */
+.door.d19 .door-title h1 br{display:inline!important}
+@media (min-width:901px){.door.d19 .door-title h1{max-width:none!important;font-size:clamp(44px,4.6vw,66px)!important;line-height:1.14}}
+.fx:not(.nostars) .door.d19 .count-in{top:calc((100vh - var(--bar)) * .5);top:calc((100svh - var(--bar)) * .5)}
+/* 문구와 카드 사이를 잇는 묻는 한 줄(양옆 가는 선) */
+.door-ask19{display:flex;align-items:center;justify-content:center;gap:18px;max-width:1040px;margin:0 auto 20px;color:#D5DCEA;font-size:16px;font-weight:500;letter-spacing:.16em;white-space:nowrap}
+.door-ask19::before,.door-ask19::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(143,180,255,.5))}
+.door-ask19::after{background:linear-gradient(90deg,rgba(143,180,255,.5),transparent)}
+/* 카드 테두리는 고른 1px 선으로(별 점 테두리 대신) */
+.door.d19 .doors a{box-shadow:inset 0 0 0 1px rgba(143,180,255,.3),0 24px 60px -30px rgba(30,70,180,.5)}
+.door.d19 .doors a:hover,.door.d19 .doors a:focus-visible{box-shadow:inset 0 0 0 1px rgba(143,180,255,.7),0 24px 60px -24px rgba(40,90,220,.6)}
+.door.d19 .pk-free{margin-top:16px}
+@media (max-width:720px){
+  .door-ask19{gap:12px;margin-bottom:14px;font-size:13.5px;letter-spacing:.12em}
+  .door.d19 .pk-free{margin-top:12px}
+}
+/* ── 24판 12-01 끝 ── */

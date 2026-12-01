@@ -687,11 +687,17 @@ const 교육인원 = '';
     const bk19 = t => { t = t - 1; return t * t * (2.70158 * t + 1.70158) + 1; };
     const bump19 = (v, a, b) => Math.sin(seg(v, a, b) * Math.PI);
     function v19clear() { lis19.forEach(li => { li.style.transform = ''; li.style.filter = ''; }); if (free19) free19.style.transform = ''; }
-    function v19place() { /* 문구와 카드 사이가 벌어지지 않게: 둘을 붙여 무대 가운데에 세운다 */
+    function v19place() { /* 24판: 문구는 위쪽에, 카드 두 장은 「조금 스크롤한 뒤의 화면 가운데」에 세운다. 무대는 한 화면보다 조금 길다 */
       if (!D19 || !el.closest('.fx') || root.classList.contains('nostars')) return;
-      const H = stick.clientHeight, th = title.offsetHeight, oh = open.offsetHeight, gap = innerWidth <= 720 ? 18 : 30;
-      const top0 = Math.max(H * .03, (H - (th + gap + oh)) * .8); /* 23판: 들어오자마자 스크롤해도 카드가 화면에 남게 아래쪽에 세운다 */
-      title.style.top = top0.toFixed(1) + 'px'; open.style.bottom = Math.max(8, H - (top0 + th + gap + oh)).toFixed(1) + 'px';
+      const ph = innerWidth <= 720, Hv = Math.max(420, innerHeight - BAR), th = title.offsetHeight, oh = open.offsetHeight;
+      const dz = open.querySelector('.doors'), dzTop = dz ? dz.offsetTop : 0, dzH = dz ? dz.offsetHeight : oh;
+      const topT = Hv * (ph ? .08 : .1);
+      let openTop = Hv / 2 + (ph ? 150 : 96) - dzH / 2 - dzTop;
+      openTop = Math.max(openTop, topT + th + (ph ? 34 : 84));
+      const total = Math.max(Hv, openTop + oh + (ph ? 22 : 40));
+      stick.style.height = total.toFixed(0) + 'px'; stick.style.minHeight = '0';
+      title.style.top = topT.toFixed(1) + 'px'; open.style.top = openTop.toFixed(1) + 'px'; open.style.bottom = 'auto';
+      stick.style.setProperty('--fy22', (openTop + dzTop + dzH / 2).toFixed(0) + 'px');
     }
     function v19cards(pp) {
       if (!V19) return;
@@ -853,7 +859,7 @@ const 교육인원 = '';
       gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.round(r.left * dpr), Math.round((H - bot) * dpr), Math.round(r.width * dpr), Math.round((bot - top) * dpr));
       bind();
       gl.uniform1f(PG.U.T, t); gl.uniform1f(PG.U.P1, p1); gl.uniform1f(PG.U.P2, p2); gl.uniform1f(PG.U.RX, rx); gl.uniform1f(PG.U.RY, ry); gl.uniform1f(PG.U.ASP, asp); gl.uniform1f(PG.U.PX, dpr); gl.uniform1f(PG.U.SC, sc);
-      gl.uniform1f(PG.U.REV, st.rev); gl.uniform1f(PG.U.G, st.g); gl.uniform1f(PG.U.GS, GS); gl.uniform1f(PG.U.PS, ps); gl.uniform1f(PG.U.OY, oy); gl.uniform1f(PG.U.A, br * (D19 ? 1 - .45 * seg(p, .82, 1) : 1)); /* 22판: 다 선 뒤에는 테두리 점을 가라앉혀 카드 이름이 가장 밝게 */
+      gl.uniform1f(PG.U.REV, st.rev); gl.uniform1f(PG.U.G, st.g); gl.uniform1f(PG.U.GS, GS); gl.uniform1f(PG.U.PS, ps); gl.uniform1f(PG.U.OY, oy); gl.uniform1f(PG.U.A, br * (D19 ? 1 - seg(p, .8, .97) : 1)); /* 24판: 카드가 선 뒤에는 별을 끈다 — 테두리는 카드의 고른 선이 맡는다(점 테두리는 조잡하고 스크롤 때 밀렸다) */ /* 22판: 다 선 뒤에는 테두리 점을 가라앉혀 카드 이름이 가장 밝게 */
       gl.drawArrays(gl.POINTS, 0, N);
       gl.disable(gl.SCISSOR_TEST); gl.viewport(0, 0, Math.round(W * dpr), Math.round(H * dpr));
       const x = .98, y = asp < .95 ? -.88 : -.42, z = .42, a = t * .05 + ry, cA = Math.cos(a), sA = Math.sin(a), x1 = cA * x + sA * z, z1 = -sA * x + cA * z, cX = Math.cos(rx), sX = Math.sin(rx), y2 = cX * y - sX * z1, z2 = sX * y + cX * z1, pz = 1.9 / (2.7 - z2), fit = Math.min(1, asp / 1.2) * sc * ps;
@@ -1421,10 +1427,29 @@ const 교육인원 = '';
   }
   /* 빛 자국: PC 는 마우스, 휴대폰은 손가락(스크롤을 막지 않게 듣기만 한다) */
   if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; add(e.clientX, e.clientY, performance.now()); }, { passive: true });
-  var tv = null;
-  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (!t || e.touches.length > 1) return; pts.length = 0; tv = { x: t.clientX, y: t.clientY, t: performance.now(), vx: 0, vy: 0, x0: t.clientX, y0: t.clientY, t0: performance.now() }; add(tv.x, tv.y, tv.t); }, { passive: true });
-  addEventListener('touchmove', function (e) { var t = e.touches[0]; if (!t || !tv) return; var now = performance.now(), dt = Math.max(1, now - tv.t); tv.vx = tv.vx * .5 + (t.clientX - tv.x) / dt * .5; tv.vy = tv.vy * .5 + (t.clientY - tv.y) / dt * .5; tv.x = t.clientX; tv.y = t.clientY; tv.t = now; add(tv.x, tv.y, now); }, { passive: true });
-  function tend() { if (!tv) return; var mv = Math.abs(tv.x - tv.x0) + Math.abs(tv.y - tv.y0), dt = performance.now() - tv.t0; if (mv < 12 && dt < 400) { pts.length = 0; firework(tv.x0, tv.y0); } tv = null; kick(); } /* 23판: 손을 떼면 선은 그 자리에서 꺼진다(혼자 뻗지 않는다). 톡 누른 것이면 작은 불꽃 */
+  var tv = null, tjob = false;
+  /* 24판: 화면이 밀리는 동안 브라우저는 손가락 위치를 띄엄띄엄(약 0.2초마다) 알려 준다 → 그 사이는 화면이 밀린 만큼으로 손가락 자리를 이어 그린다 */
+  function follow(now) {
+    if (!tv) { tjob = false; return false; }
+    var dt = Math.min(260, Math.max(0, now - tv.te));                      /* 마지막으로 위치를 받은 뒤 흐른 시간 */
+    var ex = tv.x + tv.vx * dt, ey = tv.y + tv.vy * dt - ((window.scrollY || 0) - tv.sy);   /* 좌우는 가던 빠르기로, 위아래는 화면이 밀린 만큼 */
+    tv.cx += (ex - tv.cx) * .4; tv.cy += (ey - tv.cy) * .4;
+    var n = pts.length;
+    if (n > 1) { var l = pts[n - 1], q = pts[n - 2], mx = tv.cx - l.x, my = tv.cy - l.y;   /* 가던 방향을 거슬러 조금(14px 안) 되돌아가는 점은 떨림이라 버린다 */
+      if (mx * (l.x - q.x) + my * (l.y - q.y) < 0 && mx * mx + my * my < 196) return true; }
+    if (tv.cy > -40 && tv.cy < H + 40) add(tv.cx, tv.cy, now);
+    return true;
+  }
+  function tset(t, first) {
+    var now = performance.now(), sy = window.scrollY || 0;
+    if (first || !tv) tv = { x: t.clientX, y: t.clientY, cx: t.clientX, cy: t.clientY, sy: sy, te: now, vx: 0, vy: 0, x0: t.clientX, y0: t.clientY, t0: now, s0: sy };
+    else { var d = Math.max(8, now - tv.te), nvx = (t.clientX - tv.x) / d, nvy = ((t.clientY - tv.y) + (sy - tv.sy)) / d;   /* vy 는 화면이 밀린 것으로 설명되지 않는 나머지 움직임 */
+      tv.vx = Math.max(-2, Math.min(2, nvx)); tv.vy = Math.max(-2, Math.min(2, nvy)); tv.x = t.clientX; tv.y = t.clientY; tv.sy = sy; tv.te = now; }
+    if (!tjob) { tjob = true; jobs.push(follow); } kick();
+  }
+  addEventListener('touchstart', function (e) { var t = e.touches[0]; if (!t || e.touches.length > 1) return; pts.length = 0; tset(t, true); add(t.clientX, t.clientY, performance.now()); }, { passive: true });
+  addEventListener('touchmove', function (e) { var t = e.touches[0]; if (!t) return; tset(t, false); }, { passive: true });
+  function tend() { if (!tv) return; var mv = Math.abs(tv.x - tv.x0) + Math.abs(tv.y - tv.y0) + Math.abs((window.scrollY || 0) - tv.s0), dt = performance.now() - tv.t0; if (mv < 12 && dt < 400) { pts.length = 0; firework(tv.x0, tv.y0); } tv = null; kick(); }
   addEventListener('touchend', tend, { passive: true }); addEventListener('touchcancel', tend, { passive: true });
 
   function ribbon(now) {
@@ -1432,12 +1457,13 @@ const 교육인원 = '';
     x.lineCap = 'round'; x.lineJoin = 'round';
     for (var pass = 0; pass < 2; pass++) {
       for (var i = 1; i < pts.length - 1; i += 5) {
-        var j = Math.min(pts.length - 2, i + 5), mid = pts[Math.min(pts.length - 1, (i + j) >> 1)], k = 1 - (now - mid.t) / LIFE; if (k <= 0) continue; var e = k * k;
+        var j = (i + 5 >= pts.length - 4) ? pts.length - 2 : i + 5, last = j >= pts.length - 2, mid = pts[Math.min(pts.length - 1, (i + j) >> 1)], k = 1 - (now - mid.t) / LIFE; if (k <= 0) continue; var e = k * k;
         if (pass === 0) { x.strokeStyle = 'rgba(52,112,255,' + (e * .42).toFixed(3) + ')'; x.lineWidth = 2 + e * 10; x.shadowColor = 'rgba(64,126,255,.95)'; x.shadowBlur = 20; }
         else { x.strokeStyle = 'rgba(214,232,255,' + (e * .96).toFixed(3) + ')'; x.lineWidth = .5 + e * 1.5; x.shadowColor = 'rgba(126,174,255,.9)'; x.shadowBlur = 6; }
         x.beginPath(); x.moveTo((pts[i - 1].x + pts[i].x) / 2, (pts[i - 1].y + pts[i].y) / 2);
         for (var q = i; q <= j; q++) { var b = pts[q], n2 = pts[q + 1]; x.quadraticCurveTo(b.x, b.y, (b.x + n2.x) / 2, (b.y + n2.y) / 2); }
-        x.stroke();
+        if (last) x.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+        x.stroke(); if (last) break;
       }
     }
     x.shadowBlur = 0;
