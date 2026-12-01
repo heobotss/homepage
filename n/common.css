@@ -1892,3 +1892,10 @@ html.gm-open header.top{position:fixed;top:0;left:0;right:0}
 .card .crs-parts a{display:inline;min-height:0;min-width:0}
 @media (max-width:720px){.sublinks a:last-child:nth-child(odd){grid-column:1 / -1}}
 /* ── 28판 12-01 끝 ── */
+/* ── 30판 12-01 시작 ── */
+.crs-thumb{border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+/* 그림 바탕(#070D19)이 별이 깔린 사이트 바탕보다 조금 어두워 네모가 비쳤다 → 그림은 그대로 두고 가장자리만 바탕으로 스며들게 */
+.crs-thumb img{-webkit-mask-image:radial-gradient(ellipse 74% 82% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 74% 82% at 50% 50%,#000 62%,transparent 100%)}
+@media (max-width:900px){.crs-thumb{border-radius:0}}
+.crs-thumb.fx21::before{display:none}
+/* ── 30판 12-01 끝 ── */
