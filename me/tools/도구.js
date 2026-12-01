@@ -41,13 +41,13 @@
 
   function 목록() {
     var h = '<h1>내 프로그램</h1><p class="lead">설치 없이 여기서 바로 씁니다.</p>';
-    [["free", "무료"], ["member", "멤버십"], ["center", "센터 플랜"]].forEach(function (t) {
+    [["free", "무료"], ["member", "멤버십"], ["center", "센터 멤버십"]].forEach(function (t) {
       h += '<p class="tier">' + t[1] + '</p><div class="grid">';
       도구.filter(function (d) { return d.층 === t[0] && !d.설정; }).forEach(function (d) {
         var 됨 = 쓸수있나(d);
         var 곳 = !됨 ? "/plan/" : (d.주소 || "#" + d.id);
         h += '<a class="tool' + (됨 ? "" : " off") + '" href="' + 곳 + '"><b>' + esc(d.이름) + "</b><span>" +
-          esc(됨 ? d.말 : (t[0] === "center" ? "센터 플랜에서 씁니다" : "멤버십에서 씁니다")) + "</span></a>";
+          esc(됨 ? d.말 : (t[0] === "center" ? "센터 멤버십에서 씁니다" : "멤버십에서 씁니다")) + "</span></a>";
       });
       h += "</div>";
       // 센터 등록은 프로그램이 아니라 처음 한 번 하는 설정 — 칸 수(9개)에 넣지 않고 한 줄로
@@ -425,7 +425,7 @@
     var id = location.hash.slice(1);
     var d = 도구.filter(function (x) { return x.id === id; })[0];
     if (d && d.그림) {
-      if (!쓸수있나(d)) { 그리기(머리(d.이름, d.층 === "center" ? "센터 플랜에서 씁니다." : "멤버십에서 씁니다.") + '<p><a href="/plan/">플랜 보기</a></p>'); return; }
+      if (!쓸수있나(d)) { 그리기(머리(d.이름, d.층 === "center" ? "센터 멤버십에서 씁니다." : "멤버십에서 씁니다.") + '<p><a href="/plan/">플랜 보기</a></p>'); return; }
       d.그림(); return;
     }
     목록();

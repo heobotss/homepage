@@ -804,7 +804,7 @@ const 교육인원 = '';
       p1 = easeIO(seg(p, 0, .55)); p2 = easeIO(seg(p, .42, .9));
       const o = easeIO(seg(p, .62, .94));
       open.style.opacity = o.toFixed(3); open.style.visibility = o > .01 ? 'visible' : 'hidden'; open.style.pointerEvents = o > .4 ? 'auto' : 'none';
-      if (!intro) title.style.opacity = innerWidth <= 720 || tight ? (1 - seg(p, .56, .72)).toFixed(3) : 1;
+      if (!intro) title.style.opacity = (el.classList.contains('d19') ? tight : (innerWidth <= 720 || tight)) ? (1 - seg(p, .56, .72)).toFixed(3) : 1; /* 19판: 제목(대표 문구)은 겹칠 때만 빠진다 */
       if (cue) cue.style.opacity = !intro && p < .6 ? 1 : 0;
       open.style.transform = 'translateY(' + (16 * (1 - o)).toFixed(1) + 'px)';
       el.classList.toggle('opened', p > .9);
@@ -844,7 +844,7 @@ const 교육인원 = '';
     const endY = () => docTop() - BAR + (el.offsetHeight - stick.offsetHeight) * .95;
     function update() {
       const span = el.offsetHeight - stick.offsetHeight;
-      const raw = span > 0 ? clamp((scrollY - docTop() + BAR) / span / .95, 0, 1) : 1;
+      const raw = span > 0 ? clamp((scrollY - docTop() + BAR) / span / .95, 0, 1) : 0; /* 19판: 스크롤 구간이 없으면(저절로 펼치는 판) 진행은 auto 가 맡는다 */
       p = clamp(auto.p + (1 - auto.p) * raw, 0, 1);
       if (intro && scrollY > 24) endIntro();
       apply();
@@ -852,7 +852,8 @@ const 교육인원 = '';
     let autoTw = null;
     function runAuto(fast) {
       if (autoTw) autoTw.kill();
-      autoTw = gsap.to(auto, { p: .42, delay: fast ? 0 : .9, duration: fast ? 1 : 2.2, ease: 'power2.inOut', onUpdate: update, onComplete: update });
+      const A19 = el.classList.contains('d19'); /* 19판: 스크롤하지 않아도 문 둘까지 저절로 펼친다 */
+      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : .9, duration: A19 ? (fast ? 1.5 : 4.2) : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
     }
     open.addEventListener('focusin', () => { if (p < .9) scrollTo(0, endY()); });
     open.querySelectorAll('.doors a').forEach(a => a.addEventListener('click', e => {
@@ -1369,3 +1370,37 @@ const 교육인원 = '';
 
 /* 11-13 로그인돼 있으면 메뉴바 「로그인」을 「내 강의실」로 (계정 세션은 hb-auth 에 있다 · 주소는 같은 /vod/) */
 (function(){function f(){try{if(!localStorage.getItem("hb-auth"))return;var a=document.querySelector('a.me[href="/vod/"]');if(a){a.textContent="마이 페이지";a.href="/my/";}}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();})();
+
+/* ── 19판(12-01): PC 마우스 자국 — 얇은 파란 선이 따라오고, 지나간 자국은 서서히 사라진다 ── */
+(function () {
+  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.createElement('canvas'); c.className = 'mtrail'; c.setAttribute('aria-hidden', 'true');
+  var x = c.getContext('2d'); if (!x) return;
+  (document.body || document.documentElement).appendChild(c);
+  var W = 0, H = 0, d = Math.min(2, window.devicePixelRatio || 1), pts = [], raf = 0, LIFE = 620;
+  function size() { W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var n = pts.length, t = performance.now();
+    if (n && Math.abs(pts[n - 1].x - e.clientX) + Math.abs(pts[n - 1].y - e.clientY) < 2) return;
+    pts.push({ x: e.clientX, y: e.clientY, t: t }); if (pts.length > 120) pts.shift();
+    if (!raf) raf = requestAnimationFrame(draw);
+  }, { passive: true });
+  function draw(now) {
+    raf = 0; x.clearRect(0, 0, W, H);
+    while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    if (pts.length > 2) {
+      x.lineCap = 'round'; x.lineJoin = 'round';
+      for (var i = 1; i < pts.length - 1; i++) {
+        var a = pts[i - 1], b = pts[i], n2 = pts[i + 1], k = 1 - (now - b.t) / LIFE; if (k <= 0) continue;
+        var mx0 = (a.x + b.x) / 2, my0 = (a.y + b.y) / 2, mx1 = (b.x + n2.x) / 2, my1 = (b.y + n2.y) / 2;
+        x.strokeStyle = 'rgba(132,174,255,' + (k * k * .8).toFixed(3) + ')'; x.lineWidth = .5 + k * 1.3;
+        x.beginPath(); x.moveTo(mx0, my0); x.quadraticCurveTo(b.x, b.y, mx1, my1); x.stroke();
+      }
+      var h = pts[pts.length - 1], hk = 1 - (now - h.t) / LIFE;
+      if (hk > 0) { x.fillStyle = 'rgba(200,220,255,' + (hk * .9).toFixed(3) + ')'; x.beginPath(); x.arc(h.x, h.y, 1.6, 0, 6.283); x.fill(); }
+    }
+    if (pts.length) raf = requestAnimationFrame(draw);
+  }
+})();

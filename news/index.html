@@ -205,10 +205,10 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     document.querySelector(".lede").innerHTML = '월 9,900원 · 연 99,000원. 결제하면 프로그램과 첫 강의가 바로 열립니다. <a href="../pay/?p=membership-month" style="color:var(--blue)"><b>멤버십 시작하기 →</b></a><br>새 강의 소식만 받으시려면 아래에 메일을 적어 주세요.';
     document.title = "멤버십 — 허봇스";
   } else if (TIER === "센터") {
-    /* 12-01 센터 플랜은 판매 중 — 옛 「알림 받기」 링크로 온 분은 바로 시작하는 길을 먼저 보여 준다 */
-    $("#h1").innerHTML = "센터 플랜은 지금<br>바로 시작하실 수 있습니다";
-    document.querySelector(".lede").innerHTML = '월 49,900원 · 설치 없이 웹에서 · 연 결제 없음. <a href="../pay/?p=center-month" style="color:var(--blue)"><b>센터 플랜 시작하기 →</b></a><br>새 소식만 받으시려면 아래에 메일을 적어 주세요.';
-    document.title = "센터 플랜 — 허봇스";
+    /* 12-01 센터 멤버십은 판매 중 — 옛 「알림 받기」 링크로 온 분은 바로 시작하는 길을 먼저 보여 준다 */
+    $("#h1").innerHTML = "센터 멤버십은 지금<br>바로 시작하실 수 있습니다";
+    document.querySelector(".lede").innerHTML = '월 49,900원 · 설치 없이 웹에서 · 연 결제 없음. <a href="../pay/?p=center-month" style="color:var(--blue)"><b>센터 멤버십 시작하기 →</b></a><br>새 소식만 받으시려면 아래에 메일을 적어 주세요.';
+    document.title = "센터 멤버십 — 허봇스";
   }
 
   var W9 = TIER === "세미나9기";

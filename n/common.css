@@ -1644,3 +1644,48 @@ html.gm-open,html.gm-open body{overflow:hidden}
 @media (min-width:1001px){.gm-sheet{display:none!important}}
 @media (min-width:1001px) and (max-width:1180px){nav.gm{gap:18px!important;font-size:15px}}
 /* ── 17판 12-01 끝 ── */
+/* ── 19판 12-01 시작 ── */
+/* 문 장면(저절로 펼치는 판): 스크롤 구간 없이 한 화면 */
+.fx:not(.nostars) .door.d19{height:auto}
+.fx:not(.nostars) .door.d19 .door-stick{position:relative;top:auto}
+.door.d19 .door-pre{color:#C9D3E6;letter-spacing:.04em}
+.door.d19 .door-pre b{color:var(--ink);font-weight:600}
+.door.d19 .doors a{min-height:176px;padding:28px 40px 20px}
+.door.d19 .doors .go{justify-content:space-between;font-weight:600;padding-top:var(--s2)}
+.door.d19 .doors .go svg{box-sizing:content-box;width:18px;height:18px;padding:13px;border-radius:50%;background:var(--blue);color:var(--bg0);stroke-width:1.6;transition:transform .4s cubic-bezier(.2,.7,.2,1),background-color .25s}
+.door.d19 .doors a:hover .go svg,.door.d19 .doors a:focus-visible .go svg{transform:translateX(5px);background:var(--ink)}
+.door.d19 .pk-both{max-width:1040px;margin:14px auto 0;text-align:center;color:#D5DCEA;font-size:15px}
+.door.d19 .pk-both b{color:var(--ink);font-weight:600}
+.door.d19 .pk-free{max-width:1040px;margin:14px auto 0}
+.door.d19 .door-open{bottom:4%}
+.fx:not(.nostars) .door.d19 .door-title{top:7%}
+@media (min-width:901px){.door.d19 .pk-free{padding:18px 40px}.door.d19 .door-title h1{font-size:clamp(40px,4.2vw,60px)}.door.d19 .doors a{min-height:150px}}
+/* 노트북처럼 화면 높이가 낮으면 제목을 한 줄로 — 카드와 겹쳐 제목이 빠지는 일이 없게 */
+@media (min-width:901px) and (max-height:900px){
+  .door.d19 .door-title h1{max-width:none;font-size:clamp(34px,3.5vw,50px)}
+  .door.d19 .door-title h1 br{display:none}
+  .door.d19 .door-title .door-pre{margin-bottom:10px}
+  .fx:not(.nostars) .door.d19 .door-title{top:5%}
+  .door.d19 .doors a{min-height:140px;padding:24px 36px 16px}
+  .door.d19 .pk-free{padding:14px 36px}
+}
+@media (max-width:720px){
+  .door.d19 .doors{gap:8px}
+  .door.d19 .doors a{min-height:0;padding:14px 20px 8px;gap:0}
+  .door.d19 .doors b{font-size:23px}
+  .door.d19 .doors b br{display:none}
+  .door.d19 .doors .say{margin-top:4px;font-size:14px}
+  .door.d19 .doors .go{padding-top:2px;min-height:40px;font-size:14px}
+  .door.d19 .doors .go svg{width:15px;height:15px;padding:10px}
+  .door.d19 .pk-both{margin-top:10px;text-align:left;font-size:13px;line-height:1.5}
+  .door.d19 .pk-both .pc{display:none}
+  .door.d19 .pk-free{margin-top:10px;padding:12px 20px}
+  .door.d19 .door-pre{font-size:13px;margin-bottom:8px}
+  .door.d19 .door-title{text-align:left}
+  .door.d19 .door-title h1{margin-inline:0;font-size:clamp(26px,7.4vw,31px);line-height:1.2;font-weight:800;text-align:left}
+  .fx:not(.nostars) .door.d19 .door-title{top:3%}
+  .fx:not(.nostars) .door.d19 .door-open{bottom:10px}
+}
+/* PC 마우스 자국 */
+.mtrail{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none;mix-blend-mode:screen}
+/* ── 19판 12-01 끝 ── */
