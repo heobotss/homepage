@@ -121,9 +121,10 @@
       var out = 1 - seg(t, C.txtOut, C.txtOut + 0.6);
       var aI = seg(t, 0.15, 0.6) * out; show('mx-eyebrow', aI); show('mx-title', aI);
       show('mx-counter', seg(t, C.reveal[0] - 0.2, C.reveal[0] + 0.4) * out);
-      if (scan <= 0) { $('mx-num').textContent = Math.floor(reveal * N).toLocaleString('ko-KR'); $('mx-lbl').textContent = '곳을 지도에 찍는 중'; }
-      /* 훑기가 끝나기 전에 28,200에 닿고, 사라질 때까지 그대로 */
-      else { $('mx-num').textContent = Math.round(easeOut(seg(t, C.scan[0], C.scan[1] - 0.5)) * SHOWN).toLocaleString('ko-KR'); $('mx-lbl').textContent = '곳 · 전국 운동 시설 직접 집계'; }
+      /* 36판: 지도 연출 빠르기는 원래대로 두고, 숫자만 시작 약 3초에 28,200에 닿게(대표님 12-02) */
+      var cnt = seg(t, C.reveal[0], 3.0);
+      $('mx-num').textContent = Math.round(easeOut(cnt) * SHOWN).toLocaleString('ko-KR');
+      $('mx-lbl').textContent = cnt < 1 ? '곳을 지도에 찍는 중' : '곳 · 전국 운동 시설 직접 집계';
       show('mx-legend', seg(t, C.scan[0] + 0.4, C.scan[0] + 1.1) * out);
       var aF = seg(t, C.fin[0], C.fin[1]); show('mx-final', aF, (1 - aF) * 14);
       stage.style.setProperty('--veil', aF.toFixed(3));   /* 끝 문구가 뜰 때 위쪽을 어둡게 깔아 글씨가 점에 묻히지 않게 */
@@ -135,9 +136,7 @@
     var raf = 0, t0 = 0, vis = false;
     function loop() {
       if (!vis) { raf = 0; return; }
-      /* 35판: 1.65배 빨리 감기 — 28,200은 약 3초, 끝 문구는 약 4.5초. 다 끝난 뒤의 반짝임은 원래 빠르기 */
-      var real = (performance.now() - t0) / 1000, K = 1.65;
-      var t = Math.min(real * K, DUR) + Math.max(0, real - DUR / K); lastT = t; render(t);
+      var t = (performance.now() - t0) / 1000; lastT = t; render(t);   /* 36판: 35판의 전체 빨리 감기는 되돌림 */
       if (t >= DUR) stage.classList.add('done');
       raf = requestAnimationFrame(loop);
     }
