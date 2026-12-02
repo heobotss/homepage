@@ -440,7 +440,9 @@ a.m-s:hover{filter:brightness(1.12)}
     });
     무료프로그램.forEach(function (p) {
       var 썼나 = p.job ? !!한일(p.job) : p.rep ? 신청.some(function (r) { return r.kind === p.rep; }) : false;
-      if (썼나) 칸[p.a].push({ k: "프로그램", n: p.n, s: "d", t: "다시 열기", h: p.href });
+      var 돌아옴 = p.rep && (신청.filter(function (r) { return r.kind === p.rep; })[0] || {}).status === "bounced";
+      if (돌아옴) 칸[p.a].push({ k: "프로그램", n: p.n, s: "o", t: "메일이 돌아왔어요 · 다시 받기 →", h: p.href });
+      else if (썼나) 칸[p.a].push({ k: "프로그램", n: p.n, s: "d", t: "다시 열기", h: p.href });
       else 칸[p.a].push({ k: "프로그램", n: p.n, s: "o", t: p.쓰기, h: p.href });
     });
     멤버십프로그램.forEach(function (p) {
@@ -587,9 +589,12 @@ a.m-s:hover{filter:brightness(1.12)}
       st.push('<a class="m-st e" href="/me/tools/#blog"><p class="m-lab">내 블로그에서 고칠 곳</p><p class="v">아직 안 쟀어요</p><p class="s">무료로 재기 →</p></a>');
     }
     var 내리포트 = 신청.filter(function (r) { return r.kind === "trainer"; })[0];
-    if (내리포트) st.push('<a class="m-st" href="/report/"><p class="m-lab">트레이너 진단표</p><p class="v" style="font-size:19px;margin-top:12px">' + (내리포트.status === "sent" ? "메일로 보냈어요" : "만드는 중이에요") + '</p><p class="s">' + 날(내리포트.created_at) + " 신청</p></a>");
+    if (내리포트) st.push('<a class="m-st" href="/report/"><p class="m-lab">트레이너 진단표</p><p class="v" style="font-size:19px;margin-top:12px">' + (내리포트.status === "sent" ? "메일로 보냈어요" : 내리포트.status === "bounced" ? "메일이 돌아왔어요" : "만드는 중이에요") + '</p><p class="s">' + 날(내리포트.created_at) + " 신청</p></a>");
     else st.push('<a class="m-st e" href="/report/"><p class="m-lab">리뷰에 내 이름이 나온 횟수</p><p class="v">아직 안 쟀어요</p><p class="s">무료로 재기 →</p></a>');
-    var stats = '<h2 class="m-h2">허봇스가 잰 내 숫자</h2><section class="m-stats">' + st.slice(0, 3).join("") + "</section>";
+    /* 31판: 반송 띠 — 진단표가 메일로 못 가고 돌아왔으면 맨 위에 알린다 */
+    var 반송 = 신청.filter(function (r) { return r.status === "bounced"; })[0];
+    var 반송띠 = 반송 ? '<a href="' + (반송.kind === "center" ? "/center/check/" : "/report/") + '" style="display:block;margin:0 0 20px;padding:18px 20px;border:1px solid rgba(255,138,76,.55);border-radius:14px;background:rgba(255,138,76,.06);color:inherit;text-decoration:none"><b style="display:block;font-size:17px">진단표가 메일로 가지 못하고 돌아왔어요</b><span style="display:block;margin-top:6px;font-size:14px;color:#C3CBD8">지금 쓰는 메일을 적으면 바로 다시 보내 드려요 →</span></a>' : "";
+    var stats = 반송띠 + '<h2 class="m-h2">허봇스가 잰 내 숫자</h2><section class="m-stats">' + st.slice(0, 3).join("") + "</section>";
 
     /* ── 영역별 ── */
     var areas = 영역.map(function (A, i) {
