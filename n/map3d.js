@@ -22,13 +22,14 @@
   var api = null;
   function boot() {
     if (booted) return; booted = true;
-    var D = window.CENTERS, P = D.pts, N = P.length, TOTAL = D.total;
+    var D = window.CENTERS, P = D.pts, N = P.length;
+    var SHOWN = 28200;   /* 34판: 홈 숫자 카드와 같은 수(전국 운동 시설 직접 집계). 진단 프로그램 결과 23,225곳(D.total)은 세팅 비율 계산에만 쓴다 */
     var LON0 = 127.8, LAT0 = 36.0, CL = Math.cos(36 * Math.PI / 180);
     var WX = (127.92 - LON0) * CL, WY = -(37.342 - LAT0);
     var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, seg = function (t, a, b) { return clamp((t - a) / (b - a), 0, 1); };
     var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
     // v=3d 설정 그대로
-    var C = { DUR: 9.5, reveal: [0.4, 3.2], scan: [3.2, 5.4], zoom: [0.4, 7.6], txtOut: 5.6, fin: [6.9, 7.4], fast: true, calm: true, ring: 'once',
+    var C = { DUR: 9.5, reveal: [0.4, 3.2], scan: [3.2, 5.4], zoom: [0.4, 7.6], txtOut: 6.1, fin: [6.9, 7.4], fast: true, calm: true, ring: 'once',
       cam: function (t) { var a = seg(t, 0, 7.8); var z = Math.pow(a, 3.4); return { rot: -6 + 16 * a, tilt: 28 + 16 * a, zoom: 1 + z * 4.6, cx: WX * z, cy: 0.1 * (1 - z) + WY * z, ox: .62 - .12 * z, oy: .55 + .05 * z }; } };
     var DUR = C.DUR;
     var cv = document.getElementById('mx-cv'), cx = cv.getContext('2d');
@@ -55,6 +56,10 @@
     var scoreRGB = function (v) { return v >= 0.75 ? [168, 240, 255] : (v >= 0.5 ? [74, 157, 255] : [123, 108, 255]); };
     function sprite(r, g, b) { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'); var gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
       gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)'); gr.addColorStop(0.25, 'rgba(' + r + ',' + g + ',' + b + ',.35)'); gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c; }
+    /* 34판: 네모 대신 가장자리가 부드러운 작은 원 */
+    function dot(r, g, b) { var c = document.createElement('canvas'); c.width = c.height = 32; var x = c.getContext('2d'); var gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.3, 'rgba(' + r + ',' + g + ',' + b + ',1)'); gr.addColorStop(0.62, 'rgba(' + r + ',' + g + ',' + b + ',.85)'); gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return c; }
+    var DOT_B = BLUES.map(function (c) { return dot(c[0], c[1], c[2]); }), DOT_S = [[168, 240, 255], [74, 157, 255], [123, 108, 255]].map(function (c) { return dot(c[0], c[1], c[2]); });
     var SPR_B = BLUES.map(function (c) { return sprite(c[0], c[1], c[2]); }), SPR_S = [[168, 240, 255], [74, 157, 255], [123, 108, 255]].map(function (c) { return sprite(c[0], c[1], c[2]); }), SPR_W = sprite(220, 245, 255);
     var STARS = []; for (i = 0; i < 220; i++) STARS.push([rnd(), rnd(), rnd() * 1.2 + 0.2, rnd() * 6.283]);
     var LASERS = []; for (i = 0; i < 70; i++) LASERS.push({ j: Math.floor(rnd() * N), t: rnd(), len: 0.18 + rnd() * 0.22, side: rnd() < .5 ? -1 : 1 });
@@ -75,34 +80,33 @@
       var reveal = seg(t, C.reveal[0], C.reveal[1]), revSpan = C.reveal[1] - C.reveal[0];
       var scan = seg(t, C.scan[0], C.scan[1]), scanY = -2.6 + scan * 5.6;
       var zoomFade = seg(t, C.zoom[0], C.zoom[1]);
-      cx.lineWidth = 0.7; cx.strokeStyle = 'rgba(74,157,255,' + (0.26 * (1 - zoomFade * 0.4)) + ')'; cx.beginPath();
+      cx.lineWidth = 0.45; cx.strokeStyle = 'rgba(74,157,255,' + (0.2 * (1 - zoomFade * 0.4)) + ')'; cx.beginPath();
       for (i = 0; i < N; i++) { var jn = NB[i]; if (jn < 0 || ORD[i] > reveal || ORD[jn] > reveal) continue; cx.moveTo(sx[i], sy[i]); cx.lineTo(sx[jn], sy[jn]); }
       cx.stroke();
-      var dotR = 1.25 * (0.9 + 0.35 * Math.log2(cam.zoom + 1));
+      var dotR = 0.75 * (0.9 + 0.18 * Math.log2(cam.zoom + 1));   /* 34판: 점을 작고 둥글게(대표님 「굵을수록 촌스럽다」) */
       for (i = 0; i < N; i++) {
         var o = ORD[i]; if (o > reveal) continue;
         if (sx[i] < -20 || sx[i] > W + 20 || sy[i] < -20 || sy[i] > H + 20) continue;
         var age = t - (C.reveal[0] + o * revSpan);
         var scanned = scan > 0 && Y[i] < scanY;
         var near = scan > 0 && scan < 1 && Math.abs(Y[i] - scanY) < 0.1;
-        var tw = 0.8 + 0.2 * Math.sin(t * 1.6 + PH[i]) * Math.sin(t * 0.7 + PH[i] * 1.7);
+        var tw = 0.62 + 0.38 * Math.sin(t * 1.9 + PH[i]) * Math.sin(t * 0.8 + PH[i] * 1.7);   /* 끝나도 하나하나 은은하게 반짝 */
         r = dotR * ss[i];
-        var rgb, spr;
-        if (scanned) { rgb = scoreRGB(SC[i]); spr = SPR_S[SC[i] >= 0.75 ? 0 : (SC[i] >= 0.5 ? 1 : 2)]; } else { rgb = BLUES[HUE[i]]; spr = SPR_B[HUE[i]]; }
-        var gl = (near ? 11 : 7) * r * (scanned && SC[i] >= 0.75 ? 1.15 : 1);
-        cx.globalAlpha = (near ? 0.38 : 0.16) * tw; cx.drawImage(spr, sx[i] - gl / 2, sy[i] - gl / 2, gl, gl);
-        if (age >= 0 && age < 0.22) { var fl = 1 - age / 0.22; var g2 = r * 9 * fl + 3; cx.globalAlpha = 0.55 * fl; cx.drawImage(SPR_W, sx[i] - g2 / 2, sy[i] - g2 / 2, g2, g2); }
-        cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
-        cx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (0.9 * tw) + ')'; cx.fillRect(sx[i] - r, sy[i] - r, r * 2, r * 2);
-        cx.globalCompositeOperation = 'lighter';
+        var spr, ci;
+        if (scanned) { ci = SC[i] >= 0.75 ? 0 : (SC[i] >= 0.5 ? 1 : 2); spr = SPR_S[ci]; } else { ci = HUE[i]; spr = SPR_B[ci]; }
+        var gl = (near ? 7 : 4.2) * r * (scanned && ci === 0 ? 1.15 : 1);
+        cx.globalAlpha = (near ? 0.34 : 0.13) * tw; cx.drawImage(spr, sx[i] - gl / 2, sy[i] - gl / 2, gl, gl);
+        if (age >= 0 && age < 0.22) { var fl = 1 - age / 0.22; var g2 = r * 6 * fl + 2; cx.globalAlpha = 0.45 * fl; cx.drawImage(SPR_W, sx[i] - g2 / 2, sy[i] - g2 / 2, g2, g2); }
+        var dd = r * 2.6; cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 0.95 * tw; cx.drawImage(scanned ? DOT_S[ci] : DOT_B[ci], sx[i] - dd / 2, sy[i] - dd / 2, dd, dd);
+        cx.globalAlpha = 1; cx.globalCompositeOperation = 'lighter';
         if (near && (i % 3 === 0)) { var Lx = r * 7; cx.strokeStyle = 'rgba(200,240,255,.75)'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(sx[i] - Lx, sy[i]); cx.lineTo(sx[i] + Lx, sy[i]); cx.moveTo(sx[i], sy[i] - Lx); cx.lineTo(sx[i], sy[i] + Lx); cx.stroke(); }
       }
       if (scan > 0 && scan < 1) {
         var pts = []; for (var xx = -3.2; xx <= 3.2; xx += 0.2) pts.push(proj(xx, scanY));
         var path = function () { cx.beginPath(); pts.forEach(function (p, n) { if (n) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); };
-        path(); cx.strokeStyle = 'rgba(58,92,255,0.12)'; cx.lineWidth = 24; cx.stroke();
-        path(); cx.strokeStyle = 'rgba(56,214,255,0.35)'; cx.lineWidth = 10; cx.stroke();
-        path(); cx.strokeStyle = 'rgba(225,250,255,0.95)'; cx.lineWidth = 1.6; cx.stroke();
+        path(); cx.strokeStyle = 'rgba(58,92,255,0.1)'; cx.lineWidth = 14; cx.stroke();
+        path(); cx.strokeStyle = 'rgba(56,214,255,0.28)'; cx.lineWidth = 5; cx.stroke();
+        path(); cx.strokeStyle = 'rgba(225,250,255,0.95)'; cx.lineWidth = 1; cx.stroke();
         for (i = 0; i < LASERS.length; i++) { var L = LASERS[i]; var ph = (t * 2.4 + L.t) % 1; if (ph > L.len) continue; var jj = L.j; if (Math.abs(Y[jj] - scanY) > 0.9 || ORD[jj] > reveal) continue;
           var a = 1 - ph / L.len; var src = proj(X[jj] + L.side * 0.5, scanY);
           cx.strokeStyle = 'rgba(120,220,255,' + (0.65 * a) + ')'; cx.lineWidth = 1.1; cx.beginPath(); cx.moveTo(src[0], src[1]); cx.lineTo(sx[jj], sy[jj]); cx.stroke();
@@ -118,36 +122,50 @@
       var aI = seg(t, 0.15, 0.6) * out; show('mx-eyebrow', aI); show('mx-title', aI);
       show('mx-counter', seg(t, C.reveal[0] - 0.2, C.reveal[0] + 0.4) * out);
       if (scan <= 0) { $('mx-num').textContent = Math.floor(reveal * N).toLocaleString('ko-KR'); $('mx-lbl').textContent = '곳을 지도에 찍는 중'; }
-      else { $('mx-num').textContent = Math.floor(scan * TOTAL).toLocaleString('ko-KR'); $('mx-lbl').textContent = '곳 · 플레이스 11개 항목 진단'; }
+      /* 훑기가 끝나기 전에 28,200에 닿고, 사라질 때까지 그대로 */
+      else { $('mx-num').textContent = Math.round(easeOut(seg(t, C.scan[0], C.scan[1] - 0.5)) * SHOWN).toLocaleString('ko-KR'); $('mx-lbl').textContent = '곳 · 전국 운동 시설 직접 집계'; }
       show('mx-legend', seg(t, C.scan[0] + 0.4, C.scan[0] + 1.1) * out);
       var aF = seg(t, C.fin[0], C.fin[1]); show('mx-final', aF, (1 - aF) * 14);
-      var aC = seg(t, C.fin[1], C.fin[1] + 0.6); show('mx-cta', aC, (1 - aC) * 14);
+      stage.style.setProperty('--veil', aF.toFixed(3));   /* 끝 문구가 뜰 때 위쪽을 어둡게 깔아 글씨가 점에 묻히지 않게 */
       show('mx-note', seg(t, 1, 2));
     }
     var lastT = 0;
     window.addEventListener('resize', function () { resize(); render(lastT); });
+    /* 34판: 끝나도 멈춘 그림이 아니라 별·점이 반짝이며 살아 있다. 화면 밖이면 쉬고, 완전히 벗어났다 돌아오면 처음부터 다시 */
+    var raf = 0, t0 = 0, vis = false;
+    function loop() {
+      if (!vis) { raf = 0; return; }
+      var t = (performance.now() - t0) / 1000; lastT = t; render(t);
+      if (t >= DUR) stage.classList.add('done');
+      raf = requestAnimationFrame(loop);
+    }
     api = {
-      play: function () {
+      enter: function (fresh) {
         if (still) { lastT = DUR; render(DUR); return; }
-        var t0 = performance.now();
-        (function loop() { var t = Math.min((performance.now() - t0) / 1000, DUR); lastT = t; render(t); if (t < DUR) requestAnimationFrame(loop); else stage.classList.add('done'); })();
+        vis = true; if (fresh) { t0 = performance.now(); stage.classList.remove('done'); }
+        if (!raf) raf = requestAnimationFrame(loop);
       },
+      leave: function () { vis = false; },
       render: render, DUR: DUR
     };
     window.__mx = api;
     render(0);
     if (wantStart) start();
   }
+  var gone = true;   /* 칸이 화면에서 완전히 벗어난 적이 있으면 다음에 들어올 때 처음부터 */
   function start() {
     wantStart = true;
-    if (!api || started) return;
-    started = true; api.play();
+    if (!api) return;
+    api.enter(gone); gone = false;
   }
   if (!('IntersectionObserver' in window)) { loadData(function () { boot(); start(); }); return; }
   /* 칸이 첫 화면 바로 아래라, 처음 여는 순간이 아니라 화면이 다 뜬 뒤(+1.5초)부터 「가까워지면 불러 두기」를 켠다 */
   var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { near.disconnect(); loadData(boot); } }); }, { rootMargin: '300px 0px' });
   var arm = function () { setTimeout(function () { near.observe(stage); }, 1500); };
   if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm, { once: true });
-  var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { seen.disconnect(); loadData(function () { boot(); start(); }); } }); }, { threshold: 0.45 });
+  var seen = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.isIntersecting && e.intersectionRatio >= 0.45) loadData(function () { boot(); start(); });
+    else if (!e.isIntersecting) { gone = true; wantStart = false; if (api) api.leave(); }
+  }); }, { threshold: [0, 0.45] });
   seen.observe(stage);
 })();

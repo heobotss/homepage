@@ -1932,3 +1932,13 @@ html.gm-open header.top{position:fixed;top:0;left:0;right:0}
   .mapx #mx-note{bottom:2%;font-size:10px}
 }
 /* ── 32판 12-02 끝 ── */
+/* ── 34판 12-02 시작 ── */
+.mapx .mx-hud{z-index:2}
+.mapx .mx-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,7,20,.9) 0%,rgba(3,7,20,.62) 24%,rgba(3,7,20,.18) 46%,transparent 60%);
+  opacity:calc(.45 + .55 * var(--veil,0))}
+.mapx #mx-final .h{text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+@media (max-width:720px){
+  .mapx .mx-stage::after{background:linear-gradient(180deg,rgba(3,7,20,.92) 0%,rgba(3,7,20,.7) 26%,rgba(3,7,20,.25) 44%,transparent 58%)}
+}
+/* ── 34판 12-02 끝 ── */
