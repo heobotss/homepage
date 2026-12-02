@@ -135,7 +135,9 @@
     var raf = 0, t0 = 0, vis = false;
     function loop() {
       if (!vis) { raf = 0; return; }
-      var t = (performance.now() - t0) / 1000; lastT = t; render(t);
+      /* 35판: 1.65배 빨리 감기 — 28,200은 약 3초, 끝 문구는 약 4.5초. 다 끝난 뒤의 반짝임은 원래 빠르기 */
+      var real = (performance.now() - t0) / 1000, K = 1.65;
+      var t = Math.min(real * K, DUR) + Math.max(0, real - DUR / K); lastT = t; render(t);
       if (t >= DUR) stage.classList.add('done');
       raf = requestAnimationFrame(loop);
     }
@@ -164,8 +166,8 @@
   var arm = function () { setTimeout(function () { near.observe(stage); }, 1500); };
   if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm, { once: true });
   var seen = new IntersectionObserver(function (es) { es.forEach(function (e) {
-    if (e.isIntersecting && e.intersectionRatio >= 0.45) loadData(function () { boot(); start(); });
+    if (e.isIntersecting && e.intersectionRatio >= 0.25) loadData(function () { boot(); start(); });   /* 35판: 칸이 1/4만 보여도 시작 → 스크롤하는 동안 이미 돌고 있다 */
     else if (!e.isIntersecting) { gone = true; wantStart = false; if (api) api.leave(); }
-  }); }, { threshold: [0, 0.45] });
+  }); }, { threshold: [0, 0.25] });
   seen.observe(stage);
 })();
