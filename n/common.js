@@ -881,7 +881,7 @@ const 교육인원 = '';
     function update() {
       const span = el.offsetHeight - stick.offsetHeight;
       const raw = span > 0 ? clamp((scrollY - docTop() + BAR) / span / .95, 0, 1) : 0; /* 19판: 스크롤 구간이 없으면(저절로 펼치는 판) 진행은 auto 가 맡는다 */
-      p = clamp(auto.p + (1 - auto.p) * raw, 0, 1);
+      p = clamp(el.classList.contains('d19') ? auto.p : auto.p + (1 - auto.p) * raw, 0, 1);   /* 37판: 저절로 펼치는 판은 스크롤이 장면을 앞당기지 않는다 */
       if (intro && scrollY > 24) endIntro();
       apply();
     }
@@ -889,7 +889,7 @@ const 교육인원 = '';
     function runAuto(fast) {
       if (autoTw) autoTw.kill();
       const A19 = el.classList.contains('d19'); /* 19판: 스크롤하지 않아도 문 둘까지 저절로 펼친다 */
-      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? .2 : .9), duration: A19 ? (fast ? (V19 ? 1.2 : 1.3) : (V19 ? 2.3 : 2.4)) : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
+      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? .2 : .9), duration: A19 ? (V19 ? 2.3 : 2.4) /* 37판: 다시 열어도·스크롤해도 늘 원래 빠르기 */ : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
     }
     open.addEventListener('focusin', () => { if (p < .9) scrollTo(0, endY()); });
     open.querySelectorAll('.doors a').forEach(a => a.addEventListener('click', e => {
@@ -912,7 +912,7 @@ const 교육인원 = '';
     }
     function runIntro() {
       let seen = false; try { seen = !!sessionStorage.getItem('hb-intro'); } catch (err) {}
-      if (seen || scrollY > 24) { endIntro(); return; }
+      if (scrollY > 24) { endIntro(); return; }   /* 37판: 다시 열어도 처음과 같은 장면(숫자 → 제목 → 카드)으로 */
       const num = { v: 0 }; const gw = h1.querySelector('.glint');
       tl = gsap.timeline({ onComplete: endIntro });
       tl.to(st, { rev: 1.06, duration: 1.1, ease: 'power1.inOut' }, 0);
