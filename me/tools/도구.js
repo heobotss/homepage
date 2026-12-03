@@ -20,6 +20,7 @@
     { id: "center", 이름: "센터 등록", 말: "플레이스 번호와 키워드를 한 번만 넣습니다", 층: "center", 설정: true, 그림: 등록화면 },
     { id: "rediag", 이름: "센터 플레이스 월별 진단", 말: "지난달과 무엇이 달라졌는지 카드로 봅니다", 층: "center", 그림: 재진단화면 },
     { id: "place", 이름: "센터 플레이스 추적기", 말: "검색 키워드 순위와 경쟁 센터 변화를 매주 봅니다", 층: "center", 그림: 추적화면 },
+    { id: "vanish", 이름: "리뷰 사라짐 감시", 말: "우리·경쟁 센터 리뷰가 줄면 어떤 리뷰가 빠졌는지 짚어 줍니다", 층: "center", 그림: 사라짐화면 },   /* 12-03 */
     { id: "rereg", 이름: "재등록 · VIP 추적", 말: "파일 두 개로 재등록률과 지금 연락할 회원이 나옵니다", 층: "center", 주소: "rereg/" },
     { id: "board", 이름: "회원 리포트 · 팀 현황판", 말: "선생님별 재등록·회원 현황을 한 장으로 나눠 봅니다", 층: "center", 주소: "rereg/" },
     { id: "inflow", 이름: "유입경로 추적기", 말: "문의가 어느 채널에서 왔는지 쌓고 분기로 봅니다", 층: "center", 그림: 유입화면 },
@@ -153,7 +154,7 @@
       폼("f", [["pid", "플레이스 주소나 번호", "https://map.naver.com/... 또는 숫자", "이름으로 받지 않습니다. 같은 이름 지점이 겹치기 때문입니다. 센터 진단표를 받으셨다면 그때 넣은 짧은 주소(naver.me)도 됩니다."],
         ["pname", "센터 이름", "화면과 메일에 쓰는 이름"], ["region", "지역", "원주 또는 서울 강남구", "시·군·구까지"],
         ["kws", "검색 키워드", "원주 PT, 원주 헬스장, 원주 필라테스", "손님이 검색하는 말 · 쉼표로 나눠 10개까지", "area"],
-        ["comps", "경쟁 센터 플레이스 번호 (선택)", "1234567, 7654321", "번호나 네이버 지도 주소 · 10곳까지", "area"],
+        ["comps", "경쟁 센터 플레이스 번호 (선택)", "1234567, 7654321", "번호나 네이버 지도 주소 · 10곳까지 · 앞의 3곳은 리뷰 사라짐 감시도 함께 봅니다", "area"],
         ["trs", "선생님 블로그 (선택)", "김선생 kimpt01\n이선생 leept02", "한 줄에 이름과 블로그 아이디", "area"]], "저장하기") + '<div id="r"></div>');
     내센터().then(function (r) {
       var c = r.data;
@@ -240,6 +241,51 @@
       var p = d.payload;
       var 표 = function (줄) { return '<div class="scroll"><table><tr><th>검색어</th><th>순위</th><th>변화</th></tr>' + 줄.map(function (x) { return "<tr><td>" + esc(x.키워드) + "</td><td>" + esc(x.순위) + "</td><td>" + esc(x.변화) + "</td></tr>"; }).join("") + "</table></div>"; };
       return '<div class="card"><h2>' + esc(d.title) + '</h2><p class="note">측정일 ' + esc(p.기준일) + "</p>" + 표(p.내순위) + (p.경쟁 || []).map(function (c) { return "<h3>" + esc(c.이름) + "</h3>" + 표(c.줄); }).join("") + '<p class="note">공개 화면을 잰 값입니다. 위치·시각에 따라 달라질 수 있습니다.</p></div>';
+    });
+  }
+
+  /* 12-03 리뷰 사라짐 감시 — PC 일꾼(리뷰사라짐감시)이 매일 08:20·13:10 뒤 center_reports(review_watch, latest)를 덮어쓴다. 읽기만 한다 */
+  function 사라짐화면() {
+    그리기(머리("리뷰 사라짐 감시", "우리 센터와 경쟁 센터의 플레이스 리뷰를 매일 찍어 두고, 개수가 줄면 어떤 리뷰가 빠졌는지 짚어 줍니다.") + '<div id="r"><div class="hb-sk"><i></i><i></i><i></i></div></div>');
+    var 칸 = document.getElementById("r");
+    var 수 = function (n) { return n == null ? "-" : Number(n).toLocaleString("ko-KR"); };
+    sb.from("center_reports").select("payload,created_at").eq("kind", "review_watch").eq("period", "latest").maybeSingle().then(function (r) {
+      var p = r.data && r.data.payload;
+      if (!p) {
+        칸.innerHTML = '<div class="card"><p>아직 감시 기록이 없습니다.</p><p class="note"><a href="#center">센터 등록</a>에 플레이스 번호와 경쟁 센터를 넣으면, 다음 감시 시각(매일 오전 8시 20분·오후 1시 10분)부터 켜집니다. 경쟁 센터는 등록한 순서대로 앞의 3곳을 봅니다.</p></div>';
+        return;
+      }
+      var h = '<div class="card"><p style="margin:0">' + esc(p.판정) + '</p><p class="note">기준 ' + esc(String(p.기준시각 || "").replace("T", " ")) + " · " + esc(p.말 || "") + "</p></div>";
+      (p.센터 || []).forEach(function (c) {
+        var 추 = c.추이 || [], 첫 = 추[0] || {}, 끝 = 추[추.length - 1] || {};
+        var 차 = function (a, b) { if (a == null || b == null || 추.length < 2) return ""; var d = b - a; return d ? '<em class="' + (d < 0 ? "dn" : "up") + '">' + (d > 0 ? "+" : "") + d + "</em>" : ""; };
+        var 덮 = c.블로그.덮은비율;
+        h += '<div class="card"><div class="rw-head"><h2 style="margin:0"><span class="rw-tag' + (c.역할 === "우리" ? " us" : "") + '">' + (c.역할 === "우리" ? "우리 센터" : "경쟁") + "</span>" + esc(c.이름) + '</h2><span class="rw-st' + (c.상태 === "감시 중" ? "" : " wait") + '">' + esc(c.상태) + (c.시작일 ? " · " + esc(c.시작일) + "부터" : "") + "</span></div>" +
+          '<div class="rw-num"><div><span>영수증 리뷰</span><b>' + 수(c.영수증.네이버) + 차(첫.영수증, 끝.영수증) + '</b><span>찍어 둔 것 ' + 수(c.영수증.모음) + '건</span></div>' +
+          '<div><span>블로그 리뷰</span><b>' + 수(c.블로그.네이버) + 차(첫.블로그, 끝.블로그) + '</b><span>찍어 둔 것 ' + 수(c.블로그.모음) + '편</span></div>' +
+          '<div><span>블로그 덮은 비율</span><b>' + (덮 == null ? "-" : 덮 + "%") + '</b><span class="rw-bar"><s style="width:' + Math.min(100, 덮 || 0) + '%"></s></span><span>' + (c.블로그.옛글모으는중 ? "옛 글을 나눠 모으는 중" : "네이버가 보여 주는 만큼") + "</span></div></div>";
+        var L = c.사라진 || [];
+        if (!L.length) h += '<p class="rw-none">' + (c.상태 === "감시 중" ? "아직 사라진 리뷰가 없습니다." : "감시가 켜지면 여기에 쌓입니다.") + "</p>";
+        else {
+          h += '<h3>사라진 리뷰 ' + L.length + "건</h3><ul class=\"rw-list\">" + L.map(function (x) {
+            var 머 = x.종류 === "영수증"
+              ? "영수증 리뷰 · " + esc(x.작성자 || "") + (x.방문일 ? " · 방문 " + esc(x.방문일) : "") + (x.사진 ? " · 사진 " + x.사진 + "장" : "")
+              : "블로그 리뷰 · " + esc(x.작성자 || "") + (x.글날짜 ? " · 글 " + esc(x.글날짜) : "");
+            var 제 = x.종류 === "블로그" ? '<p class="t">' + (x.주소 ? '<a href="' + esc(x.주소) + '" target="_blank" rel="noopener">' + esc(x.제목 || "(제목 없음)") + "</a>" : esc(x.제목 || "")) + "</p>" : "";
+            var 본 = x.본문 ? '<p class="b">' + esc(x.본문) + "</p>" : "";
+            return '<li><p class="k">' + esc(x.사라진날 || "") + " 사라짐 · " + 머 + "</p>" + 제 + 본 + (x.판정 ? '<p class="j">' + esc(x.판정) + "</p>" : "") + "</li>";
+          }).join("") + "</ul>";
+        }
+        h += "</div>";
+      });
+      h += '<p class="note">네이버 플레이스에 공개된 목록만 읽습니다. 리뷰를 쓰거나 지우거나 답글을 다는 기능은 없습니다. 「무엇 때문에 빠졌나」는 사라진 리뷰가 10건 넘게 쌓인 뒤에만 말합니다. 경쟁 센터 리뷰는 작성자를 가리고 앞부분만 보여 줍니다.</p>';
+      칸.innerHTML = h;
+      칸.querySelectorAll(".rw-list p.b").forEach(function (p) {   /* 화면 폭에서 실제로 잘린 글에만 단추를 단다 */
+        if (p.scrollHeight <= p.clientHeight + 2) return;
+        var b = document.createElement("button"); b.type = "button"; b.className = "more"; b.textContent = "전체 보기";
+        b.onclick = function () { var 열림 = p.classList.toggle("open"); b.textContent = 열림 ? "접기" : "전체 보기"; };
+        p.after(b);
+      });
     });
   }
 
