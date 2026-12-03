@@ -303,6 +303,7 @@ a.m-s:hover{filter:brightness(1.12)}
 @media (max-width:760px){.m-cns{grid-template-columns:1fr}.m-cn{padding:16px}}
 
 </style>
+<link rel="stylesheet" href="/n/ui.css?v=1202a"><script src="/n/ui.js?v=1202a" defer></script>
 </head>
 <body>
 <header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"><span id="who" hidden></span><a href="#" id="logout" hidden>로그아웃</a></span><nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
@@ -313,7 +314,7 @@ a.m-s:hover{filter:brightness(1.12)}
     <p class="lead">받은 것, 산 것, 바로 열 수 있는 것을 한 화면에서 봅니다.</p>
     <div id="authBox"></div>
   </div>
-  <div id="app" aria-live="polite"><p class="m-load">불러오는 중입니다.</p></div>
+  <div id="app" aria-live="polite"><div class="hb-sk" aria-busy="true"><span class="hb-sr">불러오는 중입니다</span><i></i><i></i><i></i><i></i></div></div>
 </main>
 <dialog id="peek" aria-labelledby="pkT"><div class="pk-in"><button type="button" class="pk-x" id="pkX" aria-label="닫기">닫기</button><div id="pkB"></div></div></dialog>
 
@@ -422,7 +423,7 @@ a.m-s:hover{filter:brightness(1.12)}
       var 본수 = 편.filter(function (v) { return 본[v.id]; }).length, 이름 = "마케팅 " + m.n;
       if (!가짐) 칸[3].push({ k: "강의", n: 이름, s: "l", h: "/courses/#c-mkt" });
       else if (편.length && 본수 >= 편.length) 칸[3].push({ k: "강의", n: 이름, s: "d", t: 편.length + "편 다 봤어요 · 다시 보기", h: "/vod/?c=vod-mkt" });
-      else 칸[3].push({ k: "강의", n: 이름, s: "o", t: (본수 ? 본수 + "/" + 편.length + "편 봤어요 · 이어 보기 →" : "열려 있어요 · 보기 →"), h: "/vod/?c=vod-mkt", 안본강의: 1 });
+      else 칸[3].push({ k: "강의", n: 이름, s: "o", t: (본수 ? 본수 + "/" + 편.length + "편 봤어요 · 이어 보기 →" : "열려 있어요 · 보기 →"), h: "/vod/?c=vod-mkt", 안본강의: 1, pr: 편.length ? 본수 / 편.length : 0 });
     });
     영상.forEach(function (v) {
       var a = v.product_id === "vod-4t-coach" ? 0 : v.product_id === "vod-4t-sales" ? 1 : 2;
@@ -603,7 +604,7 @@ a.m-s:hover{filter:brightness(1.12)}
         L.map(function (x) { return '<i class="m-sq ' + x.s + '"></i>'; }).join("") + '</span><span class="cnt"><b class="num">' + d + "</b>개 받음</span></div>";
       var 보임 = L.filter(function (x) { return x.s !== "l"; });
       if (보임.length) h += '<div class="m-grid">' + 보임.map(function (x) {
-        return '<a class="m-s ' + x.s + '" href="' + x.h + '"><div><p class="k"><span>' + x.k + "</span>" + (x.s === "d" ? CHK : "") + '</p><p class="n">' + esc(x.n) + '</p></div><p class="a">' + x.t + "</p></a>";
+        return '<a class="m-s ' + x.s + '" href="' + x.h + '"><div><p class="k"><span>' + x.k + "</span>" + (x.s === "d" ? CHK : "") + '</p><p class="n">' + esc(x.n) + '</p></div><p class="a">' + x.t + "</p>" + (x.pr && window.HBui ? HBui.pg(x.pr) : "") + "</a>";
       }).join("") + "</div>";
       if (!잠.length) return h + (L.length ? '<p class="m-lh done">' + CHK + "이 영역은 전부 열려 있어요</p>" : "") + "</section>";
       /* 11-28 마케팅 영역은 잠긴 강의와 잠긴 프로그램이 같이 있다 — 종류별로 한 줄씩 나눠 보여 준다 */
