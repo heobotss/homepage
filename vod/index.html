@@ -303,6 +303,7 @@ function openCourse(id, want){
   var pf = []; F.forEach(function(i){ pf = pf.concat(state.pfiles[i]||[]); });
   var files = state.files.filter(function(f){ return F.indexOf(f.product_id) >= 0 && (fullAcc(f.product_id) || pf.indexOf(f.key) >= 0); });   // 통째로 가진 상품의 자료 + 인증으로 열린 자료만
   if (!state.part[id] && EBOOK_OF[id] && state.access["vod-4t-master"]) files = files.concat(state.files.filter(function(f){ return EBOOK_OF[id].indexOf(f.key)>=0; }));
+  var seenT = {}; files = files.filter(function(f){ if (seenT[f.title]) return false; seenT[f.title] = 1; return true; });   // 12-05 같은 자료를 상품마다 따로 둔 것(마케팅 체크리스트 4벌)은 한 번만
   var wv = want ? vids.filter(function(v){ return v.title === want; })[0] : null;
   state.coll = wv ? wv.collection : colls[0];
   var h = whoBar() + '<a href="#" class="back" id="toHome">← 내 강의</a>';
