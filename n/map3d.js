@@ -23,7 +23,7 @@
   function boot() {
     if (booted) return; booted = true;
     var D = window.CENTERS, P = D.pts, N = P.length;
-    var SHOWN = 28200;   /* 34판: 홈 숫자 카드와 같은 수(전국 운동 시설 직접 집계). 진단 프로그램 결과 23,225곳(D.total)은 세팅 비율 계산에만 쓴다 */
+    var SHOWN = 28431;   /* 34판: 홈 숫자 카드와 같은 수(전국 운동 시설 직접 집계). 진단 프로그램 결과 23,225곳(D.total)은 세팅 비율 계산에만 쓴다 */
     var LON0 = 127.8, LAT0 = 36.0, CL = Math.cos(36 * Math.PI / 180);
     var WX = (127.92 - LON0) * CL, WY = -(37.342 - LAT0);
     var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); }, seg = function (t, a, b) { return clamp((t - a) / (b - a), 0, 1); };
@@ -121,7 +121,7 @@
       var out = 1 - seg(t, C.txtOut, C.txtOut + 0.6);
       var aI = seg(t, 0.15, 0.6) * out; show('mx-eyebrow', aI); show('mx-title', aI);
       show('mx-counter', seg(t, C.reveal[0] - 0.2, C.reveal[0] + 0.4) * out);
-      /* 36판: 지도 연출 빠르기는 원래대로 두고, 숫자만 시작 약 3초에 28,200에 닿게(대표님 12-02) */
+      /* 36판: 지도 연출 빠르기는 원래대로 두고, 숫자만 시작 약 3초에 28,431에 닿게(대표님 12-02) */
       var cnt = seg(t, C.reveal[0], 3.0);
       $('mx-num').textContent = Math.round(easeOut(cnt) * SHOWN).toLocaleString('ko-KR');
       $('mx-lbl').textContent = cnt < 1 ? '곳을 지도에 찍는 중' : '곳 · 전국 운동 시설 직접 집계';
