@@ -295,6 +295,11 @@ function library(){
 }
 
 // want: 영상 제목 — 자가진단의 「이미 구매했다면 바로 보기」가 넘겨준다. 그 영상이 든 묶음을 열고 바로 띄운다
+/* 12-06 블로그 프로그램 신청서 — 이메일 칸(entry.1863519086)에 로그인한 결제 이메일을 미리 채운다. 등록 프로그램이 그 이메일로 강의 구매자를 확인해 바로 등록한다 */
+function blogAppUrl(){
+  var m = (state.session && state.session.user && state.session.user.email) || "";
+  return "https://docs.google.com/forms/d/e/1FAIpQLScTVTtCqJUlClZbK5mXpx7OX-KpOu_TBr_9FPFAm8ZeJgukCA/viewform" + (m ? "?usp=pp_url&entry.1863519086=" + encodeURIComponent(m) : "");
+}
 function openCourse(id, want){
   var c = COURSES.filter(function(x){ return x.id===id; })[0]; if(!c) return home();
   state.course = id;
@@ -316,8 +321,8 @@ function openCourse(id, want){
   h += '<div class="list" id="list"></div>';
   if (state.part[id]) h += '<p class="muted" style="margin-top:12px">무료 열람권으로 '+state.part[id].length+'편이 열려 있습니다. 나머지는 <a href="../pay/?p='+id+'">강의를 구매</a>하면 12개월 동안 볼 수 있습니다.</p>';
   var blogApp = (id === "vod-mkt") && (fullAcc("vod-mkt") || fullAcc("vod-mkt-blog"));   // 12-06 17강 「자료 내려받기 칸에 프로그램 신청 링크」 — 블로그 파트를 산 사람에게만
-  if (files.length || blogApp) h += '<h2 class="sec">자료 내려받기</h2><p class="muted" style="margin:-6px 0 8px">PDF는 구매하신 이메일이 쪽마다 찍혀서 내려받아집니다. 엑셀은 컴퓨터에서 여세요. 자료는 구매한 센터 안에서만 쓰세요.</p><div class="files">'+files.map(function(f){ return '<button data-f="'+esc(f.key)+'">'+esc(f.title)+(/[.]xlsx$/.test(f.key)?' 엑셀':' PDF')+'</button>'; }).join("")+(blogApp ? '<a class="fapp" href="https://forms.gle/CTJAXSgfwStdfe6D9" target="_blank" rel="noopener">블로그 프로그램 신청 (17강) ↗</a>' : '')+'</div>'
-    + (blogApp ? '<p class="muted" style="margin-top:8px">블로그 프로그램 신청 — 이메일은 강의를 결제한 이메일로 적어 주세요. 확인한 뒤 선생님 전용 주소를 그 메일로 보내 드립니다.</p>' : '');
+  if (files.length || blogApp) h += '<h2 class="sec">자료 내려받기</h2><p class="muted" style="margin:-6px 0 8px">PDF는 구매하신 이메일이 쪽마다 찍혀서 내려받아집니다. 엑셀은 컴퓨터에서 여세요. 자료는 구매한 센터 안에서만 쓰세요.</p><div class="files">'+files.map(function(f){ return '<button data-f="'+esc(f.key)+'">'+esc(f.title)+(/[.]xlsx$/.test(f.key)?' 엑셀':' PDF')+'</button>'; }).join("")+(blogApp ? '<a class="fapp" href="'+esc(blogAppUrl())+'" target="_blank" rel="noopener">블로그 프로그램 신청 (17강) ↗</a>' : '')+'</div>'
+    + (blogApp ? '<p class="muted" style="margin-top:8px">블로그 프로그램 신청 — 이메일 칸에 강의를 결제한 이메일이 미리 채워져 있습니다. 그대로 두시면 확인 없이 바로 등록되고, 선생님 전용 주소가 그 메일로 갑니다.</p>' : '');
   var lockedN = vids.filter(function(v){ return !canPlay(v); }).length;
   if (!state.part[id] && lockedN) h += '<p class="muted" style="margin-top:12px">'+(vids.length-lockedN)+'편이 열려 있습니다. 나머지는 <a href="../pay/?p='+id+'">전체를 구매</a>하면 12개월 동안 볼 수 있습니다.</p>';
   if (!vids.length) h += '<p class="muted" style="margin-top:14px">영상을 준비하고 있습니다.</p>';
