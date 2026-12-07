@@ -292,6 +292,9 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 @media (max-width:640px){th,td{word-break:keep-all!important;overflow-wrap:anywhere}}
 /* 안쪽 디테일 끝 */
 </style>
+<style id="score-1207">#rMoreSay span{display:block;margin-top:12px}.s-weak{font-size:1.15rem;font-weight:700;color:var(--bone)}.s-weak em{font-style:normal;border-bottom:2px solid #5B8FFA}
+.s-one{padding:14px 16px;border:1px solid rgba(91,143,250,.45);border-radius:12px;background:rgba(91,143,250,.08);color:var(--bone);line-height:1.6}.s-one small{display:block;color:#8FB2FF;font-size:.8125rem;margin-bottom:4px}
+.s-next{color:var(--bone-2)}#rLevel small{color:var(--bone-2);font-size:.875rem}</style>
 <style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px}.hb-bar nav{gap:2px;font-size:13px}.hb-bar nav{overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar .hb-in{gap:8px}.hb-bar nav a{flex:none;min-width:0;padding:0 4px}.hb-bar nav a.hb-me{padding:0 10px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{font-size:12px}.hb-bar nav a{padding:0 3px}.hb-bar nav a.hb-me{padding:0 9px}}@media (max-width:359px){.hb-bar nav{mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
 <link rel="stylesheet" href="/n/ui.css?v=1202a"><script src="/n/ui.js?v=1202a" defer></script>
 </head>
@@ -344,7 +347,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 
     <div class="more" id="rMore" hidden>
       <p id="rMoreSay"></p>
-      <button class="btn" id="goRest" type="button">나머지 70문항 이어서 풀기</button>
+      <button class="btn" id="goRest" type="button">나머지 70문항 이어서 풀기 · 약 4분</button>
       <div id="gate" hidden>
         <p class="gate-why"><b>영역별 결과·먼저 볼 강의·나머지 70문항</b>은 메일 한 칸으로 엽니다. 비밀번호는 없습니다 — 메일의 버튼 한 번이면 바로 열립니다.</p>
         <form id="claimForm" novalidate>
@@ -603,21 +606,31 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 
     /* 10-30 레벨(LV) 표시 없앰(대표님 결정) — 대신 「다음 목표」: 가장 약한 영역의 빈 문항만 채우면 몇 점 오르는지 */
     var weak = result.areas.filter(function (a) { return a.key === result.weakest; })[0];
-    $("#rLevel").hidden = !(full && weak);
-    if (full && weak) {
+    /* 12-07 대표님 결정(가안): 30문항 결과에 점수 뜻·약한 영역·「이것부터」 한 문항, 나머지 70문항은 메일 없이 이어서.
+       진단 시작 32명 중 29명이 30문항을 끝냈는데 메일 칸에서 5명만 남았다(최근 30일). 메일은 100문항 뒤에 받는다 */
+    $("#rLevel").hidden = !weak && full;
+    if (!full) {
+      var 환산 = Math.round(result.total / NP * 100);
+      $("#rLevel").hidden = false;
+      $("#rLevel").innerHTML = "100점으로 치면 약 <b>" + 환산 + "점</b> 자리입니다.<br><small>교육에 들어온 트레이너 대부분이 50~70점대였습니다.</small>";
+    } else if (weak) {
       var 빈칸 = weak.n - weak.yes;
       $("#rLevel").innerHTML = "다음 목표 — <em>" + weak.name + "</em> 영역 빈 문항 <b>" + 빈칸 + "개</b>만 채우면 <b>+" + 빈칸 + "점</b>입니다.";
     }
     $("#rMore").hidden = full;
     if (!full) {
+      var 첫빈칸 = weak ? QS.filter(function (q, i) { return q.area === weak.key && bits()[i] === "0"; })[0] : null;
       $("#rMoreSay").innerHTML = weak
-        ? "나머지 70문항에 <b>70점</b>이 더 걸려 있습니다. 다 풀면 영역별 점수와 가장 약한 영역, 그 영역을 메우는 강의가 나옵니다."
+        ? '<span class="s-weak">선생님은 <em>' + weak.name + '</em> 영역이 가장 비어 있습니다.</span>'
+          + (첫빈칸 ? '<span class="s-one"><small>이것부터 「예」로</small>' + 첫빈칸.text + '</span>' : "")
+          + '<span class="s-next">나머지 70문항을 마저 풀면 여섯 영역이 어디까지 찼는지, 먼저 볼 강의까지 나옵니다. <b>메일·가입 없이 바로 이어집니다.</b></span>'
         : "미리 보기는 영역마다 <b>3분의 1쯤</b>만 묻습니다. 전부 「예」가 나왔으니, 선생님이 어디서 멈추는지는 뒤 70문항에서 보이거든요. 다 풀면 여섯 영역이 각각 어디까지 차 있는지, 가장 먼저 손댈 곳이 어디인지 나옵니다.";
       문열기();
     }
 
     /* 11-03 — 전부 「예」인 분께는 「30문항 전부 「예」입니다」 한 줄만 나가 다음 행동이 없었다.
        다음 행동을 부르는 말은 #rMoreSay 에 둔다 — 여기(#rWeak)는 메일 칸 아래라 결정한 뒤에 읽힌다 */
+    $("#rWeak").hidden = !full;   /* 12-07 30문항 결과에선 위(#rMoreSay)로 올림 */
     $("#rWeak").innerHTML = weak
       ? "선생님은 <em>" + weak.name + "</em> 영역이 가장 비어 있습니다."
       : full
@@ -635,7 +648,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
       }).join("");
     }
     /* 10-27 미리 보기 결과는 로그인 전엔 일부(총점·가장 빈 영역)만 — 나머지는 메일 한 칸으로 (대표님 결정 ③) */
-    var 일부만 = !full && !로그인됨;
+    var 일부만 = !full;   /* 12-07 30문항 결과는 막대·강의 대신 위 한 줄 · 100문항은 전부 */
     $("#rAreas").hidden = 일부만; $("#rec").hidden = 일부만;
     $("#rAreas").innerHTML = result.areas.map(function (a) {
       return '<li class="' + (a.key === result.weakest ? "w" : "") + '">' + a.name + "</li>";
@@ -647,7 +660,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     /* 미리 보기 결과에서는 메일 칸을 띄우지 않는다 — 문이 둘이면 둘 다 안 넘는다.
        그 자리는 회원가입 하나로 둔다 (10-12). 100문항을 다 푼 분께만 메일 칸을 드린다. */
     $("#mailBox").hidden = !full;
-    $("#mailHead").innerHTML = "전체 100문항 결과를<br>메일로 보내 드립니다";
+    $("#mailHead").innerHTML = weak ? "「아니요」 " + (QS.length - result.total) + "개, 무엇부터 바꿀지<br>한 장으로 보내 드립니다" : "전체 100문항 결과를<br>메일로 보내 드립니다";
     $("#mailForm").hidden = false; $("#done").hidden = true;
     $("#send").disabled = false; $("#send").textContent = "결과 메일로 받기"; $("#msg").textContent = "";
 
@@ -681,7 +694,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
       ab.innerHTML = m
         ? "가장 낮은 영역 <em>" + weak.name + "</em> (" + weak.yes + "/" + weak.n + ") — 잃은 점수가 <a href=\"../pay/?p=" + m[0] + "\"><em>" + m[1] + "</em></a>(" + won(m[2]) + "원)의 내용입니다. 결제하면 지금 바로 열립니다."
         : "가장 낮은 영역 <em>" + weak.name + "</em> — 센터 쪽은 <a href=\"../center/\"><em>센터 진단표(무료)</em></a>부터 받아 보세요.";
-      ab.hidden = 일부만;
+      ab.hidden = true;   /* 12-07 대표님: 추천 강의는 「먼저 볼 강의」 하나로 — 이 줄이 다른 강의를 권해 둘이 됐다 */
     } else ab.hidden = true;
     $("#recBuy").href = "../pay/?p=" + prodId;
     if (P) {
@@ -744,7 +757,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
   }
 
   function 문열기() {
-    if (로그인됨) {
+    if (true) {   /* 12-07 가안: 로그인·메일 없이 나머지 70문항 (아래 메일 문은 쓰지 않음, 되돌릴 때 「로그인됨」으로) */
       $("#gate").hidden = true;
       $("#goRest").hidden = false;
       return;
