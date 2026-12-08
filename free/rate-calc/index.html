@@ -196,7 +196,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     <li hidden><span>쓸 수 있는 기간</span><b>받은 때부터 90일</b></li>
     <li hidden><span>신청 기간</span><b>1월 7일(목) ~ 12월 30일(수)</b></li>
     <li ><span>쓸 수 있는 기간</span><b>기간 없음 · 언제든 다시 열기</b></li>
-    <li><span>필요한 것</span><b>메일 주소 하나 · 카드 등록 없음</b></li>
+    <li><span>필요한 것</span><b id="need">메일 주소 하나 · 카드 등록 없음</b></li>
   </ul>
 
   <section class="taste" id="taste" hidden>
@@ -342,6 +342,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     try { if (k) localStorage.setItem("hbk:" + O.id, k); else k = localStorage.getItem("hbk:" + O.id) || ""; } catch (e) {}
     return k;
   })();
+  if (O.locked) { var _nd = document.getElementById("need"); if (_nd) _nd.textContent = "릴스 댓글로 받은 링크 · 메일 주소 하나 · 카드 등록 없음"; }   /* 12-08 받는 방법과 맞춘다 */
   const LOCKED = !!O.locked && !KEY;   // 열쇠 없이 들어온 사람: 메일 칸 대신 안내 + 로그인(회원은 바로 열림)
 
   // 지금 열려 있나 — 굽는 시점이 아니라 여는 시점 기준으로 다시 판정

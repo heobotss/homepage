@@ -226,6 +226,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
       (d.groups || []).forEach(function (그룹) {
         var steps = 그룹.steps || [];
         if (!steps.length) return;
+        if (그룹.kind === "atc") return;   /* 12-08 ATC 챌린지는 지금 팔지 않고 멤버십 약속에도 없다 — 화면에서만 숨긴다(서버 자료는 그대로) */
         html += '<div style="margin-bottom:18px"><div style="font-weight:700;margin-bottom:6px">' + (이름[그룹.kind] || 그룹.kind) + "</div>";
         steps.forEach(function (s) {
           var 열림 = s.open;
@@ -235,7 +236,8 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
         });
         html += "</div>";
       });
-      if (html) { document.getElementById("gateList").innerHTML = html; document.getElementById("gate").hidden = false; }
+      if (html) { document.getElementById("gateList").innerHTML = html; document.getElementById("gate").hidden = false;
+        if (location.hash === "#gate") setTimeout(function () { document.getElementById("gate").scrollIntoView({ block: "start" }); }, 60); }   /* 12-08 마이 페이지·강의실의 「후기 올리는 법」에서 오면 이 칸부터 보인다 */
     } catch (e) { /* 멤버십이 아직 없으면 조용히 넘어간다 */ }
   }
 

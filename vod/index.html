@@ -29,9 +29,16 @@ main{max-width:1040px}
 .course.locked{cursor:default;background:rgba(242,240,235,.02);box-shadow:none}
 .course.locked:hover{transform:none;border-color:rgba(242,240,235,.28);box-shadow:none}
 .course.locked .s{color:var(--bone-2)}
-.course .buy{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;
+.course .mw{display:block;font-size:13px;line-height:1.55;color:#8FB4FF;margin-top:8px;word-break:keep-all}
+.memb{margin:14px 0 6px;padding:18px 20px;border:1px solid rgba(143,180,255,.45);border-radius:14px;background:rgba(143,180,255,.06)}
+.memb>b{display:block;font-size:13px;color:#8FB4FF;font-weight:700}
+.memb p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.5;word-break:keep-all}
+.memb p.sm{font-size:14px;font-weight:400;color:var(--bone-2)}
+.memb p.sm b{color:inherit;font-weight:700}
+.memb .buy{margin-top:12px}
+.course .buy,.memb .buy{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;
   background:var(--brass);color:#070D19;font-size:14.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(91,143,250,.3)}
-.course .buy:hover{background:#8FB4FF}
+.course .buy:hover,.memb .buy:hover{background:#8FB4FF}
 h2.sec{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--warm);letter-spacing:.12em;margin:40px 0 16px;font-weight:500}
 h2.sec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 12px 3px rgba(91,143,250,.6)}
 .player{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:16/9;max-height:74vh;margin:0 auto;
@@ -188,7 +195,23 @@ var kTag = function(c){ return c.tag ? '<span class="k">'+esc(c.tag)+'</span>' :
 var ymd = function(d){ var x=new Date(d); return x.getFullYear()+"."+(x.getMonth()+1)+"."+x.getDate(); };
 var mmss = function(s){ if(!s) return ""; var h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h? h+"시간 "+m+"분" : m+"분"; };
 
-var state = { session:null, access:{}, part:{}, videos:[], files:[], lib:[], course:null, coll:null, videoId:null, hls:null };
+var state = { session:null, access:{}, part:{}, videos:[], files:[], lib:[], course:null, coll:null, videoId:null, hls:null, member:false, subNext:null, gate:{vod:[],exam:[]} };
+/* 12-08 멤버십 회원 화면 — 멤버십으로 열린 것과 산 것을 가른다. 다음 차례는 스토리 후기로 열린다(gate_steps) */
+var STORY = "../story/#gate";
+function gStep(pid){ return state.gate.vod.filter(function(x){ return x.product===pid; })[0] || null; }
+function gNext(kind){ return (state.gate[kind]||[]).filter(function(x){ return !x.open; })[0] || null; }
+/* 멤버십으로 열린 강의인가 — 회원이고, 인증 차례에 든 강의이고, 그 차례가 열려 있고, 끝나는 날이 구독 기간 안일 때 */
+function byMem(c){ if (!state.member) return false; if (state.part[c.id]) return true; var g=gStep(c.id), e=famExp(c); return !!(g && g.open && e && state.subNext && new Date(e) <= new Date(new Date(state.subNext).getTime()+3*864e5)); }
+/* 멤버십 차례를 기다리는(아직 안 열린) 강의인가 */
+function memWait(c){ if (!state.member) return null; var g=gStep(c.id); return (g && !g.open) ? g : null; }
+function memBox(){
+  if (!state.member) return "";
+  var v=gNext("vod"), x=gNext("exam"), L=[];
+  if (v) L.push("강의 「"+esc(v.label)+"」");
+  if (x) L.push("문제지 「"+esc(x.label)+"」");
+  if (!L.length) return '<div class="memb"><b>멤버십</b><p>멤버십 강의와 문제지가 전부 열려 있습니다. 구독하는 동안 계속 볼 수 있습니다.</p></div>';
+  return '<div class="memb"><b>멤버십 · 다음에 열리는 것</b><p>'+L.join(" · ")+'</p><p class="sm">인스타그램 스토리에 후기를 올리고 <b>@heobotss</b> 를 멘션하면 열립니다. 강의와 문제지가 각각 한 달에 하나씩 열립니다.</p><a class="buy" href="'+STORY+'">후기 올리는 법 · 인스타 아이디 등록 →</a></div>';
+}
 // part[상품] = 무료 열람권으로 열린 영상 id 목록 (09-18). 없으면 상품 전체를 볼 수 있다
 // 10-31: 4T 세일즈·회원관리·운동지도 페이지에도 짝 교재를 보여 준다(올패스·4T 트레이너 시스템 구매자)
 var EBOOK_OF = { "vod-4t-sales":["ebook/rereg.pdf","ebook/ot.pdf","ebook/referral.pdf","ebook/consult.pdf","ebook/inbody.pdf"],
@@ -216,6 +239,16 @@ async function boot(){
     return;
   }
   document.getElementById("lead").textContent = "구매한 강의를 12개월 동안 볼 수 있습니다.";
+  try {
+    var m1 = await sb.from("pay_subscriptions").select("status,next_charge_at").order("id", { ascending:false });
+    var live = (m1.data||[]).filter(function(x){ return x.status==="active" || x.status==="retry" || new Date(x.next_charge_at) > new Date(); })[0];
+    state.member = !!live; state.subNext = live ? live.next_charge_at : null;
+    if (state.member) {
+      var m2 = await sb.rpc("gate_my_state");
+      if (m2.data && m2.data.state === "ok") (m2.data.groups||[]).forEach(function(g){ if (g.kind==="vod"||g.kind==="exam") state.gate[g.kind] = g.steps||[]; });
+      document.getElementById("lead").textContent = "멤버십으로 열린 강의는 구독하는 동안, 구매한 강의는 12개월 동안 볼 수 있습니다.";
+    }
+  } catch (e) { state.member = false; }
   var r1 = await sb.rpc("vod_my_access");
   state.access = {}; state.part = {};
   (r1.data||[]).forEach(function(a){ state.access[a.product_id] = a.expires_at; if (a.videos) state.part[a.product_id] = a.videos; });
@@ -231,7 +264,9 @@ async function boot(){
   state.active = null; try { var r6 = await sb.from("pay_products").select("id"); if (r6.data && r6.data.length) { state.active = {}; r6.data.forEach(function(x){ state.active[x.id] = 1; }); } } catch (e) {}
   var qs = new URLSearchParams(location.search), q = qs.get("c");
   var qc = COURSES.filter(function(x){ return x.id===q; })[0];
-  if (qc && has(qc)) openCourse(q, qs.get("t")); else if (qs.get("v") === "lib") library(); else home();
+  /* 12-08 묶음 안 낱개 주소(예: 모의고사 VOL 1)로 와도 그 묶음이 열려 있으면 묶음 화면을 연다 */
+  if (q && !qc) { var qp = COURSES.filter(function(x){ return (x.kids||[]).indexOf(q) >= 0 && has(x); })[0]; if (qp) { qc = qp; q = qp.id; } }
+  if (qc && has(qc)) openCourse(q, qs.get("t")); else if (qs.get("v") === "lib") library(); else home(q);
 }
 
 function whoBar(){
@@ -240,17 +275,37 @@ function whoBar(){
 }
 function bindWho(){ var a=document.getElementById("logout"); if(a) a.onclick=async function(e){ e.preventDefault(); await sb.auth.signOut(); location.href=location.pathname; }; }
 
-function home(){
+/* 12-08 잠긴 강의 주소로 들어오면 이유 없이 목록으로 튕기던 것 — 목록 맨 위에 한 줄로 알린다 */
+function lockedNote(q){
+  if (!q) return "";
+  var c = COURSES.filter(function(x){ return x.id===q; })[0], par = null, nm = "";
+  if (c) nm = c.name;
+  else { BUNDLES.concat(COURSES).forEach(function(x){ if (x.id===q) nm = x.name; (x.parts||[]).forEach(function(p){ if (p.id===q) { par = x; nm = x.name+" "+p.name; } }); }); }
+  if (!nm) return "";
+  var w = c ? memWait(c) : null;
+  var how = w ? '멤버십에 들어 있는 강의입니다 · 후기를 올리면 차례로 열립니다 — <a href="'+STORY+'">후기 올리는 법</a>'
+    : (onSale(q) ? '<a href="../pay/?p='+encodeURIComponent(q)+'">값과 구성 보기 · 결제</a> · ' : '') + '<a href="/courses/">강의 소개 보기</a>';
+  return '<div class="memb"><b>이 강의는 아직 열려 있지 않습니다</b><p>「'+esc(nm)+'」</p><p class="sm">'+how+'</p></div>';
+}
+function home(q){
   stopPlayer(); state.course=null;
   history.replaceState(null, "", location.pathname);
   var mine = COURSES.filter(has);
   var rest = COURSES.filter(function(c){ return !has(c) && onSale(c.id); });
-  var h = whoBar() + mainTabs("home");
+  var h = whoBar() + mainTabs("home") + lockedNote(q) + memBox();
   h += '<h2 class="sec">내 강의 ' + mine.length + '</h2>';
-  if (!mine.length) h += '<p class="muted">아직 구매한 강의가 없습니다. 아래에서 고르거나 <a href="../#/vod">무료 강의</a>부터 보세요.</p>';
+  /* 12-08 「무료 강의부터 보세요」인데 아래에 무료 강의가 없던 것 — 실제로 무료로 열리는 곳 셋을 바로 보여 준다 */
+  if (!mine.length) h += '<p class="muted">아직 구매한 강의가 없습니다. 아래 무료로 바로 볼 수 있는 것부터 보셔도 됩니다.</p><div class="grid">'+
+    '<a class="course" style="text-decoration:none" href="/courses/#c-free"><span class="t">무료 강의 3편</span><span class="d">가입 없이 바로 재생됩니다</span><span class="s">강의 화면에서 보기 →</span></a>'+
+    '<a class="course" style="text-decoration:none" href="/courses/marketing/"><span class="t">4T 트레이너 마케팅 첫 2편</span><span class="d">가입하신 계정으로 무료로 봅니다</span><span class="s">바로 보기 →</span></a>'+
+    '<a class="course" style="text-decoration:none" href="/lesson/"><span class="t">레슨 12편</span><span class="d">영상 말고 글로 읽는 레슨 · 가입하면 전부 열립니다</span><span class="s">레슨 보기 →</span></a></div>';
   else h += '<div class="grid">' + mine.map(function(c){
-    var pt = state.part[c.id];
-    return '<button class="course" data-c="'+c.id+'">'+kTag(c)+'<span class="t">'+esc(c.name)+'</span><span class="d">'+esc(c.desc)+'</span><span class="s">'+(pt ? '무료 열람 '+pt.length+'편 · ' : (!state.access[c.id] ? '낱개 구매 · ' : ''))+ymd(famExp(c))+'까지 볼 수 있음</span></button>';
+    var pt = state.part[c.id], bm = byMem(c), desc = c.desc;
+    /* 멤버십으로 일부만 열린 모의고사 — 묶음 전체 설명 대신 지금 열린 것만 적는다 */
+    if (bm && pt && c.id === "vod-mock-exam") { var op = state.gate.exam.filter(function(x){ return x.open; }).map(function(x){ return x.label.replace(/^모의고사\s*/, ""); }); if (op.length) desc = "지금 열린 것 · " + op.join(", ") + " 문제지와 해설"; }
+    var when = bm ? (pt ? '멤버십으로 '+pt.length+'편 열림' : '멤버십으로 열림')+' · 구독하는 동안 볼 수 있음'
+      : (pt ? '무료 열람 '+pt.length+'편 · ' : (!state.access[c.id] ? '낱개 구매 · ' : ''))+ymd(famExp(c))+'까지 볼 수 있음';
+    return '<button class="course" data-c="'+c.id+'">'+kTag(c)+'<span class="t">'+esc(c.name)+'</span><span class="d">'+esc(desc)+'</span><span class="s">'+when+'</span></button>';
   }).join("") + '</div>';
   // 10-30: 올패스·트레이너 시스템에만 딸린 자료(교재 15권 · 시청 순서 안내)는 강의 카드가 없어 안 보이던 것 → 첫 화면에 따로 보여 준다
   var bfiles = state.files.filter(function(f){ return (f.product_id==="vod-allpass"||f.product_id==="vod-4t-master") && state.access[f.product_id]; });
@@ -258,9 +313,12 @@ function home(){
   if (rest.length) {
     h += '<h2 class="sec">더 볼 수 있는 강의</h2><div class="grid">';
     h += BUNDLES.filter(function(b){ return !state.access[b.id] && onSale(b.id); }).map(function(b){
-      return '<div class="course locked" style="border-color:rgba(147,147,147,.45)">'+kTag(b)+'<span class="t">'+esc(b.name)+'</span><span class="d">'+esc(b.desc)+'</span><span class="s">'+won(b.price)+'</span><a class="buy" href="../pay/?p='+b.id+'">구매하기 →</a></div>';
+      var mb = (state.member && b.id === "vod-pass-practice") ? '<span class="mw">멤버십으로 한 달에 하나씩 열리는 강의와 같은 강의입니다. 기다리지 않고 한 번에 보실 때만 구매하세요.</span>' : '';
+      return '<div class="course locked" style="border-color:rgba(147,147,147,.45)">'+kTag(b)+'<span class="t">'+esc(b.name)+'</span><span class="d">'+esc(b.desc)+'</span>'+mb+'<span class="s">'+won(b.price)+'</span><a class="buy" href="../pay/?p='+b.id+'">구매하기 →</a></div>';
     }).join("");
     h += rest.map(function(c){
+      var w = memWait(c);
+      if (w) return '<div class="course locked">'+kTag(c)+'<span class="t">'+esc(c.name)+'</span><span class="d">'+esc(c.desc)+'</span><span class="mw">멤버십에 들어 있습니다 · '+w.step+'번째 차례 · 후기를 올리면 열립니다</span><a class="buy" href="'+STORY+'">후기 올리는 법 →</a><span class="d" style="margin-top:8px">기다리지 않고 지금 보려면 <a href="../pay/?p='+c.id+'">따로 구매 '+won(c.price)+'</a></span></div>';
       return '<div class="course locked">'+kTag(c)+'<span class="t">'+esc(c.name)+'</span><span class="d">'+esc(c.desc)+'</span><span class="s">'+won(c.price)+' · 12개월</span><a class="buy" href="../pay/?p='+c.id+'">구매하기 →</a>'+
         ((c.parts||[]).filter(function(p){ return onSale(p.id); }).length ? '<span class="d" style="margin-top:8px">낱개 · '+c.parts.filter(function(p){ return onSale(p.id); }).map(function(p){ return '<a href="../pay/?p='+p.id+'">'+esc(p.name)+' '+won(p.price)+'</a>'; }).join(" · ")+'</span>' : '')+'</div>';
     }).join("") + '</div>';
@@ -274,7 +332,7 @@ function home(){
 // 10-31 강의실 안 탭: 「내 강의」 · 「내 자료실」
 function mainTabs(on){
   return '<div class="tabs" id="mainTabs" role="tablist"><button type="button" role="tab" data-v="home" aria-selected="'+(on==="home")+'" class="'+(on==="home"?"on":"")+'">내 강의</button>'+
-    '<button type="button" role="tab" data-v="lib" aria-selected="'+(on==="lib")+'" class="'+(on==="lib"?"on":"")+'">내 자료실 '+state.lib.length+'</button></div>';
+    '<button type="button" role="tab" data-v="lib" aria-selected="'+(on==="lib")+'" class="'+(on==="lib"?"on":"")+'">받은 무료 자료 '+state.lib.length+'</button></div>';   /* 12-08 「내 자료실 0」 인데 강의 PDF 가 있어 헷갈리던 것 — 무료 자료만 세는 칸임을 이름에 */
 }
 function bindTabs(){
   var t=document.getElementById("mainTabs"); if(!t) return;
@@ -284,7 +342,7 @@ function library(){
   stopPlayer(); state.course=null;
   history.replaceState(null, "", location.pathname + "?v=lib");
   var h = whoBar() + mainTabs("lib");
-  h += '<h2 class="sec">내 자료실 ' + state.lib.length + '</h2>';
+  h += '<h2 class="sec">받은 무료 자료 ' + state.lib.length + '</h2><p class="muted" style="margin:-6px 0 8px">강의에 딸린 PDF는 여기 말고 그 강의 화면의 「자료 내려받기」에 있습니다.</p>';
   if (!state.lib.length) h += '<p class="muted">아직 받은 무료 자료가 없습니다. 릴스에 나온 자료를 받으면 여기에 자동으로 모입니다.</p>';
   else h += '<p class="muted" style="margin:-6px 0 8px">받은 자료는 기간 없이 언제든 다시 열 수 있습니다. 화면에서 바로 적고 인쇄해도 됩니다.</p><div class="grid">' + state.lib.map(function(a){
     var o = a.free_offers || {};
@@ -315,11 +373,12 @@ function openCourse(id, want){
   state.coll = wv ? wv.collection : colls[0];
   var h = whoBar() + '<a href="#" class="back" id="toHome">← 내 강의</a>';
   h += '<div class="player" id="player"><video id="vid" controls playsinline controlslist="nodownload nofullscreen" disablepictureinpicture></video><span class="mark" id="mark"></span><button class="fs" id="fs" type="button">전체화면</button><button class="pstart" id="pstart" type="button" hidden><i aria-hidden="true"></i><span>재생</span></button></div>';
-  h += '<p class="ptitle" id="ptitle">'+esc(c.name)+'</p><p class="muted" id="pmsg">목록에서 영상을 고르세요 · '+ymd(famExp(c))+'까지</p>';
+  h += '<p class="ptitle" id="ptitle">'+esc(c.name)+'</p><p class="muted" id="pmsg">목록에서 영상을 고르세요 · '+(byMem(c) ? '구독하는 동안 볼 수 있음' : ymd(famExp(c))+'까지')+'</p>';
   if (colls.length>1) h += '<div class="tabs" id="tabs">'+colls.map(function(n,i){ return '<button data-k="'+esc(n)+'" class="'+(n===state.coll?'on':'')+'">'+esc(label(n))+'</button>'; }).join("")+'</div>';
   else h += '<div style="height:18px"></div>';
   h += '<div class="list" id="list"></div>';
-  if (state.part[id]) h += '<p class="muted" style="margin-top:12px">무료 열람권으로 '+state.part[id].length+'편이 열려 있습니다. 나머지는 <a href="../pay/?p='+id+'">강의를 구매</a>하면 12개월 동안 볼 수 있습니다.</p>';
+  if (state.part[id] && state.member) h += '<p class="muted" style="margin-top:12px">멤버십으로 '+state.part[id].length+'편이 열려 있습니다. 다음 편은 인스타그램 스토리에 후기를 올리면 한 달에 하나씩 열립니다 — <a href="'+STORY+'">후기 올리는 법</a>. 기다리지 않고 전부 보려면 <a href="../pay/?p='+id+'">강의를 구매</a>하면 됩니다.</p>';
+  else if (state.part[id]) h += '<p class="muted" style="margin-top:12px">무료 열람권으로 '+state.part[id].length+'편이 열려 있습니다. 나머지는 <a href="../pay/?p='+id+'">강의를 구매</a>하면 12개월 동안 볼 수 있습니다.</p>';
   var blogApp = (id === "vod-mkt") && (fullAcc("vod-mkt") || fullAcc("vod-mkt-blog"));   // 12-06 17강 「자료 내려받기 칸에 프로그램 신청 링크」 — 블로그 파트를 산 사람에게만
   if (files.length || blogApp) h += '<h2 class="sec">자료 내려받기</h2><p class="muted" style="margin:-6px 0 8px">PDF는 구매하신 이메일이 쪽마다 찍혀서 내려받아집니다. 엑셀은 컴퓨터에서 여세요. 자료는 구매한 센터 안에서만 쓰세요.</p><div class="files">'+files.map(function(f){ return '<button data-f="'+esc(f.key)+'">'+esc(f.title)+(/[.]xlsx$/.test(f.key)?' 엑셀':' PDF')+'</button>'; }).join("")+(blogApp ? '<a class="fapp" href="'+esc(blogAppUrl())+'" target="_blank" rel="noopener">블로그 프로그램 신청 (17강) ↗</a>' : '')+'</div>'
     + (blogApp ? '<p class="muted" style="margin-top:8px">블로그 프로그램 신청 — 이메일 칸에 강의를 결제한 이메일이 미리 채워져 있습니다. 그대로 두시면 확인 없이 바로 등록되고, 선생님 전용 주소가 그 메일로 갑니다.</p>' : '');
@@ -363,7 +422,7 @@ function drawList(){
   var vids = state.videos.filter(function(v){ return CF.indexOf(v.product_id) >= 0 && v.collection===state.coll; });
   document.getElementById("list").innerHTML = vids.map(function(v,i){
     var ok = canPlay(v);
-    return '<button data-v="'+v.id+'" class="'+(v.id===state.videoId?'on':'')+'"'+(ok?'':' disabled style="opacity:.45;cursor:default"')+'><span class="n">'+(i+1)+'</span><span style="flex:1">'+esc(v.title)+'</span><span class="len">'+(ok?mmss(v.length_sec):'구매 후')+'</span>'+(ok?봄(v):'')+'</button>';
+    return '<button data-v="'+v.id+'" class="'+(v.id===state.videoId?'on':'')+'"'+(ok?'':' disabled style="opacity:.45;cursor:default"')+'><span class="n">'+(i+1)+'</span><span style="flex:1">'+esc(v.title)+'</span><span class="len">'+(ok?mmss(v.length_sec):((state.member && state.part[state.course]) ? '후기 올리면' : '구매 후'))+'</span>'+(ok?봄(v):'')+'</button>';
   }).join("");
   document.querySelectorAll("#list [data-v]").forEach(function(b){ b.onclick=function(){ play(b.getAttribute("data-v"), true); }; });
 }

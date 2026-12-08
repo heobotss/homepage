@@ -359,7 +359,7 @@ a.m-s:hover{filter:brightness(1.12)}
     "재등록 시스템": "rereg", "스케줄 시스템": "schedule", "스몰토크 시스템": "smalltalk", "정적평가 시스템": "static", "티칭 오류 수정 시스템": "teaching" };
   /* 프로그램 — 이름·설명은 내 프로그램 화면(/me/tools/)과 같게 */
   var 무료프로그램 = [
-    { id: "journal", n: "마케팅용 수업일지", a: 2, href: "https://app.heobotss.com/", 쓰기: "무료로 쓰기 →" },
+    { id: "journal", n: "마케팅용 수업일지", a: 2, href: "https://app.heobotss.com/", 쓰기: "무료로 쓰기 →<small style=\"display:block;margin-top:4px;opacity:.8\">홈페이지와 같은 계정입니다 · 새로 가입하지 마시고 쓰던 방법(카카오·이메일)으로 한 번만 로그인해 주세요</small>" },   /* 12-08 수업일지는 주소가 달라 로그인이 한 번 더 나온다(같은 수파베이스 계정) */
     { id: "blog", n: "내 블로그 진단서", a: 3, href: "/me/tools/#blog", job: ["blogdiag"], 쓰기: "무료로 재기 →" },
     { id: "report", n: "트레이너 진단표", a: 3, href: "/report/", rep: "trainer", 쓰기: "무료로 재기 →" },
     { id: "centercheck", n: "센터 진단표", a: 3, href: "/center/check/", rep: "center", 쓰기: "무료로 재기 →" }
@@ -394,8 +394,9 @@ a.m-s:hover{filter:brightness(1.12)}
       안전(sb.from("tool_jobs").select("tool,result,done_at").eq("status", "done").order("done_at", { ascending: false }).limit(60)),
       안전(sb.from("report_requests").select("kind,status,created_at").order("created_at", { ascending: false })),
       안전(sb.from("pay_products").select("id,name,price,kind")),
-      안전(sb.from("contacts").select("name").eq("email", 메일).maybeSingle()),
-      안전(sb.from("vod_plays").select("video_id"))
+      안전(sb.from("contacts").select("name,instagram").eq("email", 메일).maybeSingle()),
+      안전(sb.from("vod_plays").select("video_id")),
+      안전(sb.rpc("gate_my_state"))
     ]);
     var 열람 = 받[0] || [], 권리 = (받[1] || []).filter(function (e) { return !e.revoked && new Date(e.expires_at) > new Date(); }),
       구독 = 받[2] || [], 층 = 받[3] || "none", 업 = 받[4] || { ok: false }, 영상 = 받[5] || [], 자료 = 받[6] || [],
@@ -407,6 +408,16 @@ a.m-s:hover{filter:brightness(1.12)}
     var 산구독 = 구독.filter(function (s) { return s.status === "active" || s.status === "retry" || new Date(s.next_charge_at) > new Date(); })[0];
     var 구독중 = !!산구독, 관리자 = 회원 && !구독중;
     var 가진상품 = {}; 권리.forEach(function (e) { 가진상품[e.product_id] = e; });
+    /* 12-08 멤버십 회원 — 멤버십으로 열린 강의와 산 강의를 가르고, 다음 차례(스토리 후기로 열림)를 보여 준다 */
+    var 차례 = { vod: [], exam: [] };
+    if (받[13] && 받[13].state === "ok") (받[13].groups || []).forEach(function (g) { if (차례[g.kind]) 차례[g.kind] = g.steps || []; });
+    var 인스타 = (받[11] && 받[11].instagram) || "";
+    function 멤버십것(e) {
+      if (!구독중 || !e) return false;
+      if (/^vod-mock/.test(e.product_id)) return new Date(e.expires_at) <= new Date(new Date(산구독.next_charge_at).getTime() + 3 * 864e5);
+      var g = 차례.vod.filter(function (x) { return x.product === e.product_id; })[0];
+      return !!(g && g.open && new Date(e.expires_at) <= new Date(new Date(산구독.next_charge_at).getTime() + 3 * 864e5));
+    }
 
     function 영상있나(v) {
       return 열람.some(function (a) { return (a.product_id === v.product_id && !a.videos) || (a.videos && a.videos.indexOf(v.id) >= 0); });
@@ -533,7 +544,8 @@ a.m-s:hover{filter:brightness(1.12)}
     var 왼 = "";
     if (산것.length) {
       var 첫 = 상품[산것[0].product_id].name.replace(/\s*\(.*\)$/, "");
-      왼 = '<div class="m-pn"><p class="m-lab">구매한 강의</p><h3>' + esc(첫) + (산것.length > 1 ? " 외 " + (산것.length - 1) + "개" : "") + "</h3>" + 진도줄(긴날(산것[0].expires_at) + "까지 봅니다.") + "</div>";
+      var 다멤 = 산것.every(멤버십것);
+      왼 = '<div class="m-pn"><p class="m-lab">' + (다멤 ? "멤버십으로 열린 강의" : "내 강의") + '</p><h3>' + esc(첫) + (산것.length > 1 ? " 외 " + (산것.length - 1) + "개" : "") + "</h3>" + 진도줄(멤버십것(산것[0]) ? "구독하는 동안 봅니다." : 긴날(산것[0].expires_at) + "까지 봅니다.") + "</div>";
     } else if (구독중) {
       왼 = '<div class="m-pn"><p class="m-lab">구독 중</p><h3>열린 강의와 프로그램이 있어요</h3>' + 진도줄("강의는 강의실에서, 프로그램은 내 프로그램에서 엽니다.") + "</div>";
     }
@@ -547,13 +559,33 @@ a.m-s:hover{filter:brightness(1.12)}
     var hero = (왼 || 오른) ? '<section class="m-hero' + (왼 && 오른 ? "" : " one") + '">' + 왼 + 오른 + "</section>" : "";
 
     /* ── 칸 띠 ── */
+    /* 12-08 「0개 받음」 바로 아래 「열려 있어요」가 나와 결제가 안 된 줄 알던 것 — 쓰기만 하면 되는(열려 있는) 프로그램 수를 같이 적는다 */
+    function 열림말(L) { var o = L.filter(function (x) { return x.s === "o" && x.k === "프로그램"; }).length; return o ? " · 프로그램 " + o + "개 열림" : ""; }
     var 띠 = 영역.map(function (A, i) {
       var d = 칸[i].filter(function (x) { return x.s === "d"; }).length;
-      return '<div class="m-cg"><div class="row">' + 칸[i].map(function (x) { return '<i class="m-c ' + x.s + '"></i>'; }).join("") + "</div><p><b>" + A.n + "</b> " + d + "개 받음</p></div>";
+      return '<div class="m-cg"><div class="row">' + 칸[i].map(function (x) { return '<i class="m-c ' + x.s + '"></i>'; }).join("") + "</div><p><b>" + A.n + "</b> " + d + "개 받음" + 열림말(칸[i]) + "</p></div>";
     }).join("");
     var strip = '<section class="m-pn m-strip"><div class="m-sh"><p class="cnt">' + (T.d ? '<b class="num">' + T.d + "</b>개 받았어요" + (T.o ? " · " : "") : "") +
       (T.o ? '바로 열 수 있는 것 <b class="num o">' + T.o + "</b>개" : "") + '</p><div class="m-lg"><span><i class="m-sq d"></i>받았어요</span><span><i class="m-sq o"></i>바로 열 수 있어요</span>' +
       (T.l ? '<span><i class="m-sq l"></i>아직 안 열렸어요</span>' : "") + '</div></div><div class="m-cells">' + 띠 + "</div></section>";
+
+    /* ── 멤버십 다음 차례 ── */
+    var 다음길 = "";
+    if (구독중) {
+      var 다음강 = 차례.vod.filter(function (x) { return !x.open; })[0], 다음문 = 차례.exam.filter(function (x) { return !x.open; })[0];
+      if (다음강 || 다음문) {
+        var 첫차 = 다음강 || 다음문;
+        다음길 = '<h2 class="m-h2">멤버십으로 다음에 열리는 것</h2><section class="m-ways one"><div class="m-way main"><p class="m-lab">스토리에 후기를 올리면 열립니다</p>' +
+          '<p class="big">' + (다음강 ? "강의 <b>" + esc(다음강.label) + "</b>" : "") + (다음강 && 다음문 ? " · " : "") + (다음문 ? "문제지 <b>" + esc(다음문.label) + "</b>" : "") + "</p><ul>" +
+          "<li><b>올릴 것</b>" + esc(첫차.ask) + "</li>" +
+          "<li><b>방법</b>인스타그램 스토리에 올리고 @heobotss 를 멘션하면 됩니다</li>" +
+          "<li><b>언제</b>강의와 문제지가 각각 한 달에 하나씩 열려요. 지난번에 열린 지 한 달이 안 됐으면 열리는 날을 메일로 알려 드립니다</li></ul>" +
+          '<a class="m-b" href="/story/#gate">' + (인스타 ? "후기 올리는 법 보기" : "인스타 아이디 등록하고 시작") + '</a><p class="fine">' +
+          (인스타 ? "등록된 인스타 아이디 @" + esc(String(인스타).replace(/^@/, "")) + " · 이 계정의 스토리를 알아봅니다" : "인스타 아이디가 아직 없어요. 아이디를 등록해야 올리신 후기를 알아볼 수 있습니다") + "</p></div></section>";
+      } else if (차례.vod.length) {
+        다음길 = '<h2 class="m-h2">멤버십</h2><section class="m-ways one"><div class="m-way"><p class="big">멤버십 강의와 문제지가 전부 열려 있습니다</p><p class="fine">구독하는 동안 계속 볼 수 있어요</p></div></section>';
+      }
+    }
 
     /* ── 여는 길 ── */
     var ways = "";
@@ -561,22 +593,22 @@ a.m-s:hover{filter:brightness(1.12)}
       var 카드 = [];
       if (!회원 && 월값 && 잠긴프로그램) {
         카드.push('<div class="m-way main"><p class="m-lab">가장 가볍게 · 멤버십</p><h3><b class="num">' + won(월값) + '</b>원<small>/월</small></h3><p class="big">프로그램 <b>' + 잠긴프로그램 + '개</b>가 바로 열립니다</p><ul>' +
-          "<li><b>바로</b>프로그램 4개 · 첫 실전 강의 · 모의고사 VOL 1</li>" +
-          "<li><b>한 달에 하나</b>실전 강의 6종이 후기를 올리면 차례로 열려요</li>" +
+          "<li><b>바로</b>프로그램 <hb-n data-pg=멤버십수>4</hb-n>개 · 첫 실전 강의 · 모의고사 VOL 1</li>" +
+          "<li><b>한 달에 하나</b>나머지 실전 강의가 후기를 올리면 차례로 열려요</li>" +
           '</ul><a class="m-b" href="/pay/?p=membership-month">월 ' + won(월값) + '원으로 시작</a><p class="fine">해지는 내 구독 화면에서 언제든 · 다음 결제부터 멈춥니다</p></div>');
       }
       if (잠긴강의 && 마스터) {
         if (업.ok && 업.back > 0) {
           카드.push('<div class="m-way"><p class="m-lab">강의를 한 번에 · 4T 트레이너 시스템</p><h3><b class="num">' + won(마스터.price - 업.back) + '</b>원<small>실제로 내는 값</small></h3><p class="big">먼저 사신 강의 값은 돌려받습니다</p><ul>' +
             "<li><b>한 번에</b>강의 15편 전부 · 12개월</li><li><b>값</b>" + won(마스터.price) + "원이 결제된 뒤 먼저 낸 " + won(업.back) + "원이 자동 환불 · " + 날(업.until) + "까지</li></ul>" +
-            '<a class="m-b g" href="/pay/?p=vod-4t-master">바꾸러 가기</a><p class="fine">프로그램은 들어 있지 않아요 (멤버십에 있어요)</p></div>');
+            '<a class="m-b g" href="/pay/?p=vod-4t-master">바꾸러 가기</a><p class="fine">' + (회원 ? "멤버십 강의와는 다른 강의예요 · 따로 사는 강의입니다" : "프로그램은 들어 있지 않아요 (멤버십에 있어요)") + "</p></div>");
         } else {
           카드.push('<div class="m-way"><p class="m-lab">강의를 한 번에 · 4T 트레이너 시스템</p><h3><b class="num">' + won(마스터.price) + '</b>원</h3><p class="big">강의 15편이 한 번에 열립니다</p><ul>' +
             "<li><b>한 번에</b>운동지도 6편 · 세일즈 5편 · 회원관리 4편 · 12개월</li><li><b>나눠서</b>영역 하나만 따로 살 수도 있어요</li></ul>" +
-            '<a class="m-b g" href="/courses/">강의 화면에서 보기</a><p class="fine">프로그램은 들어 있지 않아요 (멤버십에 있어요)</p></div>');
+            '<a class="m-b g" href="/courses/">강의 화면에서 보기</a><p class="fine">' + (회원 ? "멤버십 강의와는 다른 강의예요 · 따로 사는 강의입니다" : "프로그램은 들어 있지 않아요 (멤버십에 있어요)") + "</p></div>");
         }
       }
-      if (카드.length) ways = '<h2 class="m-h2">아직 안 열린 ' + T.l + "개, 여는 길" + (카드.length > 1 ? "은 두 가지예요" : "") + '</h2><section class="m-ways' + (카드.length > 1 ? "" : " one") + '">' + 카드.join("") + "</section>";
+      if (카드.length) ways = '<h2 class="m-h2">' + (구독중 ? "따로 사는 강의 " : "아직 안 열린 ") + T.l + "개, 여는 길" + (카드.length > 1 ? "은 두 가지예요" : "") + '</h2><section class="m-ways' + (카드.length > 1 ? "" : " one") + '">' + 카드.join("") + "</section>";
     }
 
     /* ── 허봇스가 잰 것: 있는 기록만 ── */
@@ -601,7 +633,7 @@ a.m-s:hover{filter:brightness(1.12)}
     var areas = 영역.map(function (A, i) {
       var L = 칸[i], d = L.filter(function (x) { return x.s === "d"; }).length, 잠 = L.filter(function (x) { return x.s === "l"; });
       var h = '<section class="m-area' + (i ? "" : " first") + '"><div class="m-ah"><h3>' + A.n + "</h3><p>" + A.p + '</p><span class="m-sqs" aria-hidden="true">' +
-        L.map(function (x) { return '<i class="m-sq ' + x.s + '"></i>'; }).join("") + '</span><span class="cnt"><b class="num">' + d + "</b>개 받음</span></div>";
+        L.map(function (x) { return '<i class="m-sq ' + x.s + '"></i>'; }).join("") + '</span><span class="cnt"><b class="num">' + d + "</b>개 받음" + 열림말(L) + "</span></div>";
       var 보임 = L.filter(function (x) { return x.s !== "l"; });
       if (보임.length) h += '<div class="m-grid">' + 보임.map(function (x) {
         return '<a class="m-s ' + x.s + '" href="' + x.h + '"><div><p class="k"><span>' + x.k + "</span>" + (x.s === "d" ? CHK : "") + '</p><p class="n">' + esc(x.n) + '</p></div><p class="a">' + x.t + "</p>" + (x.pr && window.HBui ? HBui.pg(x.pr) : "") + "</a>";
@@ -628,18 +660,18 @@ a.m-s:hover{filter:brightness(1.12)}
 
     /* ── 구매·구독 ── */
     var 구매칸 = 산것.length
-      ? '<div><p class="m-lab">구매한 강의</p><ul>' + 산것.map(function (e) { return "<li>" + esc(상품[e.product_id].name.replace(/\s*\(.*\)$/, "")) + "<small>" + 긴날(e.expires_at) + "까지 봅니다</small></li>"; }).join("") + '</ul><div class="m-links"><a href="/vod/">강의실 가기</a></div></div>'
+      ? '<div><p class="m-lab">내 강의</p><ul>' + 산것.map(function (e) { return "<li>" + esc(상품[e.product_id].name.replace(/\s*\(.*\)$/, "")) + "<small>" + (멤버십것(e) ? "멤버십으로 열림 · 구독하는 동안 봅니다" : "구매 · " + 긴날(e.expires_at) + "까지 봅니다") + "</small></li>"; }).join("") + '</ul><div class="m-links"><a href="/vod/">강의실 가기</a></div></div>'
       : '<div><p class="m-lab">구매한 강의</p><h4>아직 구매한 강의가 없습니다</h4><p class="t">무료 강의 3편과 레슨 12편은 지금 바로 볼 수 있어요.</p><div class="m-links"><a href="/courses/">강의 보기</a><a href="/lesson/">레슨 12편</a></div></div>';
     var 상태말 = { active: "결제 중", retry: "결제 실패 — 다시 시도 중", locked: "잠김", canceled: "해지됨" };
     var 구독칸 = 산구독
       ? '<div><p class="m-lab">구독</p><h4>' + esc((상품[산구독.product_id] && 상품[산구독.product_id].name) || "허봇스 구독") + '</h4><p class="t">' + (상태말[산구독.status] || "") + " · " + won(산구독.amount) + "원 · " +
         (산구독.status === "canceled" ? 긴날(산구독.next_charge_at) + "까지 씁니다" : "다음 결제일 " + 긴날(산구독.next_charge_at)) + '</p><div class="m-links"><a href="/pay/my.html">구독 관리 · 해지</a><a href="/me/tools/">내 프로그램</a></div></div>'
-      : '<div><p class="m-lab">구독</p><h4>쓰고 있는 멤버십이 없습니다</h4><p class="t">멤버십에는 프로그램 4개와 강의, 문제지가 들어 있어요.</p><div class="m-links"><a href="/plan/">멤버십 알아보기</a><a href="/pay/my.html">내 구독 화면</a></div></div>';
+      : '<div><p class="m-lab">구독</p><h4>쓰고 있는 멤버십이 없습니다</h4><p class="t">멤버십에는 프로그램 <hb-n data-pg=멤버십수>4</hb-n>개와 강의, 문제지가 들어 있어요.</p><div class="m-links"><a href="/plan/">멤버십 알아보기</a><a href="/pay/my.html">내 구독 화면</a></div></div>';
     var own = '<h2 class="m-h2">내 구매 · 구독</h2><section class="m-own">' + 구매칸 + 구독칸 + "</section>" +
       '<p class="m-foot"><span>' + esc(메일) + '</span><a href="/me/">내 프로필 고치기</a><a href="/policy/refund.html">환불 규정</a><a href="#" id="myOut">로그아웃</a></p>';
 
     var 인사 = (이름 ? esc(이름) + " 선생님, " : "") + (T.d ? "받은 것 <b>" + T.d + "개</b>" + (T.o ? ", 바로 열 수 있는 것이 <b>" + T.o + "개</b> 더 있어요." : "가 있어요.") : "바로 열 수 있는 것이 <b>" + T.o + "개</b> 있어요.");
-    $("#app").innerHTML = '<p class="m-eye">마이 페이지</p><h1 class="m-h1">' + 인사 + "</h1>" + hero + 센터판 + strip + ways + stats + '<h2 class="m-h2">영역별로 보기</h2>' + areas + own;
+    $("#app").innerHTML = '<p class="m-eye">마이 페이지</p><h1 class="m-h1">' + 인사 + "</h1>" + hero + 다음길 + 센터판 + strip + ways + stats + '<h2 class="m-h2">영역별로 보기</h2>' + areas + own;
 
     $("#myOut").onclick = async function (e) { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
 
@@ -648,7 +680,7 @@ a.m-s:hover{filter:brightness(1.12)}
     function 판열기(id) {
       var p = 멤버십프로그램.filter(function (x) { return x.id === id; })[0]; if (!p) return;
       $("#pkB").innerHTML = '<p class="m-lab">이건 이런 프로그램이에요</p><h4 id="pkT">' + esc(p.n) + '</h4><p class="t">' + esc(p.말) + "</p>" +
-        '<p class="link">멤버십이면 <b>프로그램 4개가 모두</b> 열려요.</p>' +
+        '<p class="link">멤버십이면 <b>프로그램 <hb-n data-pg=멤버십수>4</hb-n>개가 모두</b> 열려요.</p>' +
         (월값 ? '<a class="m-b" href="/pay/?p=membership-month">월 ' + won(월값) + '원으로 시작</a><p class="price">해지는 언제든 · 다음 결제부터 멈춥니다 · <a href="/plan/" style="color:inherit">가격 자세히</a></p>'
               : '<a class="m-b" href="/plan/">멤버십 알아보기</a>');
       if (dlg.showModal) dlg.showModal(); else location.href = "/plan/";

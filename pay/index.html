@@ -160,7 +160,7 @@ async function loadProduct() {
     return;
   }
   $("#pName").textContent = product.name;
-  $("#pDesc").textContent = product.description || "";
+  $("#pDesc").textContent = product.kind === "sub" ? "" : String(product.description || "").replace(/\s*\(\s*(?:\d+시간\s*)?\d+분\s*\)/g, "");   /* 12-08 길이 표기 빼기 · 구독은 받는 것 표와 중복 */
   $("#pPrice").innerHTML = won(product.price) + "<small>부가세 포함</small>";
   if (product.kind === "course") {
     // 과정은 세미나와 환불 방식이 다르다. 날짜가 아니라 「시작했는가」로 갈린다
@@ -179,10 +179,11 @@ async function loadProduct() {
         { lead: "구독은 계정에 붙습니다. 로그인하거나 1분 만에 가입한 뒤 카드를 등록하세요." });
       return;
     }
+    await 이미안내(ses0, product);
     $("#email").value = ses0.user.email; $("#email").readOnly = true;
     var nm0 = ses0.user.user_metadata && ses0.user.user_metadata.name; if (nm0 && !$("#name").value) $("#name").value = nm0;
     document.title = product.name + " — 허봇스";
-    await mountBilling(ses0);
+    if (!막힘) await mountBilling(ses0);
     return;
   }
   if (product.kind === "vod" || product.kind === "app") {
@@ -206,6 +207,7 @@ async function loadProduct() {
                                                                               : "강의는 계정에 붙어서 열립니다. 로그인하거나 1분 만에 가입한 뒤 결제하세요." });
       return;
     }
+    if (product.kind === "vod") await 이미안내(ses, product);
     $("#email").value = ses.user.email; $("#email").readOnly = true;
     var nm = ses.user.user_metadata && ses.user.user_metadata.name; if (nm && !$("#name").value) $("#name").value = nm;
     $("#note-email") && ($("#note-email").textContent = "");
@@ -220,6 +222,38 @@ async function loadProduct() {
   }
   await mountWidget();
 }
+
+/* 12-08 이미 쓰고 있는 구독·이미 열린 강의를 결제 전에 알린다. 읽기만 한다 — 결제 금액·순서는 그대로다
+   구독: 같은 상품이면 서버가 카드만 바꾼다 · 월↔연, 센터 중 멤버십은 서버가 거절한다(billing-register) → 같은 말을 먼저 보여 준다 */
+async function 이미안내(ses, product) {
+  const H2 = { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" };
+  const 날 = d => { d = new Date(d); return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일"; };
+  const 띠 = (글, 막기) => {
+    const d = document.createElement("p"); d.className = "steps"; d.id = "already"; d.innerHTML = 글;
+    $("#steps").insertAdjacentElement("afterend", d);
+    if (막기) { 막힘 = true; $("#form").hidden = true; $("#payBtn").hidden = true; $("#subCard").hidden = true; }
+  };
+  try {
+    if (product.kind === "sub") {
+      const r = await fetch(SB_URL + "/rest/v1/pay_subscriptions?select=product_id,status,next_charge_at,pay_products(name)&order=id.desc", { headers: H2 });
+      const 산 = (r.ok ? await r.json() : []).filter(s => ["active", "retry", "locked"].includes(s.status) || new Date(s.next_charge_at) > new Date());
+      const 이름 = s => (s.pay_products && s.pay_products.name) || "멤버십";
+      const 센터 = id => String(id || "").indexOf("center") === 0;
+      const 같은 = 산.find(s => s.product_id === product.id);
+      const 형제 = 산.find(s => s.product_id !== product.id && 센터(s.product_id) === 센터(product.id));
+      const 센터중 = !센터(product.id) && 산.find(s => 센터(s.product_id));
+      const 내구독 = ' <a href="my.html">내 구독 화면</a>';
+      if (같은 && 같은.status === "active") 띠("<b>이미 쓰고 계신 구독입니다</b> · 다음 결제일 " + 날(같은.next_charge_at) + " · 여기서 카드를 등록하면 결제 카드만 바뀌고, 지금 따로 결제되지 않습니다 ·" + 내구독);
+      else if (센터중) 띠("<b>센터 멤버십에 멤버십이 이미 들어 있습니다</b> · 따로 결제하지 않으셔도 됩니다 ·" + 내구독, true);
+      else if (형제) 띠("<b>지금 「" + 이름(형제) + "」을 쓰고 계십니다</b> · 바꾸시려면 내 구독 화면에서 해지하신 뒤, 쓰시던 기간(" + 날(형제.next_charge_at) + ")이 끝나면 새로 시작해 주세요 ·" + 내구독, true);
+    } else {
+      const r = await fetch(SB_URL + "/rest/v1/rpc/vod_my_access", { method: "POST", headers: H2, body: "{}" });
+      const a = (r.ok ? await r.json() : []).find(x => x.product_id === product.id && !x.videos && new Date(x.expires_at) > new Date());
+      if (a) 띠("<b>이 계정에서 이미 열려 있는 강의입니다</b> · " + 날(a.expires_at) + "까지 · <a href=\"/vod/?c=" + encodeURIComponent(product.id) + "\">강의실에서 바로 보기</a>");
+    }
+  } catch (e) {}
+}
+let 막힘 = false;
 
 async function mountWidget() {
   if (!열림) {   // 오픈 전 — 결제창을 아예 띄우지 않는다 (상품·가격은 그대로 보인다)
@@ -284,11 +318,19 @@ async function 받는것표(product) {
     const groups = {}; vids.forEach(v => { (groups[v.collection || v.product_id] = groups[v.collection || v.product_id] || []).push(v); });
     const secs = vids.reduce((a, v) => a + (v.length_sec || 0), 0), hh = Math.floor(secs / 3600), mm = Math.round((secs % 3600) / 60);
     const list = Object.keys(groups).map(g => '<div class="grp">' + esc(g) + " " + groups[g].length + "편</div><ul>" + groups[g].map(v => "<li>" + esc(v.title) + "</li>").join("") + "</ul>").join("");
-    rows.push(["받는 것", (vids.length ? "영상 " + vids.length + "편" : esc(product.description || "")) + list]);
+    const 겹침 = vids.filter(v => /같은 해설/.test(v.title || "")).length;   // 12-08 같은 해설을 영역별로 다시 묶은 편은 새 영상으로 세지 않는다
+    rows.push(["받는 것", (vids.length ? "영상 " + (vids.length - 겹침) + "편" + (겹침 ? " (같은 해설을 영역별로 다시 묶은 " + 겹침 + "편은 세지 않았습니다)" : "") : esc(product.description || "")) + list]);
+    /* 12-08 교재·문제지 같은 자료가 딸린 강의면 알린다 (개수는 강의실에서 열리는 것과 어긋날 수 있어 적지 않는다) */
+    let 자료있음 = false;
+    try {
+      const fr = await fetch(SB_URL + "/rest/v1/vod_files?select=key&product_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&limit=1", { headers: { apikey: SB_KEY } });
+      자료있음 = fr.ok && (await fr.json()).length > 0;
+    } catch (e) {}
+    if (자료있음) rows.push(["자료", "교재·문제지 같은 자료 파일이 강의실에서 함께 열립니다"]);
     rows.push(["언제부터", "결제 즉시, 이 계정의 강의실에서"]);
     const until = new Date(); until.setDate(until.getDate() + (product.access_days || 365));
     rows.push(["언제까지", 날짜(until) + "까지 (" + Math.round((product.access_days || 365) / 30) + "개월)"]);
-    rows.push(["환불", "7일 안이고 한 편도 재생하지 않았으면 <b>전액</b> · 그 뒤에는 재생하지 않은 편수만큼 · <b>재생한 강의는 환불에서 빠집니다</b> · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    rows.push(["환불", "7일 안이고 한 편도 재생하지 않았으면 <b>전액</b> · 그 뒤에는 재생하지 않은 편수만큼 · <b>재생한 강의는 환불에서 빠집니다</b>" + (자료있음 ? " · 내려받은 자료(PDF) 1개는 재생한 1편으로 셉니다" : "") + " · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
     // 4T 낱개 → 트레이너 시스템 안내 (11-03 대표님). 먼저 산 강의 환불은 트레이너 시스템 승인 뒤 서버가 한다(upgradeRefund)
     if (["vod-4t-member", "vod-4t-sales", "vod-4t-coach"].includes(product.id)) {
       rows.push(["한 번에 보기", "회원관리·세일즈·운동지도 15편, 따로 사면 327,000원입니다. 한 번에 보시려면 <a href=\"?p=vod-4t-master\">4T 트레이너 시스템 249,000원</a>.<br>이 강의를 결제한 날부터 30일 안에 4T 트레이너 시스템을 결제하시면, 결제 확인 뒤 이 강의 금액을 전액 환불해 드립니다."]);
@@ -296,31 +338,48 @@ async function 받는것표(product) {
     if (product.id === "vod-4t-master") {
       rows.push(["먼저 사셨다면", "4T 회원관리·세일즈·운동지도를 결제한 지 30일이 안 됐다면, 4T 트레이너 시스템 결제 확인 뒤 그 금액을 전액 환불해 드립니다."]);
     }
+    /* 12-08 묶음으로 올리기(환불 규정 2장)는 묶음 전부에 적용된다 — 4T 낱개 말고도 알린다. 읽기 전용 조회 */
+    if (!["vod-4t-member", "vod-4t-sales", "vod-4t-coach", "vod-4t-master"].includes(product.id)) {
+      try {
+        const br = await fetch(SB_URL + "/rest/v1/pay_products?select=id,name,price&kind=eq.vod&covers=cs.%7B" + encodeURIComponent(product.id) + "%7D&order=price", { headers: { apikey: SB_KEY } });
+        const 묶음 = br.ok ? await br.json() : [];
+        if (묶음.length) rows.push(["묶음으로 올리기", "이 강의를 결제한 날부터 30일 안에 이 강의가 들어 있는 묶음(" +
+          묶음.map(b => '<a href="?p=' + encodeURIComponent(b.id) + '">' + esc(String(b.name).replace(/\s*\(.*\)$/, "")) + " " + won(b.price) + "</a>").join(" · ") +
+          ")을 결제하시면, 묶음 결제가 확인된 뒤 이 강의 금액을 전액 자동 환불합니다."]);
+      } catch (e) {}
+      if ((product.covers || []).some(c => !/-kit$/.test(c)))
+        rows.push(["먼저 사셨다면", "이 묶음에 들어 있는 강의를 결제한 지 30일이 안 됐다면, 이 묶음 결제가 확인된 뒤 그 금액을 전액 자동 환불합니다."]);
+    }
     $("#note-email").textContent = "— 확인 메일과 강의실 링크가 갑니다";
     $("#note-phone").textContent = "비워도 됩니다 · 환불·문의 때 연락받을 번호";
     $("#agreeLead").innerHTML = "<b>재생한 강의" + (Date.now() >= new Date("2026-11-24T00:00:00+09:00").getTime() ? "와 내려받은 PDF" : "") + "는 환불에서 빠진다</b>는 것과 환불 규정을 확인했고, ";
   } else if (k === "app") {
     rows.push(["받는 것", "수업일지 기록·저장 30일 (남은 기간이 있으면 그 뒤에 이어 붙음)"]);
     rows.push(["언제부터", "결제 즉시"]);
-    rows.push(["환불", "7일 안 전액 · 그 뒤에는 남은 날수만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    rows.push(["환불", "7일 안 전액 · 그 뒤에는 남은 날수만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
     $("#note-email").textContent = "— 확인 메일이 갑니다"; $("#note-phone").textContent = "비워도 됩니다";
   } else if (k === "sub") {
     rows.push(["받는 것", esc(product.description || product.name)]);
     rows.push(["결제", (product.period === "year" ? "1년마다" : "매달") + " 자동 결제 · 해지는 내 구독 화면에서 언제든, 다음 결제부터 멈추고 남은 기간은 끝까지"]);
     var isCenter = String(product.id || "").indexOf("center") === 0;
-    rows.push(["환불", (isCenter ? "회차 결제 뒤 7일 안이고 도구를 한 번도 쓰지 않았으면 전액 · 그 밖에는 남은 날짜만큼" : "회차 결제 뒤 7일 안이고 그 회차에 한 편도 재생하지 않았으면 전액") + " · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    if (isCenter) {
+      rows.push(["멤버십", "멤버십 강의·프로그램이 같이 열립니다 · 멤버십을 쓰던 분은 다음 결제부터 멤버십 결제가 멈추고, 이미 결제한 멤버십 기간은 그대로입니다"]);
+      rows.push(["언제부터", "결제 즉시 · 순위는 센터를 등록한 다음 월요일부터, 월별 진단은 다음 달 1일부터 올라옵니다"]);
+    }
+    rows.push(["환불", (isCenter ? "회차 결제 뒤 7일 안이고 도구를 한 번도 쓰지 않았으면 전액 · 그 밖에는 남은 날짜만큼"
+      : "회차 결제 뒤 7일 안이고 그 회차에 한 편도 재생하지 않았으면 전액 · 그 밖에는 " + (product.period === "year" ? "지난 달수를 월 정가(9,900원)로 뺀 나머지" : "그 회차의 남은 날짜만큼")) + " · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
     if (isCenter) { var rfL = document.querySelectorAll("#rfSub li");
       if (rfL[0]) rfL[0].innerHTML = "결제한 회차마다 따로 셉니다 — 그 회차 결제 후 <b>7일 안이고 도구를 한 번도 쓰지 않았으면 전액</b> 환불";
       if (rfL[1]) rfL[1].innerHTML = "그 밖에는 그 회차의 남은 날짜만큼 환불 (연 결제 없음)"; }
     $("#note-email").textContent = "— 영수증 메일과 결제 안내가 갑니다"; $("#note-phone").textContent = "비워도 됩니다";
   } else if (k === "course") {
     rows.push(["받는 것", esc(product.description || product.name)]);
-    rows.push(["환불", "시작 전 전액 · 시작 뒤에는 남은 날짜만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    rows.push(["환불", "시작 전 전액 · 시작 뒤에는 남은 날짜만큼 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
     $("#note-email").textContent = "— 확인 메일과 과제 안내가 갑니다"; $("#note-phone").textContent = "필수 · 과제 알림";
   } else {
     rows.push(["일시", product.starts_at ? esc(new Date(product.starts_at).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })) : "확정되면 메일로 먼저 알려 드립니다"]);
     rows.push(["장소", esc(product.place || "확정 후 안내")]);
-    rows.push(["환불", "날짜 확정 전 <b>전액</b> · 확정 뒤에는 남은 날수 기준 · 양도·이월 가능 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">전문</a>"]);
+    rows.push(["환불", "날짜 확정 전 <b>전액</b> · 확정 뒤에는 남은 날수 기준 · 양도·이월 가능 · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
     $("#note-email").textContent = "— 확인 메일과 날짜 안내가 갑니다"; $("#note-phone").textContent = "필수 · 날짜·장소 문자 안내";
   }
   tbl.innerHTML = rows.map(([a, b]) => "<tr><td>" + a + "</td><td>" + b + "</td></tr>").join("");
