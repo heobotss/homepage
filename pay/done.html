@@ -67,7 +67,7 @@ fetch("../policy/legal.txt").then(r => r.ok ? r.text() : "").then(t => { if (t) 
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + ses.access_token },
         body: JSON.stringify(Object.assign({ authKey, customerKey, productId: subId }, (function () {   /* 11-13 구독 화면에서 고른 광고 동의 */
-          try { var c = JSON.parse(sessionStorage.getItem("hb-sub-ad") || "null"); sessionStorage.removeItem("hb-sub-ad"); return c && c.ad === true ? { ad: true, night: c.night === true, visitor: c.visitor, utm: c.utm } : {}; } catch (e) { return {}; }
+          try { var c = JSON.parse(sessionStorage.getItem("hb-sub-ad") || "null"); sessionStorage.removeItem("hb-sub-ad"); if (!c) return {}; var o = c.ad === true ? { ad: true, night: c.night === true, visitor: c.visitor, utm: c.utm } : {}; if (c.name) o.name = String(c.name).slice(0, 30); return o; } catch (e) { return {}; }
         })())),
       });
       const d0 = await r0.json();

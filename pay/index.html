@@ -406,7 +406,7 @@ $("#payBtn").addEventListener("click", async () => {
       const base0 = location.origin + location.pathname.replace(/[^/]*$/, "");
       try {
         const pk0 = window.HBT ? HBT.pack() : { visitor: null, utm: null };
-        sessionStorage.setItem("hb-sub-ad", JSON.stringify({ ad: $("#adOk").checked, night: $("#adOk").checked && $("#nightOk").checked, visitor: pk0.visitor, utm: pk0.utm }));
+        sessionStorage.setItem("hb-sub-ad", JSON.stringify({ name: name, ad: $("#adOk").checked, night: $("#adOk").checked && $("#nightOk").checked, visitor: pk0.visitor, utm: pk0.utm }));
       } catch (e) {}
       await billing.requestBillingAuth({
         method: "CARD",
