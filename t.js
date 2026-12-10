@@ -105,6 +105,8 @@
   }, true);
   window.addEventListener("hashchange", function () {
     var h = (location.hash || "").replace(/^#\/?/, "").split(/[?#]/)[0];
+    /* 12-10 전수 점검 — 카카오 로그인 뒤 주소 해시의 로그인 토큰이 기록에 남던 것을 막는다 */
+    if (/(access|refresh)_token|provider_token|error_description|[=&]/.test(h)) return;
     if (h) send("view", "#" + h.slice(0, 40), kept());
   });
 
@@ -115,6 +117,7 @@
     var 재기 = function () {
       대기 = null;
       var 화면 = (location.hash || "").replace(/^#\/?/, "").split(/[?#]/)[0] || "home";
+      if (/[=&]/.test(화면)) 화면 = "home";
       if (화면.indexOf("s-") === 0) 화면 = "home";
       var 높이 = document.documentElement.scrollHeight - innerHeight;
       if (높이 < 200) return;

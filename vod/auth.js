@@ -64,6 +64,8 @@
     }
     $("aKk").onclick = async function () {
       $("aKk").disabled = true;
+      /* 12-10 전수 점검 — 카카오 로그인 뒤 결제 화면 대신 홈으로 돌아온 기록(12-01)이 있다. 홈이 이 값을 보고 결제 화면으로 되돌린다 */
+      try { if (/^\/pay\//.test(location.pathname)) sessionStorage.setItem("hb-return", location.pathname + location.search); } catch (e) {}
       var r = await sb.auth.signInWithOAuth({ provider: "kakao", options: { redirectTo: location.href } });
       if (r.error) { $("aKk").disabled = false; $("aMsg").textContent = "카카오 로그인을 열지 못했습니다. 이메일로 해 주세요."; }
     };

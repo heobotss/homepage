@@ -173,12 +173,14 @@ async function loadProduct() {
     var ses0 = await HB.session();
     await 받는것표(product);
     if (!ses0) {
-      $("#steps").hidden = false; $("#steps").innerHTML = "<b>① 로그인</b> → ② 카드 등록 → ③ 바로 시작 · 등록 버튼은 로그인하면 나타납니다";
+      $("#steps").hidden = false; $("#steps").innerHTML = "<b>① 카카오로 로그인</b> → ② 카드 등록 → ③ 바로 시작 · 로그인하면 이 화면으로 돌아와 등록 버튼이 나옵니다";
       $("#form").hidden = true; $("#payBtn").hidden = true; $("#authBox").hidden = false;
       HB.mountAuth($("#authBox"), function(){ location.reload(); },
-        { lead: "구독은 계정에 붙습니다. 로그인하거나 1분 만에 가입한 뒤 카드를 등록하세요." });
+        { lead: "카카오로 로그인하면 따로 가입할 필요 없이 이 화면으로 돌아와 바로 카드를 등록하실 수 있어요." });
+      로그인창기록();
       return;
     }
+    로그인됨기록();
     await 이미안내(ses0, product);
     $("#email").value = ses0.user.email; $("#email").readOnly = true;
     var nm0 = ses0.user.user_metadata && ses0.user.user_metadata.name; if (nm0 && !$("#name").value) $("#name").value = nm0;
@@ -201,12 +203,14 @@ async function loadProduct() {
       } catch (e) {}
     }
     if (!ses) {
-      $("#steps").hidden = false; $("#steps").innerHTML = "<b>① 로그인</b> → ② 결제 → ③ 바로 " + (isApp ? "수업일지" : "강의실") + " · 결제 버튼은 로그인하면 나타납니다";
+      $("#steps").hidden = false; $("#steps").innerHTML = "<b>① " + (isApp ? "로그인" : "카카오로 로그인") + "</b> → ② 결제 → ③ 바로 " + (isApp ? "수업일지" : "강의실") + " · 로그인하면 이 화면으로 돌아와 결제 버튼이 나옵니다";
       $("#form").hidden = true; $("#payBtn").hidden = true; $("#authBox").hidden = false;
       HB.mountAuth($("#authBox"), function(){ location.reload(); }, { lead: isApp ? "이용권은 수업일지 계정에 붙습니다. 수업일지에 로그인하던 메일과 비밀번호로 로그인하세요."
-                                                                              : "강의는 계정에 붙어서 열립니다. 로그인하거나 1분 만에 가입한 뒤 결제하세요." });
+                                                                              : "강의는 내 계정에 붙어서 열립니다. 카카오로 로그인하면 따로 가입할 필요 없이 이 화면으로 돌아와 바로 결제하실 수 있어요." });
+      로그인창기록();
       return;
     }
+    로그인됨기록();
     if (product.kind === "vod") await 이미안내(ses, product);
     $("#email").value = ses.user.email; $("#email").readOnly = true;
     var nm = ses.user.user_metadata && ses.user.user_metadata.name; if (nm && !$("#name").value) $("#name").value = nm;
@@ -386,18 +390,24 @@ async function 받는것표(product) {
   tbl.hidden = false;
 }
 
+/* 12-10 전수 점검 — 로그인 단계에서 몇 명이 나가는지 기록(auth_view → auth_done). 결제 금액·순서와 무관 */
+/* 표(funnel_events)는 정해진 기록 이름만 받는다 — 새 이름 대신 view 에 「단계:상품」 을 붙인다 (예: pay-auth:vod-4t-sales) */
+function 기록(ev) { try { window.HBT && product && HBT.event("view", ("pay-" + ev + ":" + product.id).slice(0, 60)); } catch (e) {} }
+function 로그인창기록() { 기록("auth"); try { sessionStorage.setItem("hb-authv", product.id); } catch (e) {} }
+function 로그인됨기록() { try { sessionStorage.removeItem("hb-return"); if (sessionStorage.getItem("hb-authv") === product.id) { sessionStorage.removeItem("hb-authv"); 기록("authed"); } } catch (e) {} }
 function field(id) { const el = $("#" + id); el.classList.remove("err"); return el; }
 $("#payBtn").addEventListener("click", async () => {
   if (!ready || !product) return;
   $("#msg").textContent = "";
+  기록("try");
   const name = field("name").value.trim(), phone = field("phone").value.replace(/[^0-9]/g, ""), email = field("email").value.trim();
   const agree = $("#agree").checked;
-  const bad = (id, m) => { $("#" + id).classList.add("err"); $("#msg").textContent = m; $("#" + id).focus(); };
+  const bad = (id, m) => { 기록("block-" + id); $("#" + id).classList.add("err"); $("#msg").textContent = m; $("#" + id).focus(); };
   if (name.length < 2) return bad("name", "이름을 적어 주세요");
   var 폰필수 = (product.kind === "seminar" || product.kind === "course");
   if ((폰필수 || phone) && !/^01[016789]\d{7,8}$/.test(phone)) return bad("phone", "휴대폰 번호를 확인해 주세요");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("email", "이메일을 확인해 주세요");
-  if (!agree) { $("#msg").textContent = "환불 규정에 동의해 주세요"; return; }
+  if (!agree) { 기록("block-agree"); $("#msg").textContent = "환불 규정에 동의해 주세요"; return; }
 
   try { window.HBT && HBT.event("pay_click", "pay:" + product.id); } catch (e) {}
   $("#payBtn").disabled = true; $("#payBtn").innerHTML = '<span class="spin"></span>여는 중';
