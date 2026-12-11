@@ -291,7 +291,8 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     return sb.from("contacts").upsert(줄, { onConflict: "email" });
   }
 
-  function 안전한곳(u) { u = String(u || ""); return (/^\/(?!\/)/.test(u) || /^\.\.\//.test(u)) ? u : "../"; }   /* 11-16 ?next= 에 바깥 주소·javascript: 가 들어오지 못하게 */
+  /* 11-16 ?next= 에 바깥 주소·javascript: 가 들어오지 못하게 · 12-11 정규식 대신 주소 해석으로 — `/\악성.com`·`/%09/악성.com` 은 브라우저가 바깥으로 읽는다 */
+  function 안전한곳(u) { u = String(u || ""); if (!u.trim()) return "../"; try { var x = new URL(u, location.href); if (x.origin === location.origin && /^https?:$/.test(x.protocol)) return x.pathname + x.search + x.hash; } catch (e) {} return "../"; }
   /* 카카오 — Supabase 의 카카오 공급자로 넘긴다. 돌아오면 이 화면으로 다시 온다 */
   $("#kakao").addEventListener("click", async function () {
     $("#kakao").disabled = true;
@@ -316,6 +317,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
         if (v.phone) $("#phone").value = v.phone;
       } catch (e) {}
       await 창고에(s.user.email, "kakao");
+      try { sessionStorage.removeItem("hb-join"); } catch (e) {}   /* 12-11 전화 등 가입 정보는 적고 나면 지운다 */
       /* 11-15 가입 기록 — 어느 링크로 온 사람이 가입까지 갔는지 (개인정보 없음) */
       try { if (window.HBT && Date.now() - new Date(s.user.created_at).getTime() < 6e5) HBT.event("join", "join:kakao"); } catch (e) {}   /* 방금 만든 계정만 — 다시 로그인은 세지 않는다 */
       /* 프로필 화면으로 끌고 가지 않는다 — 「또 가입하라는 건가」 싶어진다.

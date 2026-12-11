@@ -269,6 +269,9 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 
   // ── 측정: 방문 → 맛보기 재생 → 구매 버튼 (funnel_events) ──
   var FROM = qs.get("from") || (document.referrer.indexOf("/score/") >= 0 ? "score" : "");
+  if (!/^[a-z0-9_.-]{1,40}$/i.test(FROM)) FROM = "";   /* 12-11 ?from= 원문을 그대로 넣지 않는다 — 짧은 영문 표시만 */
+  /* 12-11 mine 칸은 「대표님 방문이면 1」(t.js 와 같은 hb-mine) — 전에는 진단 「아니요」 개수를 넣어 진단하고 온 방문이 주간 표에서 빠졌다 */
+  var MINE = (function () { try { return localStorage.getItem("hb-mine") === "1" ? 1 : 0; } catch (err) { return 0; } })();
   function vid() {
     try { var k = "heobotss-vid", v = localStorage.getItem(k); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); } return v; } catch (err) { return ""; }
   }
@@ -278,7 +281,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
       fetch("https://kpubgeejyiupdvbbdxwt.supabase.co/rest/v1/funnel_events", {
         method: "POST", keepalive: true,
         headers: { "Content-Type": "application/json", apikey: "sb_publishable_09UkwFHF2-tqRQexECgFUw_eyrPlCvD", Prefer: "return=minimal" },
-        body: JSON.stringify({ event: ev, page: "vod/" + D.part, source: FROM || null, visitor: vid(), mine: picked.length })
+        body: JSON.stringify({ event: ev, page: "vod/" + D.part, source: FROM || null, visitor: vid(), mine: MINE })
       }).catch(function () {});
     } catch (err) {}
   }

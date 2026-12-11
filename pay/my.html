@@ -54,7 +54,7 @@ async function draw() {
   $("#list").innerHTML = rows.map(function (s) {
     const 살아있음 = s.status === "active" || s.status === "retry";
     return '<section class="card">' +
-      "<h2>" + (s.pay_products ? s.pay_products.name : s.product_id) + "</h2>" +
+      "<h2>" + HB.esc(s.pay_products ? s.pay_products.name : s.product_id) + "</h2>" +   /* 12-11 DB 값은 이스케이프해 그린다 */
       '<table class="kv">' +
         "<tr><td>상태</td><td>" + (상태[s.status] || s.status) + "</td></tr>" +
         "<tr><td>결제 금액</td><td>" + won(s.amount) + " · " + (s.period === "year" ? "1년마다" : "한 달마다") + "</td></tr>" +

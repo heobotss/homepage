@@ -11,6 +11,9 @@
   sb.auth.signOut = async function (o) {
     try { await _signOut(Object.assign({ scope: "local" }, o || {})); } catch (e) {}
     try { localStorage.removeItem("hb-auth"); } catch (e) {}
+    /* 12-11 이름·플레이스 주소·전화가 든 초안·가입 정보도 같이 지운다 (같은 기기 다음 사람에게 안 보이게) */
+    try { ["hb-draft-report", "hb-draft-center", "hb-draft-story", "hb-pay-wait"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    try { ["hb-join", "hb-sub-ad", "hb-next"].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) {}
     return { error: null };
   };
 

@@ -434,6 +434,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     return;
   }
   var sb = window.HB.sb, esc = window.HB.esc;
+  function 웹주소(u) { u = String(u || "").trim(); return /^https?:\/\//i.test(u) ? u : ""; }   /* 12-11 링크는 http(s) 만 — javascript: 등은 버린다 */
   var $ = function (s) { return document.querySelector(s); };
   var E = null;   // 시험 상태
   var S = null, X = null, BUSY = false, UID = null;
@@ -700,7 +701,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     if (X && X.note && X.note.body) {
       $("#noteBox").innerHTML = '<div class="note2"><h3>' + S.week_no + '주차 · 운영자 한 마디</h3>' +
         '<p>' + esc(X.note.body) + '</p>' +
-        (X.note.video ? '<a href="' + esc(X.note.video) + '" target="_blank" rel="noopener">영상 보기 ↗</a>' : '') +
+        (웹주소(X.note.video) ? '<a href="' + esc(웹주소(X.note.video)) + '" target="_blank" rel="noopener">영상 보기 ↗</a>' : '') +
         '</div>';
     } else { $("#noteBox").innerHTML = ""; }
     // 3주차 거울 — 시작할 때 본인이 쓴 문장을 다시 보여 준다
@@ -748,7 +749,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
         '<span class="when">' + (d ? (d.source === "app" ? "자동" : d.at) : "") + '</span></div>' +
         (d
           ? '<p class="memo">' + (d.source === "app" ? "수업일지에서 자동으로 채워졌습니다"
-              : esc(d.note || "") + (d.link ? ' · <a href="' + esc(d.link) + '" target="_blank" rel="noopener">링크</a>' : "")) + '</p>' +
+              : esc(d.note || "") + (웹주소(d.link) ? ' · <a href="' + esc(웹주소(d.link)) + '" target="_blank" rel="noopener">링크</a>' : "")) + '</p>' +
             (warn ? '<p class="flag">' + why(d.why) + '</p><div class="acts"><button class="btn sm line" data-d="' + k + '">사진 바꾸기</button></div>' : "")
           : '<p class="memo">' + meta.hint + '</p>' +
             (meta.why ? '<p class="voice">— ' + esc(meta.why) + '</p>' : "") +

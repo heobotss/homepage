@@ -78,7 +78,7 @@ fetch("../policy/legal.txt").then(r => r.ok ? r.text() : "").then(t => { if (t) 
         : d0.uncanceled ? "지금은 결제되지 않았습니다. 쓰시던 기간 그대로, 다음 결제일부터 이어집니다."
         : "바로 쓰실 수 있습니다. 확인 메일도 보냈습니다.";
       $("#kv").innerHTML = [
-        d0.orderId ? ["주문번호", d0.orderId] : null,
+        d0.orderId ? ["주문번호", HB.esc(String(d0.orderId))] : null,
         [(d0.replaced || d0.uncanceled) ? "다음 결제 금액" : "결제 금액", '<span class="amt">' + won(d0.amount) + "</span>"],   /* 11-13 카드만 바꿨을 때 방금 결제된 것처럼 보이지 않게 */
         ["다음 결제일", new Date(d0.nextChargeAt).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "long" })],
         ["해지", '<a href="my.html">내 구독 화면</a>에서 언제든 · 다음 결제부터 멈춥니다'],
@@ -110,6 +110,7 @@ fetch("../policy/legal.txt").then(r => r.ok ? r.text() : "").then(t => { if (t) 
     const d = await r.json();
     if (!d.ok) throw new Error(d.message || "승인 실패");
     const o = d.order;
+    const E = v => HB.esc(String(v == null ? "" : v));   /* 12-11 보안 점검 🔴-2 — 주문 값은 전부 이스케이프해서 그린다(서버 값이라도 손님이 적은 글자가 섞인다) */
     if (d.test) $("#testBar").hidden = false;
     const waiting = o.status === "waiting_deposit";
     if (waiting) {
@@ -119,9 +120,9 @@ fetch("../policy/legal.txt").then(r => r.ok ? r.text() : "").then(t => { if (t) 
     const vod = o.kind === "vod", app = o.kind === "app", course = o.kind === "course", sub = o.kind === "sub";
     const simple = vod || app || course || sub;   /* 세미나가 아니면 일시·장소 줄을 보이지 않는다 */
     const rows = simple
-      ? [["주문번호", o.orderId], ["강의", o.orderName], ["금액", '<span class="amt">' + won(o.amount) + "</span>"], ["결제수단", o.method || "-"], ["열람", "오늘부터 " + (o.accessDays || 365) + "일"], ["계정", o.buyerEmail]]
-      : [["주문번호", o.orderId], ["상품", o.orderName], ["금액", '<span class="amt">' + won(o.amount) + "</span>"], ["결제수단", o.method || "-"],
-      ["일시", kst(o.startsAt)], ["장소", o.place || "확정 후 안내"], ["신청자", o.buyerName + " · " + o.buyerEmail]];
+      ? [["주문번호", E(o.orderId)], ["강의", E(o.orderName)], ["금액", '<span class="amt">' + won(o.amount) + "</span>"], ["결제수단", E(o.method || "-")], ["열람", "오늘부터 " + (parseInt(o.accessDays, 10) || 365) + "일"], ["계정", E(o.buyerEmail)]]
+      : [["주문번호", E(o.orderId)], ["상품", E(o.orderName)], ["금액", '<span class="amt">' + won(o.amount) + "</span>"], ["결제수단", E(o.method || "-")],
+      ["일시", E(kst(o.startsAt))], ["장소", E(o.place || "확정 후 안내")], ["신청자", E(o.buyerName) + " · " + E(o.buyerEmail)]];
     /* 10-14 — 결제 뒤 첫 버튼은 항상 「다음 행동」. 수업일지·ATC 결제자가 세미나 문구를 보던 것을 고친다 */
     if (app) {
       $("#okTitle").textContent = "이용권이 적용됐습니다";
@@ -162,7 +163,7 @@ fetch("../policy/legal.txt").then(r => r.ok ? r.text() : "").then(t => { if (t) 
         }
       } catch (e) {}
     }
-    if (waiting && o.virtualAccount) rows.push(["입금 계좌", (o.virtualAccount.bankCode || "") + " " + (o.virtualAccount.accountNumber || "") + "<br>예금주 " + (o.virtualAccount.customerName || "") + " · 기한 " + kst(o.virtualAccount.dueDate)]);
+    if (waiting && o.virtualAccount) rows.push(["입금 계좌", E(o.virtualAccount.bankCode || "") + " " + E(o.virtualAccount.accountNumber || "") + "<br>예금주 " + E(o.virtualAccount.customerName || "") + " · 기한 " + E(kst(o.virtualAccount.dueDate))]);
     $("#kv").innerHTML = rows.map(([k, v]) => "<tr><td>" + k + "</td><td>" + v + "</td></tr>").join("");
     if (o.receiptUrl) { $("#receipt").href = o.receiptUrl; $("#receipt").hidden = false; }
     try { window.HBT && HBT.event("paid", "pay:" + (o.productId || "") + ":" + (o.orderId || orderId));   /* 11-16 주문번호 같이 */ } catch (e) {}

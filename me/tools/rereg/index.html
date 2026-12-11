@@ -219,7 +219,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
         </div>
         <div class="drop" data-kind="레슨">
           <b>레슨 현황<span class="tag">선택</span></b>
-          <span class="small">있으면 소진율과 수업이 줄어든 회원까지 나옵니다.</span>
+          <span class="small">있으면 소진율과 수업이 줄어든 회원까지 나옵니다. 재등록률도 마지막 수업 날짜로 판정해 더 정확해집니다.</span>
           <input type="file" accept=".xls,.xlsx,.csv" aria-label="레슨 현황 파일">
           <span class="state"></span><div class="more"></div>
         </div>
@@ -284,8 +284,9 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
           <summary>이렇게 셉니다</summary>
           <ul class="small" style="padding-left:18px;margin:10px 0 0">
             <li>재등록률: 한 번이라도 재등록한 회원 ÷ 판정이 끝난 회원. 다섯 번 재등록해도 한 명입니다. 아직 첫 회차를 도는 회원은 빠집니다.</li>
+            <li>판정이 끝나는 때(레슨 현황을 올렸을 때): 횟수를 다 쓰고 마지막 수업 뒤 30일 안에 재결제가 없을 때, 횟수가 남았는데 마지막 수업 뒤 100일 동안 수업이 없을 때. 수업 기록이 없는 회원은 마지막 결제 뒤 200일. 늦게라도 다시 결제하면 재등록으로 셉니다. 남은 횟수는 회원목록의 「(사용/전체)」 표기를 먼저 쓰고, 없으면 결제한 횟수 − 수업 수로 셉니다.</li>
             <li>같은 사이클: 직전 결제 30일 안의 재결제는 재등록이 아닙니다. 체험 전환·상위 전환·분할 결제가 여기 걸립니다.</li>
-            <li>미재등록 확정: 마지막 결제 후 200일이 지나면 확정합니다. 회차권 만료일이 남았으면 진행중으로 둡니다.</li>
+            <li>미재등록 확정(연락 명단용 상태): 마지막 결제 후 200일이 지나면 확정합니다. 회차권 만료일이 남았으면 진행중으로 둡니다. 재등록률의 판정과는 따로 셉니다.</li>
             <li>VIP: 누적 순결제 600만 원 이상. 환불은 뺍니다.</li>
             <li>평균 객단가: 순매출 ÷ 사이클 수.</li>
             <li>골든타임: 마지막 결제 후 60일이 지난 진행중 회원. VIP는 만료일을 알면 만료 60일 전부터입니다.</li>
