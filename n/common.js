@@ -12,7 +12,11 @@
 (function () {
   try {
     var r = sessionStorage.getItem("hb-return");
-    if (r && /^\/pay\/\?p=[A-Za-z0-9_\-]+$/.test(r) && /access_token=/.test(location.hash) && /^\/(index\.html)?$/.test(location.pathname)) {
+    if (!r) {   /* 12-11 보완 B6 — 새 탭으로 돌아와 sessionStorage 가 비었으면 결제 대기값(30분)으로 */
+      try { var w = JSON.parse(localStorage.getItem("hb-pay-wait") || "null");
+        if (w && /^[A-Za-z0-9_\-]+$/.test(w.p) && Date.now() - w.t < 30 * 60 * 1000) r = "/pay/?p=" + w.p; } catch (e2) {}
+    }
+    if (r && /^\/pay\/(index\.html)?\?p=[A-Za-z0-9_\-]+(&[A-Za-z0-9_\-]+=[A-Za-z0-9_\-.%]*)*$/.test(r) && /access_token=/.test(location.hash) && /^\/(index\.html)?$/.test(location.pathname)) {
       sessionStorage.removeItem("hb-return");
       location.replace(r + location.hash);
     }
@@ -897,10 +901,18 @@ const 교육인원 = '';
       apply();
     }
     let autoTw = null;
+    /* 12-11 전수 점검 29·52(대표님 결정 ③: 효과는 빼지 않고 길이만 줄인다) — 폰 첫 방문은 카드가 약 3~4초 뒤에야 떠서 누를 곳이 없었다.
+       ① 폰(720px 이하)은 펼치기 시작을 바로(.2초 → 0), 펼치는 길이 2.3초 → 1.6초 ② 손가락·휠·키가 먼저 움직이면 남은 장면을 빠르게 감는다(장면 순서는 그대로, 속도만).
+       글꼴을 기다리는 동안(숫자 장면 시작 전) 누른 경우도 놓치지 않게 once 를 쓰지 않는다 — 누를 때마다 지금 도는 장면에 같은 빠르기를 다시 건다 */
+    let 서두름 = false;
+    const 서둘러 = () => { 서두름 = true; if (tl) tl.timeScale(3); if (autoTw) autoTw.timeScale(2.5); };
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, 서둘러, { passive: true }));
     function runAuto(fast) {
       if (autoTw) autoTw.kill();
+      const 폰19 = innerWidth <= 720;
       const A19 = el.classList.contains('d19'); /* 19판: 스크롤하지 않아도 문 둘까지 저절로 펼친다 */
-      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? .2 : .9), duration: A19 ? (V19 ? 2.3 : 2.4) /* 37판: 다시 열어도·스크롤해도 늘 원래 빠르기 */ : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
+      autoTw = gsap.to(auto, { p: A19 ? 1 : .42, delay: fast ? 0 : (A19 ? (폰19 ? 0 : .2) : .9), duration: A19 ? (V19 ? (폰19 ? 1.6 : 2.3) : (폰19 ? 1.6 : 2.4)) /* 37판: 다시 열어도·스크롤해도 늘 원래 빠르기 */ : (fast ? 1 : 2.2), ease: 'power2.inOut', onUpdate: update, onComplete: update });
+      if (서두름) autoTw.timeScale(2.5);
     }
     open.addEventListener('focusin', () => { if (p < .9) scrollTo(0, endY()); });
     open.querySelectorAll('.doors a').forEach(a => a.addEventListener('click', e => {

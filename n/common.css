@@ -388,6 +388,7 @@ html:not(.fx) .fill .w{color:var(--ink)}
 .fx:not(.nostars) .count-in{display:block;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:200 var(--t0)/1 var(--num);letter-spacing:-.04em;font-variant-numeric:tabular-nums;pointer-events:none;z-index:2;color:var(--ink)}
 .fx:not(.nostars) .count-in b{font-weight:200}
 .fx:not(.nostars) .count-in small{display:block;font:500 var(--t6)/1.6 var(--sans);letter-spacing:.06em;color:var(--ink2);margin-top:var(--s2)}
+.fx:not(.nostars) .count-in .ci-what{display:block;font:600 var(--t6)/1.5 var(--sans);font-style:normal;letter-spacing:.02em;color:#C9D3E6;margin:0 auto var(--s2);max-width:22em;padding-inline:var(--gut)}   /* 12-11 전수 점검 29 — 첫 프레임에 무엇을 파는 곳인지 */
 .fx:not(.nostars) .burst{display:block;position:absolute;left:50%;top:50%;width:46vmin;height:46vmin;margin:-23vmin 0 0 -23vmin;border-radius:50%;background:var(--blue);filter:blur(60px);opacity:0;pointer-events:none;z-index:1;will-change:transform,opacity}
 .fx:not(.nostars) .who{display:block;position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);box-shadow:0 0 14px 4px var(--blue),0 0 44px 12px rgba(var(--blue-rgb),.5);pointer-events:none;z-index:2;will-change:transform;animation:beat 1.4s ease-in-out infinite}
 .fx:not(.nostars) .who::before,.fx:not(.nostars) .who::after{content:"";position:absolute;inset:-14px;border:1px solid rgba(var(--blue-rgb),.7);border-radius:50%;animation:ring 2.6s ease-out infinite}
@@ -492,6 +493,18 @@ html:not(.fx) .fill .w{color:var(--ink)}
 
 /* ── 미리보기 알림 (배포 때 뺀다) ── */
 .toast{position:fixed;left:50%;bottom:var(--s3);transform:translateX(-50%);z-index:40;width:min(560px,calc(100vw - var(--s3)));background:var(--face);border:1px solid var(--ink2);border-radius:var(--r);padding:var(--s2);font-size:var(--t6);font-weight:500;letter-spacing:.02em;line-height:1.6}
+/* 12-11 휴대폰 아래 고정 띠(지적 54) — 720px 이하만, 첫 화면 뒤에 올라온다 */
+.mbar{display:none}
+@media (max-width:720px){
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:18;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 8px 8px 18px;border-radius:18px;background:rgba(7,13,25,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(242,240,235,.16),0 10px 30px rgba(0,0,0,.45);color:#F2F0EB;text-decoration:none;transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.mbar.on{transform:none;opacity:1;pointer-events:auto}
+.mbar .mb-t{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.mbar .mb-t b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.mbar .mb-t small{font-size:13px;color:#C9D3E6}
+.mbar .mb-go{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--blue);color:var(--bg0);font-size:15px;font-weight:800}
+.still .mbar{transition:none}
+}
+@media (max-width:720px) and (prefers-reduced-motion:reduce){.mbar{transition:none}}
 
 /* ── 등장 — 흐림 없음. 본문은 0.45초 올라오기, 제목은 낱말 마스크로 0.6초 안에 솟기(줄마다 70ms). 끝 상태는 언제나 본색 ── */
 .fx .rv{opacity:0;transform:translateY(22px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -1916,7 +1929,7 @@ html.gm-open header.top{position:fixed;top:0;left:0;right:0}
 .mapx #mx-final .h{margin:0;font-size:clamp(20px,2.7vw,38px);font-weight:800;line-height:1.35;text-shadow:0 2px 26px rgba(0,0,0,.7)}
 .mapx #mx-final .s{margin:10px 0 0;font-size:clamp(13px,1.2vw,17px);color:#8ea3cc}
 .mapx #mx-cta{left:50%;bottom:10%;transform:translateX(-50%);padding:15px 28px;border-radius:999px;background:linear-gradient(90deg,#38d6ff,#4a9dff);color:#03101f;font-weight:800;font-size:clamp(14px,1.3vw,18px);text-decoration:none;white-space:nowrap;box-shadow:0 0 44px rgba(56,214,255,.5)}
-.mapx #mx-note{right:2.4%;bottom:3%;font-size:11px;color:#4f5f85}
+.mapx #mx-note{right:2.4%;bottom:3%;font-size:12px;color:#8EA3CC}   /* 12-11 전수 점검 115 — 대비 약 2.9:1 → 약 6.5:1 */
 @media (max-width:720px){
   .mapx .wrap{padding-inline:12px}
   .mapx .mx-stage{aspect-ratio:4/5;border-radius:18px}
@@ -1924,12 +1937,12 @@ html.gm-open header.top{position:fixed;top:0;left:0;right:0}
   .mapx #mx-title{top:12.5%;font-size:clamp(21px,6vw,26px)}
   .mapx #mx-counter{bottom:20%}
   .mapx #mx-counter .num{font-size:clamp(30px,9vw,40px)}
-  .mapx #mx-legend{left:6%;right:auto;bottom:5.5%;font-size:12px;line-height:1.75}
+  .mapx #mx-legend{left:6%;right:auto;bottom:7.5%;font-size:13px;line-height:1.75}
   .mapx #mx-final{top:8%}
   .mapx #mx-final .h{font-size:clamp(20px,5.8vw,25px)}
   .mapx #mx-final .s{font-size:13px;padding:0 4%}
   .mapx #mx-cta{bottom:8%;padding:14px 24px;font-size:15px}
-  .mapx #mx-note{bottom:2%;font-size:10px}
+  .mapx #mx-note{bottom:2%;font-size:12px}
 }
 /* ── 32판 12-02 끝 ── */
 /* ── 34판 12-02 시작 ── */
@@ -1942,3 +1955,7 @@ html.gm-open header.top{position:fixed;top:0;left:0;right:0}
   .mapx .mx-stage::after{background:linear-gradient(180deg,rgba(3,7,20,.92) 0%,rgba(3,7,20,.7) 26%,rgba(3,7,20,.25) 44%,transparent 58%)}
 }
 /* ── 34판 12-02 끝 ── */
+/* ── 12-11 누르는 칸 44px (지적 114) — 모양·효과는 그대로, 높이만 ── */
+.mc-more a,.crs-more a,.fr-jump a,.ck-jump,.tl-row a,.mc-solo,.tb-proof,.buy-alt a,.crs-x{min-height:44px}
+.gm-btn,.gm-m a.me{height:44px}
+.tool-bridge .vodt{font-size:12.5px}

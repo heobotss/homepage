@@ -5,19 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>결제 — 허봇스</title>
+<meta name="description" content="허봇스 강의·멤버십 신청 페이지입니다. 토스페이먼츠로 안전하게 결제하고, 카카오로 로그인하면 따로 가입하지 않아도 됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="허봇스">
+<meta property="og:title" content="허봇스 강의·멤버십 신청">
+<meta property="og:description" content="토스페이먼츠 안전결제 · 카카오로 로그인하면 따로 가입하지 않아도 됩니다.">
+<meta property="og:image" content="https://heobotss.com/img/og-card.jpg">
+<script>/* 12-11 전수 점검 9 — 다른 사이트가 이 결제 화면을 몰래 틀(iframe) 안에 넣어 누르게 하는 것을 막는다.
+   깃허브 페이지는 보안 머리글(X-Frame-Options)을 못 붙여서 화면 쪽에서 막는다. 먼저 숨기고, 될 때만 바깥 창을 이 주소로 옮긴다 */
+if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location.replace(window.location.href); } catch (e) {} }</script>
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="pay.css">
+<style id="pay-read">/* 12-11 전수 점검 108 — 돈을 내기 직전에 가장 꼼꼼히 읽는 글이 13~13.5px 였다. 글자는 그대로, 크기만. 약관·환불 문장은 손대지 않음 */
+.steps{font-size:15px}
+.got td:first-child{font-size:15px}
+.card.auth #aS{font-size:15px;color:var(--bone-2)}
+.card.auth #aKk+.note{font-size:14px!important}
+</style>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script src="../vod/auth.js"></script>
 <script src="../t.js"></script>
-<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px}.hb-bar nav{gap:2px;font-size:13px}.hb-bar nav{overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar .hb-in{gap:8px}.hb-bar nav a{flex:none;min-width:0;padding:0 4px}.hb-bar nav a.hb-me{padding:0 10px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{font-size:12px}.hb-bar nav a{padding:0 3px}.hb-bar nav a.hb-me{padding:0 9px}}@media (max-width:359px){.hb-bar nav{mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
+<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:1000px){.hb-bar nav{gap:12px;font-size:15px}.hb-bar nav a.hb-wide{display:none}}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px;gap:8px}.hb-bar nav{gap:4px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar nav a{flex:none;min-width:44px;padding:0 8px}.hb-bar nav a.hb-mid{display:none}.hb-bar nav a.hb-first{margin-left:auto}.hb-bar nav a.hb-me{padding:0 12px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{gap:2px}.hb-bar nav a{min-width:40px;padding:0 6px}.hb-bar nav a.hb-me{padding:0 10px}}@media (max-width:359px){.hb-bar nav{font-size:13px;mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
 </head>
 <body>
-<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
+<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a class="hb-mid" href="/trainer/">트레이너</a><a class="hb-mid" href="/score/">100점 진단</a><a class="hb-first" href="/courses/">강의</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
 <main>
   <div id="testBar" hidden style="background:#161616;border:1px solid #333333;color:#EDEDED;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:18px">지금은 <b>테스트 운영 중</b>입니다. 결제창까지 열리지만 <b>실제로 돈이 빠져나가지 않고</b>, 등록도 되지 않습니다. 정식 오픈 전까지는 이 페이지로 신청하지 마세요.</div>
-  <h1 id="title">등록 · 결제</h1>
+  <h1 id="title">결제</h1>
   <p class="sub" id="sub">아래 정보를 적고 결제 수단을 고르면 바로 등록됩니다.</p>
 
   <section class="card" id="prodCard">
@@ -26,6 +41,7 @@
       <div><div class="n" id="pName"><span class="spin"></span>불러오는 중</div><div class="d" id="pDesc"></div></div>
       <div class="p" id="pPrice"></div>
     </div>
+    <p class="pv-proof" style="margin:10px 0 0;font-size:14px"><a href="/proof/" style="color:inherit;display:inline-block;padding:12px 0;margin:-12px 0">먼저 해 본 분들의 결과 화면 보기 →</a></p>
     <table class="got" id="got" hidden></table>
     <div class="seat" id="seat"></div>
   </section>
@@ -95,6 +111,8 @@
   <button class="btn" id="payBtn" disabled>결제하기</button>
   <p class="msg" id="msg"></p>
   <p class="note">결제창은 토스페이먼츠가 띄우며 카드 정보는 저희 서버에 저장되지 않습니다. 결제 즉시 확인 메일이 갑니다.</p>
+  <div class="m-pay" id="mPay" hidden><span class="m-pay-p" id="mPayP"></span><button type="button" class="btn" id="mPayGo">결제하러 가기</button></div>
+  <p id="ask" style="margin:10px 0 0;font-size:14px;line-height:1.7;color:var(--warm)">결제 전에 궁금한 게 있으면 <a href="sms:01082455022" style="color:var(--bone);white-space:nowrap">010-8245-5022</a> 로 문자 주세요. 만든 사람이 직접 답합니다.</p>
 
   <footer class="legal" id="legal"></footer>
 </main>
@@ -160,8 +178,82 @@ async function loadProduct() {
     return;
   }
   $("#pName").textContent = product.name;
+  /* 12-11 전수 점검 118 — 결제 화면에 진짜 들어온 사람과 그때 로그인 여부(pay-open-in / pay-open-out:상품). buy 는 다른 화면의 링크 클릭 수라 진입과 다르다.
+     기록 한 줄이 결제 화면을 멈추지 않게 try 로 감싼다(로그인 도구가 못 떴을 때) */
+  try { HB.session().then(function (s) { 기록("open-" + (s ? "in" : "out")); }).catch(function () {}); } catch (e) {}
+  $("#title").textContent = String(product.name).replace(/\s*\(.*\)$/, "");   /* 12-11 전수 점검 102 — 큰 제목이 늘 「등록 · 결제」였다. 무엇을 사는지가 첫 줄에 */
   $("#pDesc").textContent = product.kind === "sub" ? "" : String(product.description || "").replace(/\s*\(\s*(?:\d+시간\s*)?\d+분\s*\)/g, "");   /* 12-08 길이 표기 빼기 · 구독은 받는 것 표와 중복 */
+  /* 12-11 전수 점검 33·40·81 — 결제 직전에 「이걸 사면 뭐가 되는지」 한 줄, 누가 가르치는지 한 줄, 구성을 다시 볼 길.
+     문구는 강의 화면(courses·vod 소개 화면 설명)에 이미 있는 말만 옮겼다. 길이(분)는 적지 않는다. 결제 금액·순서와 무관 */
+  {
+    const 한줄 = {
+      "vod-mkt": "검색하는 회원이 선생님을 찾아오게 하는 방법 — 블로그·리뷰·플레이스·인스타그램을 한 번에",
+      "vod-mkt-blog": "내가 쓸 키워드 20개부터 제목, 본문, 사진, 발행까지",
+      "vod-mkt-review": "리뷰에 들어갈 네 가지와, 부탁 대신 안내로 받는 법",
+      "vod-mkt-insta": "프로필부터 스토리, 우리 동네에 보이는 릴스까지",
+      "vod-4t-master": "상담부터 재등록까지, 현장에서 쓰는 말과 순서를 통째로 가져갑니다",
+      "vod-4t-sales": "OT를 PT 등록으로 잇고, 첫 상담부터 마지막 회차까지 재등록으로 이어 가는 말과 순서",
+      "vod-4t-member": "회원이 혼자서도 이어 가는 개인운동·식단, 노쇼를 줄이는 일정 관리, 회원 유치에 맞춘 온라인 순서",
+      "vod-4t-coach": "평가로 문제를 보여 주고, 회원 기준으로 운동을 잡고, 2:1 PT까지 수업 안에서 쓰는 말과 순서",
+      "vod-4t-consult": "첫 상담에서 무엇을 어떤 순서로 묻는지 그대로 가져갑니다",
+      "vod-4t-sequence": "수업 순서를 2~3일 앞서 짜고, 짠 시퀀스는 무료 수업일지에 그대로 기록합니다",
+      "vod-4t-score": "지금 내 위치와 빈 영역을 점수로 확인합니다",
+      "vod-4t-years": "연차마다 지금 해야 할 일을 알고 갑니다",
+      "vod-anatomy": "수업에서 회원에게 바로 설명할 수 있는 해부학입니다",
+      "vod-anatomy-1": "수업에서 회원에게 바로 설명할 수 있는 해부학입니다",
+      "vod-anatomy-2": "수업에서 회원에게 바로 설명할 수 있는 해부학입니다",
+      "vod-anatomy-3": "수업에서 회원에게 바로 설명할 수 있는 해부학입니다",
+      "vod-mock-exam": "지금 내 수준을 문제로 확인하고 빈 곳을 찾습니다",
+      "vod-mock-vol1": "지금 내 수준을 문제로 확인하고 빈 곳을 찾습니다",
+      "vod-mock-vol2": "지금 내 수준을 문제로 확인하고 빈 곳을 찾습니다",
+      "vod-mock-vol3": "지금 내 수준을 문제로 확인하고 빈 곳을 찾습니다",
+      "vod-mock-vol4": "지금 내 수준을 문제로 확인하고 빈 곳을 찾습니다",
+      "vod-startup": "센터를 열기 전에 무엇을 준비해야 하는지 먼저 봅니다",
+      "vod-pass-practice": "상담부터 해부학·모의고사까지 한 번에 열립니다"
+    }[product.id];
+    if (한줄) { const w = document.createElement("div"); w.id = "pWhat"; w.style.cssText = "margin-top:10px;font-size:16px;line-height:1.6;color:var(--bone);font-weight:500"; w.textContent = 한줄; $("#pDesc").before(w); }
+    const 센터 = String(product.id).indexOf("center") === 0;
+    if (product.kind === "vod" || product.kind === "sub") {
+      const 누구 = document.createElement("div"); 누구.id = "pWho"; 누구.style.cssText = "margin-top:10px;font-size:14px;line-height:1.6;color:var(--warm)";
+      누구.textContent = 센터 ? "만든 사람 — 현직 센터 대표이자 트레이너 허봇스 · 제 센터에서 매주 돌리는 것만 엽니다"
+                             : "가르치는 사람 — 현직 센터 대표이자 트레이너 허봇스 · 트레이너 마케팅 세미나 9기 진행";
+      $("#pDesc").after(누구);
+    }
+    const 길 = 센터 ? ["/center/", "센터 멤버십 자세히 보기"] : /^membership-/.test(product.id) ? ["/plan/", "멤버십 자세히 보기"]
+      : /^vod-mkt/.test(product.id) ? ["/courses/marketing/", "강의 구성 자세히 보기"]
+      : /^vod-4t-(member|sales|coach|master)$/.test(product.id) ? ["/courses/#c-4t-sec", "강의 구성 자세히 보기"]
+      : product.kind === "vod" ? ["/courses/#c-paid", "강의 구성 자세히 보기"] : null;
+    if (길) { const a = document.createElement("a"); a.href = 길[0]; a.textContent = 길[1] + " →"; a.style.cssText = "display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;color:var(--warm);text-decoration:underline"; $("#seat").after(a); }
+  }
   $("#pPrice").innerHTML = won(product.price) + "<small>부가세 포함</small>";
+  /* 12-11 대표님 결정 ⑥ — 실전 낱개 결제 화면에 멤버십 안내 띠. 멤버십에서 한 달에 하나씩 열리는 5종(연차별·상담·창업·시퀀스·실전해부학)만.
+     메인 강의(마케팅·4T 시스템)·올패스·모의고사 VOL 2~4 에는 없음. 결제 금액·주문·순서는 그대로 — 화면 글만 */
+  (function () {
+    var 달마다 = ["vod-4t-years", "vod-4t-consult", "vod-startup", "vod-4t-sequence", "vod-anatomy", "vod-anatomy-1", "vod-anatomy-2", "vod-anatomy-3"];
+    var 첫날 = ["vod-4t-score", "vod-mock-vol1"];   /* 12-11 결정 8 — 멤버십에선 가입한 날 바로 열리는 두 개 */
+    if ((달마다.indexOf(product.id) < 0 && 첫날.indexOf(product.id) < 0) || document.getElementById("memBand")) return;
+    var 둘째 = 첫날.indexOf(product.id) >= 0 ? "멤버십은 가입한 날 이 강의가 바로 열립니다. 12개월 내 것으로 두시려면 이 결제로." : "한 달에 하나씩 순서대로, 후기를 올리면 다음 강의가 열립니다. 지금 바로 보시려면 이 결제로.";
+    var d = document.createElement("div");
+    d.id = "memBand";
+    d.style.cssText = "margin:12px 0 0;padding:14px 18px;border:1px solid rgba(91,140,255,.55);border-radius:14px;background:rgba(91,140,255,.08);line-height:1.65;text-align:left";
+    d.innerHTML = '<b style="color:#8FB0FF">멤버십(월 9,900원)에서도 받을 수 있어요</b><br>' + 둘째 +
+      ' <a href="?p=membership-month" style="color:inherit;text-decoration:underline">멤버십으로 보기</a>';
+    var pr = document.querySelector("#prodCard .prod");
+    if (pr) pr.insertAdjacentElement("afterend", d);
+  })();
+  /* 12-11 전수 점검 24 — 결제 화면에 증거가 0개였다. 결과·후기 화면(proof)에 이미 있는 것만, 글은 원문 그대로. 버튼 아래에 둬서 버튼까지 거리를 늘리지 않는다 */
+  if (product.kind === "vod" || product.kind === "sub") try {
+    const 센터 = String(product.id).indexOf("center") === 0, 마케팅 = /^vod-mkt/.test(product.id);
+    const 증거 = 센터 ? [["result-03", "「포항pt」 플레이스 1위와 2위를 한 센터가", "park_coach_h.i.t", "2달"], ["result-28", "만수동 헬스장·PT·필라테스 핵심 검색어 플레이스 1위", "spaworldgym_yoon", ""]]
+      : 마케팅 ? [["result-13", "「강남구청역피티」 1등부터 4등까지 전부 내 블로그", "padocoach", ""], ["result-01", "한 달간 신규 문의 77건", "tz_h.i.t", "2026.6.10~7.10"], ["result-07", "쓴 글 37개 중 35개가 4위 안 (94.5%)", "k_imtaeyeong", ""]]
+      : [["review-12", "하나부터 열까지 ‘하는 방법’을 너무 쉽게 알려주시니 안 할 수가 없을 정도입니다.. 강추하는 강의", "pila_jay", "트레이너 세미나"], ["review-04", "알려주시는 모든 내용들은 대표님이 직접 모두 해본 후 근거 있는 결과값들을 알려주시니 더 이해가 빠르고 명확해서 너무 좋음", "seonnn_keyver", "센터 세미나"]];
+    const 칸 = document.createElement("section"); 칸.className = "card"; 칸.id = "proofBox"; 칸.style.marginTop = "20px";
+    칸.innerHTML = "<h2>먼저 해 본 선생님들</h2>" + 증거.map(([그림, 글, 아이디, 덧]) =>
+      '<p style="display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;line-height:1.6"><a href="/img/' + 그림 + '.webp" target="_blank" rel="noopener" style="flex:none"><img src="/img/' + 그림 + '.webp" alt="@' + 아이디 + ' 님이 보내 주신 화면" width="40" height="71" loading="lazy" decoding="async" style="border-radius:6px;object-fit:cover;display:block"></a>' +
+      '<span><b style="color:var(--bone);font-weight:600">' + 글 + '</b><br><small style="color:var(--warm)">@' + 아이디 + (덧 ? " · " + 덧 : "") + "</small></span></p>").join("") +
+      '<p style="margin:4px 0 0;font-size:13px;color:var(--warm)">개별 사례이며, 같은 결과를 보장하지 않습니다 · <a href="/proof/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">결과·후기 전체 보기</a></p>';
+    (document.getElementById("ask") || document.querySelector("#payBtn ~ p.note")).after(칸);
+  } catch (e) {}
   if (product.kind === "course") {
     // 과정은 세미나와 환불 방식이 다르다. 날짜가 아니라 「시작했는가」로 갈린다
     $("#rfCourse").hidden = false; $("#rfSem").hidden = true;
@@ -172,12 +264,11 @@ async function loadProduct() {
     $("#sub").textContent = "카드를 한 번 등록하면 그 뒤로는 자동으로 결제됩니다. 해지는 언제든 하실 수 있습니다.";
     var ses0 = await HB.session();
     await 받는것표(product);
-    if (!ses0) {
-      $("#steps").hidden = false; $("#steps").innerHTML = "<b>① 카카오로 로그인</b> → ② 카드 등록 → ③ 바로 시작 · 로그인하면 이 화면으로 돌아와 등록 버튼이 나옵니다";
-      $("#form").hidden = true; $("#payBtn").hidden = true; $("#authBox").hidden = false;
-      HB.mountAuth($("#authBox"), function(){ location.reload(); },
-        { lead: "카카오로 로그인하면 따로 가입할 필요 없이 이 화면으로 돌아와 바로 카드를 등록하실 수 있어요." });
-      로그인창기록();
+    if (!ses0) {   /* 12-11 결제 버튼 먼저 — 로그인 전에도 적는 칸·구독 안내·버튼을 보여 주고, 버튼을 누르면 로그인 */
+      로그인전화면("sub");
+      document.title = product.name + " — 허봇스";
+      if (열림) { 구독표(); ready = true; $("#payBtn").disabled = false; $("#payBtn").textContent = "카드 등록하고 시작하기"; }
+      else { $("#payBtn").hidden = true; $("#msg").textContent = "정식 오픈 전이라 지금은 결제를 받지 않습니다."; }
       return;
     }
     로그인됨기록();
@@ -185,7 +276,7 @@ async function loadProduct() {
     $("#email").value = ses0.user.email; $("#email").readOnly = true;
     var nm0 = ses0.user.user_metadata && ses0.user.user_metadata.name; if (nm0 && !$("#name").value) $("#name").value = nm0;
     document.title = product.name + " — 허봇스";
-    if (!막힘) await mountBilling(ses0);
+    if (!막힘) { await mountBilling(ses0); await 이어서결제(); }
     return;
   }
   if (product.kind === "vod" || product.kind === "app") {
@@ -201,6 +292,12 @@ async function loadProduct() {
         const u = ur.ok ? await ur.json() : null;
         if (u && u.ok) { const x = 업그레이드띠(u, product); if (x) $("#pPrice").insertAdjacentElement("afterend", x.띠); }
       } catch (e) {}
+    }
+    if (!ses && !isApp) {   /* 12-11 결제 버튼 먼저 — 강의는 로그인 전에도 적는 칸·결제 수단·버튼을 보여 준다. 앱(수업일지)은 그대로 로그인 먼저 */
+      로그인전화면("vod");
+      document.title = product.name + " — 허봇스";
+      await mountWidget();
+      return;
     }
     if (!ses) {
       $("#steps").hidden = false; $("#steps").innerHTML = "<b>① " + (isApp ? "로그인" : "카카오로 로그인") + "</b> → ② 결제 → ③ 바로 " + (isApp ? "수업일지" : "강의실") + " · 로그인하면 이 화면으로 돌아와 결제 버튼이 나옵니다";
@@ -225,6 +322,95 @@ async function loadProduct() {
     $("#seat").textContent = "정원 " + product.capacity + "명 · 남은 자리 " + left;
   }
   await mountWidget();
+  if (product.kind === "vod" && !막힘) await 이어서결제();
+}
+
+/* 12-11 결제 버튼 먼저 (대표님 「최대한 구매가 많이 일어날 수 있는 걸로」) ───────────────────────────
+   로그인 전: 이름·휴대폰·동의·결제 버튼까지 보인다. 이메일은 로그인한 계정 메일을 쓰니 숨긴다.
+   버튼을 누르면 적은 값을 localStorage(hb-pay-wait, 30분)에 담고(카카오가 새 탭으로 돌아와도 남게) 바로 아래에 로그인 상자를 연다.
+   카카오(또는 이메일)로 로그인하고 이 화면으로 돌아오면 값을 되살리고 결제창(구독은 카드 등록창)을 바로 연다.
+   결제 금액·주문 만들기·승인은 그대로다 — 로그인 순서만 바뀐다. 앱(수업일지 이용권)은 예전처럼 로그인 먼저 */
+const 대기키 = "hb-pay-wait";
+let 방법위젯 = null;
+let 자동열기 = false;   /* 12-11 보완 B7 — 자동으로 누른 결제는 try 를 다시 세지 않는다 */
+function 로그인전화면(종류) {
+  $("#steps").hidden = false;
+  $("#steps").innerHTML = "<b>① 이름 적고 " + (종류 === "sub" ? "등록" : "결제") + " 버튼</b> → ② 카카오로 로그인 → ③ " +
+    (종류 === "sub" ? "카드 등록창" : "결제창") + "이 바로 열립니다 · 처음이셔도 따로 가입할 필요 없어요";
+  $("#email").hidden = true; document.querySelector('label[for="email"]').hidden = true;
+  $("#note-phone").textContent = "비워도 됩니다 · 확인 메일은 로그인한 계정 메일로 갑니다";
+  try {   /* 12-11 보완 B4 — 로그인을 마치지 않고 돌아온 분께 적었던 값을 다시 채워 둔다(지우지는 않는다) */
+    const w = JSON.parse(localStorage.getItem(대기키) || "null");
+    if (w && w.p === product.id && Date.now() - w.t < 30 * 60 * 1000) {
+      if (w.name) $("#name").value = w.name;
+      if (w.phone) { $("#phone").value = w.phone; $("#phone").dispatchEvent(new Event("input")); }
+      $("#agree").checked = !!w.agree;
+      $("#adOk").checked = !!w.ad; $("#nightOk").disabled = !w.ad; $("#nightOk").checked = !!(w.ad && w.night);
+      $("#msg").textContent = "로그인이 끝나지 않았어요. 버튼을 한 번 더 눌러 주세요.";
+    }
+  } catch (e) {}
+}
+function 구독표() {
+  const 주기 = product.period === "year" ? "1년마다" : "한 달마다";
+  const 다음 = new Date();
+  { const 일 = 다음.getDate(); 다음.setDate(1);   /* 11-16 1월 31일 → 3월 3일로 찍히던 것. 약관·서버처럼 그 달 말일로 */
+    if (product.period === "year") 다음.setFullYear(다음.getFullYear() + 1); else 다음.setMonth(다음.getMonth() + 1);
+    다음.setDate(Math.min(일, new Date(다음.getFullYear(), 다음.getMonth() + 1, 0).getDate())); }
+  $("#subKv").innerHTML =
+    "<tr><th>결제 금액</th><td>" + won(product.price) + " (부가세 포함)</td></tr>" +
+    "<tr><th>결제 주기</th><td>" + 주기 + " 자동 결제</td></tr>" +
+    "<tr><th>첫 결제</th><td>카드 등록 즉시</td></tr>" +
+    "<tr><th>다음 결제일</th><td>" + 다음.toLocaleDateString("ko-KR", { dateStyle: "long" }) + "</td></tr>" +
+    "<tr><th>해지</th><td><a href=\"my.html\">내 구독 화면</a>에서 언제든 · 다음 결제부터 멈춥니다</td></tr>";
+  $("#subCard").hidden = false;
+}
+async function 고른수단() {
+  try { const m = 방법위젯 && 방법위젯.getSelectedPaymentMethod ? await 방법위젯.getSelectedPaymentMethod() : null; return m ? JSON.stringify(m) : null; } catch (e) { return null; }   /* 12-11 보완 B3 — 간편결제 회사까지 통째로 비교 */
+}
+async function 로그인부터(값) {
+  $("#payBtn").hidden = true;   /* 12-11 보완 B5·B7 — 기다리기 전에 먼저 숨겨 연타를 막는다 */
+  const 담기 = async function () {
+    try { localStorage.setItem(대기키, JSON.stringify({ p: product.id, t: Date.now(), 수단: await 고른수단(),
+      name: $("#name").value.trim(), phone: $("#phone").value.replace(/[^0-9]/g, ""), agree: $("#agree").checked,
+      ad: $("#adOk").checked, night: $("#adOk").checked && $("#nightOk").checked })); } catch (e) {}
+  };
+  await 담기();
+  if (!로그인부터.붙음) { 로그인부터.붙음 = true; $("#form").addEventListener("input", 담기); $("#form").addEventListener("change", 담기); }   /* 상자가 뜬 뒤 고친 값도 담는다 */
+  const sub = product.kind === "sub";
+  $("#payBtn").insertAdjacentElement("afterend", $("#authBox"));
+  $("#authBox").hidden = false;
+  HB.mountAuth($("#authBox"), function () { location.reload(); },
+    { lead: "마지막 단계예요. 카카오로 로그인하면 이 화면으로 돌아와 " + (sub ? "카드 등록창" : "결제창") + "이 바로 열립니다. 적으신 내용은 그대로 남아 있어요." });
+  로그인창기록();
+  $("#authBox").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function 대기꺼내기() {
+  try {
+    const w = JSON.parse(localStorage.getItem(대기키) || "null");
+    localStorage.removeItem(대기키);
+    if (w && w.p === product.id && Date.now() - w.t < 30 * 60 * 1000) return w;
+  } catch (e) {}
+  return null;
+}
+async function 이어서결제() {
+  if (!ready) return;   /* 12-11 보완 B8 — 준비 실패면 값을 남겨 둬 새로고침 때 되살린다 */
+  const w = 대기꺼내기();
+  if (!w) return;
+  const 이미 = document.getElementById("already");   /* 12-11 보완 B1 — 이미 가진 강의·쓰는 구독이면 값만 되살리고 결제창은 자동으로 열지 않는다 */
+  if (w.name) $("#name").value = w.name;
+  if (w.phone) { $("#phone").value = w.phone; $("#phone").dispatchEvent(new Event("input")); }
+  $("#agree").checked = !!w.agree;
+  $("#adOk").checked = !!w.ad; $("#nightOk").disabled = !w.ad; $("#nightOk").checked = !!(w.ad && w.night);
+  기록("resume");
+  const 지금수단 = product.kind === "vod" ? await 고른수단() : null;
+  if (product.kind === "vod" && w.수단 && 지금수단 && w.수단 !== 지금수단) {   /* 로그인 전에 고른 결제 수단이 되살아나지 않았으면 자동으로 열지 않는다 */
+    $("#msg").textContent = "로그인됐어요. 결제 수단을 한 번 더 고르시고 결제하기를 눌러 주세요.";
+    $("#payCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (이미) { 이미.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  $("#payBtn").scrollIntoView({ behavior: "smooth", block: "center" });
+  자동열기 = true; $("#payBtn").click();   /* 12-11 보완 B7 — resume 이 이미 남았으니 try 는 다시 안 센다 */
 }
 
 /* 12-08 이미 쓰고 있는 구독·이미 열린 강의를 결제 전에 알린다. 읽기만 한다 — 결제 금액·순서는 그대로다
@@ -271,10 +457,11 @@ async function mountWidget() {
     widgets = toss.widgets({ customerKey: TossPayments.ANONYMOUS });
     await widgets.setAmount({ currency: "KRW", value: product.price });
     $("#payCard").hidden = false;
-    await Promise.all([
+    const 그린것 = await Promise.all([
       widgets.renderPaymentMethods({ selector: "#payment-method", variantKey: "DEFAULT" }),
       widgets.renderAgreement({ selector: "#agreement", variantKey: "AGREEMENT" }),
     ]);
+    방법위젯 = 그린것[0];   /* 12-11 로그인 전에 고른 결제 수단을 돌아와서 비교한다 */
     ready = true; $("#payBtn").disabled = false;
   } catch (e) {
     $("#msg").textContent = "결제창을 불러오지 못했습니다. 새로고침해 주세요. (" + (e.message || e) + ")";
@@ -284,18 +471,7 @@ async function mountWidget() {
 /* 구독 — 결제창 대신 카드 등록창을 띄운다 (2026-10-14, 결제_빌링.md) */
 async function mountBilling(ses) {
   if (!열림) { $("#payBtn").hidden = true; $("#msg").textContent = "정식 오픈 전이라 지금은 결제를 받지 않습니다."; return; }
-  const 주기 = product.period === "year" ? "1년마다" : "한 달마다";
-  const 다음 = new Date();
-  { const 일 = 다음.getDate(); 다음.setDate(1);   /* 11-16 1월 31일 → 3월 3일로 찍히던 것. 약관·서버처럼 그 달 말일로 */
-    if (product.period === "year") 다음.setFullYear(다음.getFullYear() + 1); else 다음.setMonth(다음.getMonth() + 1);
-    다음.setDate(Math.min(일, new Date(다음.getFullYear(), 다음.getMonth() + 1, 0).getDate())); }
-  $("#subKv").innerHTML =
-    "<tr><th>결제 금액</th><td>" + won(product.price) + " (부가세 포함)</td></tr>" +
-    "<tr><th>결제 주기</th><td>" + 주기 + " 자동 결제</td></tr>" +
-    "<tr><th>첫 결제</th><td>카드 등록 즉시</td></tr>" +
-    "<tr><th>다음 결제일</th><td>" + 다음.toLocaleDateString("ko-KR", { dateStyle: "long" }) + "</td></tr>" +
-    "<tr><th>해지</th><td><a href=\"my.html\">내 구독 화면</a>에서 언제든 · 다음 결제부터 멈춥니다</td></tr>";
-  $("#subCard").hidden = false;
+  구독표();   /* 12-11 로그인 전 화면도 같은 표를 쓴다 */
   try {
     const toss = TossPayments(TOSS_BILLING_KEY);
     billing = toss.payment({ customerKey: "hb_" + ses.user.id.replace(/-/g, "") });
@@ -321,7 +497,8 @@ async function 받는것표(product) {
     } catch (e) {}
     const groups = {}; vids.forEach(v => { (groups[v.collection || v.product_id] = groups[v.collection || v.product_id] || []).push(v); });
     const secs = vids.reduce((a, v) => a + (v.length_sec || 0), 0), hh = Math.floor(secs / 3600), mm = Math.round((secs % 3600) / 60);
-    const list = Object.keys(groups).map(g => '<div class="grp">' + esc(g) + " " + groups[g].length + "편</div><ul>" + groups[g].map(v => "<li>" + esc(v.title) + "</li>").join("") + "</ul>").join("");
+    /* 12-11 전수 점검 39 — 휴대폰에서 영상 제목 수십 줄(마케팅 전체 43편)이 결제 칸을 밀어냈다. 묶음 이름·편수는 접지 않고, 제목만 접는다(6편 이하 묶음은 펼친 채). 길이는 적지 않는다 */
+    const list = Object.keys(groups).map(g => '<details class="grp-d"' + (groups[g].length <= 6 ? " open" : "") + '><summary class="grp">' + esc(g) + " " + groups[g].length + "편 · 제목 보기</summary><ul>" + groups[g].map(v => "<li>" + esc(v.title) + "</li>").join("") + "</ul></details>").join("");
     const 겹침 = vids.filter(v => /같은 해설/.test(v.title || "")).length;   // 12-08 같은 해설을 영역별로 다시 묶은 편은 새 영상으로 세지 않는다
     rows.push(["받는 것", (vids.length ? "영상 " + (vids.length - 겹침) + "편" + (겹침 ? " (같은 해설을 영역별로 다시 묶은 " + 겹침 + "편은 세지 않았습니다)" : "") : esc(product.description || "")) + list]);
     /* 12-08 교재·문제지 같은 자료가 딸린 강의면 알린다 (개수는 강의실에서 열리는 것과 어긋날 수 있어 적지 않는다) */
@@ -337,18 +514,19 @@ async function 받는것표(product) {
     rows.push(["환불", "7일 안이고 한 편도 재생하지 않았으면 <b>전액</b> · 그 뒤에는 재생하지 않은 편수만큼 · <b>재생한 강의는 환불에서 빠집니다</b>" + (자료있음 ? " · 내려받은 자료(PDF) 1개는 재생한 1편으로 셉니다" : "") + " · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
     // 4T 낱개 → 트레이너 시스템 안내 (11-03 대표님). 먼저 산 강의 환불은 트레이너 시스템 승인 뒤 서버가 한다(upgradeRefund)
     if (["vod-4t-member", "vod-4t-sales", "vod-4t-coach"].includes(product.id)) {
-      rows.push(["한 번에 보기", "회원관리·세일즈·운동지도 15편, 따로 사면 327,000원입니다. 한 번에 보시려면 <a href=\"?p=vod-4t-master\">4T 트레이너 시스템 249,000원</a>.<br>이 강의를 결제한 날부터 30일 안에 4T 트레이너 시스템을 결제하시면, 결제 확인 뒤 이 강의 금액을 전액 환불해 드립니다."]);
+      /* 12-11 전수 점검 59·65 — 결제 직전에 더 큰 묶음 가격·링크를 보여 주던 것을 안심 문장으로. 환불 약속의 뜻(30일 안 · 결제 확인 뒤 · 전액)은 그대로, 순서만 안심부터 */
+      rows.push(["전체로 올리기", "<b>지금 이 강의만 사셔도 30일 안에는 손해 없이 올릴 수 있습니다</b> — 이 강의를 결제한 날부터 30일 안에 4T 트레이너 시스템(회원관리·세일즈·운동지도 15편)을 결제하시면, 결제 확인 뒤 이 강의 금액을 전액 환불해 드립니다."]);
     }
     if (product.id === "vod-4t-master") {
       rows.push(["먼저 사셨다면", "4T 회원관리·세일즈·운동지도를 결제한 지 30일이 안 됐다면, 4T 트레이너 시스템 결제 확인 뒤 그 금액을 전액 환불해 드립니다."]);
     }
-    /* 12-08 묶음으로 올리기(환불 규정 2장)는 묶음 전부에 적용된다 — 4T 낱개 말고도 알린다. 읽기 전용 조회 */
+    /* 12-08 묶음으로 올리기(환불 규정 1장)는 묶음 전부에 적용된다 — 4T 낱개 말고도 알린다. 읽기 전용 조회 */
     if (!["vod-4t-member", "vod-4t-sales", "vod-4t-coach", "vod-4t-master"].includes(product.id)) {
       try {
         const br = await fetch(SB_URL + "/rest/v1/pay_products?select=id,name,price&kind=eq.vod&covers=cs.%7B" + encodeURIComponent(product.id) + "%7D&order=price", { headers: { apikey: SB_KEY } });
         const 묶음 = br.ok ? await br.json() : [];
-        if (묶음.length) rows.push(["묶음으로 올리기", "이 강의를 결제한 날부터 30일 안에 이 강의가 들어 있는 묶음(" +
-          묶음.map(b => '<a href="?p=' + encodeURIComponent(b.id) + '">' + esc(String(b.name).replace(/\s*\(.*\)$/, "")) + " " + won(b.price) + "</a>").join(" · ") +
+        if (묶음.length) rows.push(["묶음으로 올리기", "<b>지금 이 강의만 사셔도 30일 안에는 손해 없이 올릴 수 있습니다</b> — 이 강의를 결제한 날부터 30일 안에 이 강의가 들어 있는 묶음(" +
+          묶음.map(b => esc(String(b.name).replace(/\s*\(.*\)$/, ""))).join(" · ") +
           ")을 결제하시면, 묶음 결제가 확인된 뒤 이 강의 금액을 전액 자동 환불합니다."]);
       } catch (e) {}
       if ((product.covers || []).some(c => !/-kit$/.test(c)))
@@ -368,7 +546,7 @@ async function 받는것표(product) {
     var isCenter = String(product.id || "").indexOf("center") === 0;
     if (isCenter) {
       rows.push(["멤버십", "멤버십 강의·프로그램이 같이 열립니다 · 멤버십을 쓰던 분은 다음 결제부터 멤버십 결제가 멈추고, 이미 결제한 멤버십 기간은 그대로입니다"]);
-      rows.push(["언제부터", "결제 즉시 · 순위는 센터를 등록한 다음 월요일부터, 월별 진단은 다음 달 1일부터 올라옵니다"]);
+      rows.push(["언제부터", "결제 즉시 — 멤버십 강의와 재등록·VIP 추적(결제내역·회원목록 두 파일이면 바로)부터 쓰실 수 있습니다 · 플레이스 순위는 센터를 등록한 다음 월요일부터, 월별 진단은 다음 달 1일부터 올라옵니다"]);
     }
     rows.push(["환불", (isCenter ? "회차 결제 뒤 7일 안이고 도구를 한 번도 쓰지 않았으면 전액 · 그 밖에는 남은 날짜만큼"
       : "회차 결제 뒤 7일 안이고 그 회차에 한 편도 재생하지 않았으면 전액 · 그 밖에는 " + (product.period === "year" ? "지난 달수를 월 정가(9,900원)로 뺀 나머지" : "그 회차의 남은 날짜만큼")) + " · <a href=\"../policy/refund.html\" target=\"_blank\" rel=\"noopener\">환불 규정 전문 보기</a>"]);
@@ -399,15 +577,31 @@ function field(id) { const el = $("#" + id); el.classList.remove("err"); return 
 $("#payBtn").addEventListener("click", async () => {
   if (!ready || !product) return;
   $("#msg").textContent = "";
-  기록("try");
+  if (!자동열기) 기록("try"); 자동열기 = false;
   const name = field("name").value.trim(), phone = field("phone").value.replace(/[^0-9]/g, ""), email = field("email").value.trim();
   const agree = $("#agree").checked;
   const bad = (id, m) => { 기록("block-" + id); $("#" + id).classList.add("err"); $("#msg").textContent = m; $("#" + id).focus(); };
   if (name.length < 2) return bad("name", "이름을 적어 주세요");
   var 폰필수 = (product.kind === "seminar" || product.kind === "course");
   if ((폰필수 || phone) && !/^01[016789]\d{7,8}$/.test(phone)) return bad("phone", "휴대폰 번호를 확인해 주세요");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("email", "이메일을 확인해 주세요");
-  if (!agree) { 기록("block-agree"); $("#msg").textContent = "환불 규정에 동의해 주세요"; return; }
+  const 로그인전 = (product.kind === "vod" || product.kind === "sub") && !(await HB.session());   /* 12-11 결제 버튼 먼저 */
+  const 전화면 = $("#email").hidden;   /* 12-11 보완 B2 — 로그인 전에 그린 화면이면 이메일 칸이 숨겨져 있다 */
+  if (!로그인전 && !전화면 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("email", "이메일을 확인해 주세요");
+  if (!agree) {   /* 12-11 전수 점검 63 — 이름·이메일 칸처럼 동의 칸으로 데려가고 테두리로 짚는다. 동의를 합치는 일(토스 약관과 하나로)은 하지 않음 */
+    기록("block-agree");
+    const a = $("#agree"), lb = a.closest("label");
+    lb.style.outline = "2px solid var(--brass)"; lb.style.outlineOffset = "6px"; lb.style.borderRadius = "10px";
+    a.addEventListener("change", function () { lb.style.outline = ""; }, { once: true });
+    a.scrollIntoView({ behavior: "smooth", block: "center" }); try { a.focus({ preventScroll: true }); } catch (e) {}
+    $("#msg").textContent = "위 체크 칸 하나만 눌러 주세요 — 환불 규정·이용약관 확인입니다";
+    return;
+  }
+  const 적은값 = { name: name, phone: phone, agree: agree, ad: $("#adOk").checked, night: $("#adOk").checked && $("#nightOk").checked };
+  if (로그인전) return 로그인부터(적은값);
+  if (전화면) {   /* 12-11 보완 B2 — 그 사이 다른 탭에서 로그인됨. 값을 담고 새로고침하면 이어서결제가 이어서 연다 */
+    try { localStorage.setItem(대기키, JSON.stringify(Object.assign({ p: product.id, t: Date.now(), 수단: await 고른수단() }, 적은값))); } catch (e) {}
+    return location.reload();
+  }
 
   try { window.HBT && HBT.event("pay_click", "pay:" + product.id); } catch (e) {}
   $("#payBtn").disabled = true; $("#payBtn").innerHTML = '<span class="spin"></span>여는 중';
@@ -440,8 +634,17 @@ $("#payBtn").addEventListener("click", async () => {
       customerName: o.customerName, customerEmail: o.customerEmail, ...(o.customerMobilePhone ? { customerMobilePhone: o.customerMobilePhone } : {}),   /* 11-16 시험 모드에서 발견 — 휴대폰을 비우면 빈 값이 가서 토스가 INVALID_PHONE 으로 결제창을 막았다 */
     });
   } catch (e) {
-    $("#msg").textContent = e.message || String(e);
-    $("#payBtn").disabled = false; $("#payBtn").textContent = "결제하기";
+    /* 12-11 전수 점검 4 — 결제창을 닫으면 토스 원문 한 줄만 뜨던 것(12-03 마케팅 전체 3번 만료 뒤 4번째 결제). 닫음만 쉬운 말 + 두 번째부터 연락처.
+       닫음이 아닌 오류는 토스·서버 원문 그대로 — 위젯 필수 약관 미동의처럼 할 일이 원문에 적혀 있다. 결제 금액·주문 만들기·순서는 그대로 — 화면 글과 기록만 */
+    const 코드 = (e && e.code) || "", 닫음 = 코드 === "USER_CANCEL" || 코드 === "PAY_PROCESS_CANCELED", 구독 = product.kind === "sub";
+    let 횟수 = 1; try { 횟수 = (Number(sessionStorage.getItem("hb-pay-miss")) || 0) + 1; sessionStorage.setItem("hb-pay-miss", String(횟수)); } catch (e2) {}
+    기록(닫음 ? "close" : "err");
+    $("#msg").textContent = (닫음
+      ? (구독 ? "카드 등록창을 닫으셨어요. 등록·결제된 건 없습니다. 다시 누르시면 처음부터 등록합니다."
+              : "결제창을 닫으셨어요. 결제된 건 없습니다. 카드 앱 인증이 안 넘어가면 결제 수단을 다른 것으로 골라 다시 눌러 보세요.")
+      : (e.message || String(e)))
+      + (횟수 >= 2 ? " 계속 막히면 010-8245-5022 로 문자 주세요. 바로 도와드립니다." : "");
+    $("#payBtn").disabled = false; $("#payBtn").textContent = product.kind === "sub" ? "카드 등록하고 시작하기" : "결제하기";   /* 12-11 구독이 실패 뒤 「결제하기」로 바뀌던 것 */
   }
 });
 $("#adOk").addEventListener("change", function () { $("#nightOk").disabled = !this.checked; if (!this.checked) $("#nightOk").checked = false; });
@@ -449,7 +652,42 @@ $("#phone").addEventListener("input", (e) => {
   const v = e.target.value.replace(/[^0-9]/g, "").slice(0, 11);
   e.target.value = v.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
 });
-loadProduct();
+/* 12-11 전수 점검 41 — 인스타그램·페이스북 앱 안 브라우저에서는 카카오 로그인·카드 앱 인증이 중간에 멈출 수 있다(추정). 안내만 한다 — 결제 금액·순서와 무관.
+   띠는 결제 버튼을 아래로 밀므로 실측 유입(ig)이 있는 앱에만 띄운다 */
+const 인앱 = /Instagram|FBAN|FBAV/i.test(navigator.userAgent || "");
+if (인앱) {
+  const 주소 = location.origin + location.pathname + location.search;
+  const 앱이름 = /Instagram/i.test(navigator.userAgent || "") ? "인스타그램" : "페이스북";
+  const 띠 = document.createElement("div");
+  띠.id = "inappBar";
+  띠.style.cssText = "grid-column:1 / -1;margin:0 0 20px;padding:14px 16px;border:1px solid #5B8CFF;border-radius:14px;background:rgba(91,140,255,.12);font-size:15px;line-height:1.65";
+  띠.innerHTML = "<b>" + 앱이름 + " 안에서 여셨어요.</b> 이 안에서는 카카오 로그인이나 카드 앱 인증이 중간에 멈출 수 있어요. 오른쪽 위 점 세 개를 누르고 「외부 브라우저로 열기」를 고르면 바로 됩니다." +
+    '<span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn line" id="inappCopy" style="width:auto;min-height:44px;padding:10px 18px;font-size:15px">주소 복사</button></span>';
+  $("#sub").after(띠);
+  $("#inappCopy").addEventListener("click", async function () {
+    try { await navigator.clipboard.writeText(주소); this.textContent = "복사했어요 — 브라우저 주소창에 붙여 넣으세요"; }
+    catch (e) { window.prompt("이 주소를 길게 눌러 복사해 주세요", 주소); }
+  });
+}
+/* 12-11 전수 점검 39 — 휴대폰 아래 「가격 + 결제하러 가기」 띠. 결제 단추(로그인 전이면 로그인 상자)가 아직 화면 아래에 있을 때만 뜬다.
+   그 자리에 닿거나 지나가면 사라져 맨 아래 사업자 정보·약관을 가리지 않고, 입력 칸을 쓰는 동안에도 숨는다.
+   누르면 그 자리로 내려갈 뿐 결제를 대신 누르지 않는다 — 결제 순서·금액과 무관 */
+(function () {
+  const bar = $("#mPay"); if (!bar) return;
+  const 폰 = matchMedia("(max-width:999px)");
+  const 목표 = () => { const b = $("#payBtn"), a = $("#authBox"); return (b && !b.hidden) ? b : (a && !a.hidden) ? a : null; };
+  const 입력중 = () => { const e = document.activeElement; return !!e && /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName); };
+  function 고침() {
+    const t = 목표(), p0 = $("#pPrice").firstChild, p = p0 ? (p0.textContent || "").trim() : "";
+    const 아래 = t ? t.getBoundingClientRect().top >= innerHeight : false;
+    bar.hidden = !폰.matches || !t || !아래 || !p || 입력중();
+    if (!bar.hidden) $("#mPayP").textContent = p;
+  }
+  addEventListener("scroll", 고침, { passive: true }); addEventListener("resize", 고침);
+  addEventListener("focusin", 고침); addEventListener("focusout", () => setTimeout(고침, 0));
+  $("#mPayGo").addEventListener("click", () => { const t = 목표(); if (t) t.scrollIntoView({ behavior: "smooth", block: "center" }); });
+})();
+loadProduct().then(function () { if (인앱) 기록("inapp"); });
 </script>
 </body>
 </html>

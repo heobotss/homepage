@@ -7,27 +7,44 @@
 <title>결제 실패 — 허봇스</title>
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="pay.css">
-<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px}.hb-bar nav{gap:2px;font-size:13px}.hb-bar nav{overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar .hb-in{gap:8px}.hb-bar nav a{flex:none;min-width:0;padding:0 4px}.hb-bar nav a.hb-me{padding:0 10px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{font-size:12px}.hb-bar nav a{padding:0 3px}.hb-bar nav a.hb-me{padding:0 9px}}@media (max-width:359px){.hb-bar nav{mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
+<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:1000px){.hb-bar nav{gap:12px;font-size:15px}.hb-bar nav a.hb-wide{display:none}}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px;gap:8px}.hb-bar nav{gap:4px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar nav a{flex:none;min-width:44px;padding:0 8px}.hb-bar nav a.hb-mid{display:none}.hb-bar nav a.hb-first{margin-left:auto}.hb-bar nav a.hb-me{padding:0 12px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{gap:2px}.hb-bar nav a{min-width:40px;padding:0 6px}.hb-bar nav a.hb-me{padding:0 10px}}@media (max-width:359px){.hb-bar nav{font-size:13px;mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
 </head>
 <body>
-<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
+<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a class="hb-mid" href="/trainer/">트레이너</a><a class="hb-mid" href="/score/">100점 진단</a><a class="hb-first" href="/courses/">강의</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
 <main>
   <div class="done-icon bad">!</div>
   <h1>결제가 완료되지 않았습니다</h1>
   <p class="sub" id="msg">결제창에서 취소됐거나 승인이 거절됐습니다.</p>
-  <p class="note">돈은 빠져나가지 않았습니다. 다른 카드나 결제 수단으로 다시 시도해 주세요.</p>
+  <p class="note" id="how">돈은 빠져나가지 않았습니다. 다른 카드나 결제 수단으로 다시 시도해 주세요.</p>
   <p style="margin-top:22px"><a class="btn line" id="retry" href="index.html">다시 시도</a></p>
+  <p id="ask" style="margin:14px 0 0;font-size:14px;line-height:1.7;color:var(--warm)">계속 안 되면 <a href="sms:01082455022" style="color:var(--bone);white-space:nowrap">010-8245-5022</a> 로 문자 주세요. 어떤 강의를 결제하려 하셨는지만 적어 주시면 바로 도와드립니다.</p>
+  <p id="codeLine" hidden style="margin:10px 0 0;font-size:12.5px;color:var(--warm);opacity:.8"></p>
   <footer class="legal" id="legal"></footer>
 </main>
 <script>
+/* 12-11 전수 점검 2·62 — 실패 이유와 상관없이 「다른 카드로」만 말하던 것. 토스가 돌려준 코드별로 쉬운 말을 보여 주고, 코드는 맨 아래 작게(문의할 때 쓰게).
+   결제 금액·주문·승인과 무관 — 화면 글과 기록만 바뀐다 */
 const q = new URLSearchParams(location.search);
 const code = q.get("code") || "", message = q.get("message") || "";
-if (message) document.getElementById("msg").textContent = message + (code ? " (" + code + ")" : "");
+let lp = ""; try { lp = sessionStorage.getItem("hb-last-p") || ""; } catch (e) {}
+const 구독 = /^(membership|center)-/.test(lp);
+const 닫음 = ["결제창을 닫으셨어요", "결제된 건 없습니다. 아래 버튼을 누르면 같은 상품 화면으로 바로 돌아갑니다."];
+const 쉬운말 = {
+  PAY_PROCESS_CANCELED: 닫음, USER_CANCEL: 닫음,
+  PAY_PROCESS_ABORTED: ["결제가 중간에 멈췄어요", "돈은 빠져나가지 않았습니다. 1~2분 뒤 다시 해 주세요."],
+  REJECT_CARD_PAYMENT: ["카드 한도나 잔액이 모자라다고 카드사가 알려 왔어요", "돈은 빠져나가지 않았습니다. 다른 카드로 하시면 바로 됩니다."],
+  REJECT_CARD_COMPANY: ["카드사가 승인하지 않았어요", 구독 ? "돈은 빠져나가지 않았습니다. 다른 카드로 다시 등록해 보세요." : "돈은 빠져나가지 않았습니다. 다른 카드나 다른 결제 수단으로 해 보세요."]
+};
+if (구독) document.querySelector("main h1").textContent = "카드 등록이 완료되지 않았습니다";
+const 말 = 쉬운말[code];
+if (말) { document.getElementById("msg").textContent = 말[0]; document.getElementById("how").textContent = 말[1]; }
+else if (message) document.getElementById("msg").textContent = message;   /* 표에 없는 코드는 토스 원문(한국어)을 그대로, 코드만 아래로 뺀다 */
+if (code) { const cl = document.getElementById("codeLine"); cl.textContent = "오류 코드 " + code + " — 문의하실 때 알려 주시면 빠릅니다"; cl.hidden = false; }
 try { const o = JSON.parse(sessionStorage.getItem("hb_order") || "null"); } catch {}
-try { const lp = sessionStorage.getItem("hb-last-p"); if (lp) document.getElementById("retry").href = "index.html?p=" + encodeURIComponent(lp); } catch (e) {}
+if (lp) document.getElementById("retry").href = "index.html?p=" + encodeURIComponent(lp);
 fetch("../policy/legal.txt").then(r => r.ok ? r.text() : "").then(t => { if (t) document.getElementById("legal").innerHTML = t; }).catch(() => {});
 </script>
 <script src="../t.js"></script>
-<script>try { window.HBT && HBT.event("pay_fail", "pay"); } catch (e) {}</script>
+<script>try { window.HBT && HBT.event("pay_fail", ("pay:" + (lp || "?") + ":" + (code || "none")).slice(0, 60)); } catch (e) {}</script>
 </body>
 </html>

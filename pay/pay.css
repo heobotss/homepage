@@ -93,8 +93,10 @@ input.err{border-color:var(--bad)}
 .refund summary{cursor:pointer;color:var(--bone);font-weight:500;font-size:14px;min-height:44px;display:flex;align-items:center}
 .refund ul{margin:6px 0 0;padding-left:18px}
 .refund li{margin:4px 0}
-.legal{margin-top:56px;font-size:12.5px;color:#8A8A85;line-height:1.85;border-top:1px solid var(--line);padding-top:20px}
-.legal a{color:#8A8A85}
+.legal{margin-top:56px;font-size:13px;color:#8A8A85;line-height:1.85;border-top:1px solid var(--line);padding-top:20px}
+.legal a{color:#8A8A85;display:inline-block;padding:13px 4px;margin:-13px 0}
+.got a{display:inline-block;padding:12px 2px;margin:-12px 0}
+#aSw,#aFg{display:inline-flex;align-items:center;min-height:44px}
 /* 완료 화면 */
 .done-icon{width:64px;height:64px;border-radius:50%;background:rgba(91,143,250,.14);color:var(--sage);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px;box-shadow:0 0 0 8px rgba(91,143,250,.06),0 0 48px rgba(91,143,250,.25)}
 .done-icon.bad{background:rgba(224,122,107,.14);color:var(--bad);box-shadow:0 0 0 8px rgba(224,122,107,.06)}
@@ -178,3 +180,14 @@ body{text-wrap:balance}
 h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap-style:balance}
 @media (max-width:640px){th,td{word-break:keep-all!important;overflow-wrap:anywhere}}
 /* 안쪽 디테일 끝 */
+/* 12-11 전수 점검 39 — 받는 것 제목 접기 · 휴대폰 아래 결제 띠 */
+.got .grp-d{margin-top:6px}
+.got .grp-d>summary.grp{cursor:pointer;list-style:none;margin-top:0}
+.got .grp-d>summary.grp::-webkit-details-marker{display:none}
+.got .grp-d>summary.grp::after{content:" ▾";color:var(--warm);font-weight:400}
+.got .grp-d[open]>summary.grp::after{content:" ▴"}
+.m-pay{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(7,13,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #24324A}
+.m-pay[hidden]{display:none}
+.m-pay-p{flex:none;font-weight:800;font-size:17px;color:var(--bone)}
+.m-pay .btn{min-height:48px;padding:10px 18px;font-size:16px;margin:0}
+@media (min-width:1000px){.m-pay{display:none!important}}

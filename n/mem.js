@@ -44,7 +44,7 @@
     if (!센터) return;
     /* 센터 멤버십 단추 */
     document.querySelectorAll('a[href*="/pay/?p=center-month"]').forEach(function (a) { 바꿔(a, "쓰고 계신 센터 멤버십입니다 · 내 프로그램 열기"); });
-    document.querySelectorAll('a.card-link[href="#c9"] .now').forEach(function (b) {
+    document.querySelectorAll('a.card-link[href="#c9"] .now, a.card-link[href="#c-mem"] .now').forEach(function (b) {
       b.textContent = "쓰고 계신 멤버십입니다";
       var 카드 = b.closest("a"); if (카드) 카드.href = 내것;
     });

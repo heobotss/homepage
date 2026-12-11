@@ -16,23 +16,36 @@
 <link rel="stylesheet" href="/n/common.css">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
 <link rel="stylesheet" href="/n/ui.css?v=1202a"><script src="/n/ui.js?v=1202a" defer></script>
+<style id="e-courses-1211">
+/* 12-11 E조 — 낱권 구매 링크를 누르기 쉬운 칩으로 (common.css 1892줄 .card .crs-parts a{display:inline} 보다 우선) */
+#c-paid .card .crs-parts .cp-h{display:block;margin-bottom:2px}
+#c-paid .card .crs-parts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:4px 6px 0 0;border:1px solid rgba(159,171,189,.3);border-radius:999px;font-size:14px;text-decoration:none;color:#8FB4FF;white-space:nowrap}
+/* 4T 트레이너 시스템 15편 목록 — 편마다 배우는 것 한 줄 */
+.crs-list li a{padding:6px 0}
+.crs-list li a b small{display:block;margin-top:2px;font-size:var(--t6);font-weight:400;line-height:1.5;color:var(--ink2)}
+/* 위쪽 탭의 「첫 2편 무료」 — 이미 있는 주황 규칙(.crs-sw a span em)에 굵기·줄만 더한다 */
+.crs-sw a span em{font-style:normal;font-weight:700}
+.crs-sw .sep{font-style:normal}
+@media (max-width:900px){.crs-sw span{font-size:14px}.crs-sw a span em{display:block}.crs-sw .sep{display:none}}
+@media (max-width:720px){.crs-sub a span,.crs-list li a span,.crs-list li a b small,.crs-list li.g{font-size:14px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <div class="bgfx" aria-hidden="true"><i class="glow"></i><i class="light"></i></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/">허봇스</a>
-  <nav aria-label="주 메뉴" class="gm"><a href="/trainer/">트레이너</a><a href="/center/">센터</a><div class="gm-d"><a href="/courses/" aria-haspopup="true">강의</a><div class="gm-p"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-d"><a href="/tools/" aria-haspopup="true">프로그램</a><div class="gm-p"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 멤버십</b><span>센터 전체를 보는 도구 <hb-n data-pg=센터수>10</hb-n>개</span></a></div></div><div class="gm-d"><a href="/free/" aria-haspopup="true">무료 자료</a><div class="gm-p"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a><a class="me" href="/vod/">로그인</a></nav><div class="gm-m"><a class="me" href="/vod/">로그인</a><button type="button" class="gm-btn" aria-expanded="false" aria-controls="gm-sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg><span>메뉴</span></button></div>
+  <nav aria-label="주 메뉴" class="gm"><a href="/trainer/">트레이너</a><a href="/center/">센터</a><div class="gm-d"><a href="/courses/" aria-haspopup="true">강의</a><div class="gm-p"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-d"><a href="/tools/" aria-haspopup="true">프로그램</a><div class="gm-p"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 멤버십</b><span>유입경로 · 재등록 명단 · 매달 센터 진단</span></a></div></div><div class="gm-d"><a href="/free/" aria-haspopup="true">무료 자료</a><div class="gm-p"><a href="/score/"><b>트레이너 100점 진단</b><span>30문항부터 · 가입 없음 · 점수 바로</span></a><a href="/free/#check"><b>30초 리뷰 순위</b><span>우리 센터 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a><a class="me" href="/vod/">로그인</a></nav><div class="gm-m"><a class="me" href="/vod/">로그인</a><button type="button" class="gm-btn" aria-expanded="false" aria-controls="gm-sheet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg><span>메뉴</span></button></div>
 </div></header>
-<div id="gm-sheet" class="gm-sheet" hidden data-lenis-prevent><div class="gm-in"><div class="gm-two"><a href="/trainer/"><span>트레이너·필라테스 강사</span><b>트레이너</b></a><a href="/center/"><span>PT샵·헬스장·필라테스 대표</span><b>센터</b></a></div><div class="gm-flat"><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a></div><div class="gm-g"><a class="gm-t" href="/courses/">강의<em>트레이너·필라테스 강사 공통</em></a><div class="gm-s"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-g"><a class="gm-t" href="/tools/">프로그램</a><div class="gm-s"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 멤버십</b><span>센터 전체를 보는 도구 <hb-n data-pg=센터수>10</hb-n>개</span></a></div></div><div class="gm-g"><a class="gm-t" href="/free/">무료 자료</a><div class="gm-s"><a href="/free/#check"><b>30초 진단</b><span>내 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div></div></div><script>(function(){var b=document.querySelector(".gm-btn"),s=document.getElementById("gm-sheet");if(!b||!s)return;function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.querySelector("span").textContent=o?"닫기":"메뉴";s.hidden=!o;document.documentElement.classList.toggle("gm-open",o);}b.addEventListener("click",function(){set(b.getAttribute("aria-expanded")!=="true")});s.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});try{var p=location.pathname.replace(/index\.html$/,"");document.querySelectorAll("nav.gm>a,nav.gm>.gm-d>a").forEach(function(a){var u=a.getAttribute("href");if(u!=="/"&&p.indexOf(u)===0)a.setAttribute("aria-current","page")});if(localStorage.getItem("hb-auth"))document.querySelectorAll("a.me,a.gm-me").forEach(function(a){a.textContent="마이 페이지";a.href="/my/"})}catch(e){}})();</script>
+<div id="gm-sheet" class="gm-sheet" hidden data-lenis-prevent><div class="gm-in"><div class="gm-two"><a href="/trainer/"><span>트레이너·필라테스 강사</span><b>트레이너</b></a><a href="/center/"><span>PT샵·헬스장·필라테스 대표</span><b>센터</b></a></div><div class="gm-flat"><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a href="/about/">소개</a></div><div class="gm-g"><a class="gm-t" href="/courses/">강의<em>트레이너·필라테스 강사 공통</em></a><div class="gm-s"><a href="/courses/#c-mkt"><b>4T 트레이너 마케팅</b><span>블로그 · 리뷰·플레이스 · 인스타그램</span></a><a href="/courses/#c-4t-sec"><b>4T 트레이너 시스템</b><span>회원관리 · 세일즈 · 운동지도</span></a><a href="/courses/#c-paid"><b>실전 강의 7종</b><span>상담 · 시퀀스 · 해부학 · 모의고사 · 창업</span></a><a href="/courses/#c-free"><b>무료 강의·레슨</b><span>가입 없이 바로 보는 강의</span></a></div></div><div class="gm-g"><a class="gm-t" href="/tools/">프로그램</a><div class="gm-s"><a href="/tools/#tl-member"><b>트레이너 프로그램</b><span>수업일지 · 블로그 순위 확인 · 글 검수</span></a><a href="/tools/#tl-center"><b>센터 멤버십</b><span>유입경로 · 재등록 명단 · 매달 센터 진단</span></a></div></div><div class="gm-g"><a class="gm-t" href="/free/">무료 자료</a><div class="gm-s"><a href="/score/"><b>트레이너 100점 진단</b><span>30문항부터 · 가입 없음 · 점수 바로</span></a><a href="/free/#check"><b>30초 리뷰 순위</b><span>우리 센터 리뷰가 전국 상위 몇 %인지</span></a><a href="/free/#f-head"><b>수업 자료</b><span>계산기 · 문자 키트 · 전자책</span></a></div></div></div></div><script>(function(){var b=document.querySelector(".gm-btn"),s=document.getElementById("gm-sheet");if(!b||!s)return;function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.querySelector("span").textContent=o?"닫기":"메뉴";s.hidden=!o;document.documentElement.classList.toggle("gm-open",o);}b.addEventListener("click",function(){set(b.getAttribute("aria-expanded")!=="true")});s.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});try{var p=location.pathname.replace(/index\.html$/,"");document.querySelectorAll("nav.gm>a,nav.gm>.gm-d>a").forEach(function(a){var u=a.getAttribute("href");if(u!=="/"&&p.indexOf(u)===0)a.setAttribute("aria-current","page")});if(localStorage.getItem("hb-auth"))document.querySelectorAll("a.me,a.gm-me").forEach(function(a){a.textContent="마이 페이지";a.href="/my/"})}catch(e){}})();</script>
 
 <main id="main">
 <section class="blk" id="c-head" data-glow="r" data-tone="ink"><div class="wrap">
   <p class="gain rv">트레이너·필라테스 강사를 위한 VOD 강의</p>
-  <h1 class="rv crs-h1"><span class="nw">회원이 오게 하고,</span> <span class="nw">남게 하는</span><br> <span class="blue">말과 순서</span>를 가져가세요</h1>
+  <h1 class="rv crs-h1"><span class="nw">내 회원이 오고,</span> <span class="nw">재등록까지 이어지게</span><br> <span class="blue">하는 강의</span>를 가져가세요</h1>
   <div class="vpick glass" id="vodPick" hidden></div>
   <div class="crs-sw rv">
-    <a class="glass" href="#c-mkt"><b><i>4T</i> 트레이너 마케팅</b><span>VOD 43편 · 첫 2편 무료</span></a>
+    <a class="glass" href="#c-mkt"><b><i>4T</i> 트레이너 마케팅</b><span>VOD 43편<i class="sep"> · </i><em>첫 2편 무료</em></span></a>
     <a class="glass" href="#c-4t-sec"><b><i>4T</i> 트레이너 시스템</b><span>VOD 15편</span></a>
   </div>
 </div></section>
@@ -74,7 +87,7 @@
     <p class="gain rv">상담부터 재등록까지, 하나의 순서로</p>
     <figure class="crs-thumb rv"><img src="/courses/crs-sys.webp" alt="4T 트레이너 시스템 VOD 강의" width="1280" height="640" decoding="async"></figure>
     <h2 class="crs-name sr"><i>4T</i> 트레이너 시스템</h2>
-    <p class="sub rv">현장에서 쓰는 말과 순서를 통째로 가져갑니다.</p>
+    <p class="sub rv">상담에서 재등록까지, 회원이 그만두는 자리마다 꺼내 쓸 말과 순서 15가지입니다.</p>
     <p class="crs-pl rv">전체 15편 249,000원 · <span class="nw">하나만 고르면 89,000원부터</span></p>
     <ul class="inlist mkt-what rv">
       <li><b>회원관리 4편</b><span>개인운동, 식단, 스케줄, 온라인 마케팅</span></li>
@@ -89,11 +102,12 @@
     <p class="p numf">249,000<em>원</em><span class="was">셋을 따로 사면 <s>327,000원</s></span></p>
     <p class="save"><b>78,000원 덜 냅니다</b></p>
     <div class="act"><a class="btn btn-main" href="/pay/?p=vod-4t-master">전체 15편 구매하기</a></div>
-    <p class="buy-alt"><a href="/proof/?for=trainer">먼저 해 본 분들의 결과 화면 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+    <div class="crs-proof"><p class="small" style="margin-top:var(--s2)">허봇스 세미나에서 배운 분들이 보내 주신 등록·단가 결과</p><ul class="inlist" style="margin-top:var(--s1)"><li>「단가 올린 지 12일, 신규 예약 8명 · 저녁 수업 마감」 @shoulder_hak</li><li>「블로그를 보고 온 체험 회원이 30회 등록까지」 @sohyeon_h.i.t</li></ul></div>
+    <p class="buy-alt"><a href="/proof/?for=trainer">등록·단가 결과 더 보기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
     <p class="mkt-note">구매한 날부터 12개월 봅니다</p>
     <div class="mkt-pick"><p class="mkt-one">하나만 필요하면</p><div class="crs-sub mkt-sub"><a href="/pay/?p=vod-4t-member"><span>회원관리 · 4편</span><b class="numf">89,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a href="/pay/?p=vod-4t-sales"><span>세일즈 · 5편</span><b class="numf">109,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a href="/pay/?p=vod-4t-coach"><span>운동지도 · 6편</span><b class="numf">129,000원</b><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a></div><p class="mkt-up">하나만 먼저 사도 됩니다. 30일 안에 전체로 올리면 낱개 값은 돌려드립니다.</p></div>
     <details class="crs-list"><summary>강의 15편 자세히 보기</summary>
-        <ul><li><a href="/vod/personal/"><b>개인운동 시스템</b><span>회원관리</span></a></li><li><a href="/vod/diet/"><b>식단 시스템</b><span>회원관리</span></a></li><li><a href="/vod/schedule/"><b>스케줄 시스템</b><span>회원관리</span></a></li><li><a href="/vod/online/"><b>온라인 마케팅 시스템</b><span>회원관리</span></a></li><li><a href="/vod/rereg/"><b>재등록 시스템</b><span>세일즈</span></a></li><li><a href="/vod/ot/"><b>OT&amp;체험수업 시스템</b><span>세일즈</span></a></li><li><a href="/vod/referral/"><b>회원 소개 시스템</b><span>세일즈</span></a></li><li><a href="/vod/consult/"><b>상담 시스템</b><span>세일즈</span></a></li><li><a href="/vod/inbody/"><b>인바디 시스템</b><span>세일즈</span></a></li><li><a href="/vod/static/"><b>정적평가 시스템</b><span>운동지도</span></a></li><li><a href="/vod/dynamic/"><b>동적평가 시스템</b><span>운동지도</span></a></li><li><a href="/vod/custom/"><b>회원 맞춤 운동 시스템</b><span>운동지도</span></a></li><li><a href="/vod/smalltalk/"><b>스몰토크 시스템</b><span>운동지도</span></a></li><li><a href="/vod/teaching/"><b>티칭 오류 수정 시스템</b><span>운동지도</span></a></li><li><a href="/vod/2on1/"><b>2:1 PT 시스템</b><span>운동지도</span></a></li></ul>
+        <ul><li><a href="/vod/personal/"><b>개인운동 시스템<small>개인운동을 짜 주는 4가지 방법</small></b><span>회원관리</span></a></li><li><a href="/vod/diet/"><b>식단 시스템<small>야식·당분 등 5가지만 절반 줄이게 하는 법</small></b><span>회원관리</span></a></li><li><a href="/vod/schedule/"><b>스케줄 시스템<small>당일 첫 수업 전에 스케줄 알림 보내는 법</small></b><span>회원관리</span></a></li><li><a href="/vod/online/"><b>온라인 마케팅 시스템<small>블로그·리뷰·인스타 우선순위와 기본 기준 · 깊게는 4T 트레이너 마케팅</small></b><span>회원관리</span></a></li><li><a href="/vod/rereg/"><b>재등록 시스템<small>마지막 2~3회차에 다음 프로그램을 묻는 질문법</small></b><span>세일즈</span></a></li><li><a href="/vod/ot/"><b>OT&amp;체험수업 시스템<small>라포부터 마무리 상담까지 OT 5단계</small></b><span>세일즈</span></a></li><li><a href="/vod/referral/"><b>회원 소개 시스템<small>회원이 변화를 말할 때 쓰는 4단계 소개 대화법</small></b><span>세일즈</span></a></li><li><a href="/vod/consult/"><b>상담 시스템<small>등록 여부 대신 옵션을 고르게 하는 질문</small></b><span>세일즈</span></a></li><li><a href="/vod/inbody/"><b>인바디 시스템<small>문제·해결·미래 순서로 인바디 설명하기</small></b><span>세일즈</span></a></li><li><a href="/vod/static/"><b>정적평가 시스템<small>3분 정적평가 · 7개 부위 체크포인트</small></b><span>운동지도</span></a></li><li><a href="/vod/dynamic/"><b>동적평가 시스템<small>4동작을 1~3점으로 채점하는 기준</small></b><span>운동지도</span></a></li><li><a href="/vod/custom/"><b>회원 맞춤 운동 시스템<small>회원 맞춤 7가지 기준과 무게 잡는 법</small></b><span>운동지도</span></a></li><li><a href="/vod/smalltalk/"><b>스몰토크 시스템<small>휴식 시간 안에서 토크를 끊고 다음 세트로</small></b><span>운동지도</span></a></li><li><a href="/vod/teaching/"><b>티칭 오류 수정 시스템<small>티칭 3대 오류와 3~5회 짧은 시범</small></b><span>운동지도</span></a></li><li><a href="/vod/2on1/"><b>2:1 PT 시스템<small>2:1 가능 여부 판별과 4가지 지도법</small></b><span>운동지도</span></a></li></ul>
       </details>
   </article>
 </div></section>
@@ -121,11 +135,12 @@
   <details class="crs-fold rv"><summary><b>낱개로 고르기</b><span>7종 · 29,000원부터</span></summary>
   <div class="crs-four">
     <article class="card glass rv">
-      <p class="lab">세일즈</p>
+      <p class="lab">상담 한 가지 깊게</p>
       <h3>4T 트레이너 상담</h3>
       <p class="p numf">69,000<em>원</em></p>
       <ul class="inlist"><li>상담 전 준비 · 질문 순서 · 마무리</li><li>가격을 꺼내는 시점 · 「비싸요」 대응</li><li>상담 질문지</li></ul>
       <p class="crs-gain">첫 상담에서 무엇을 어떤 순서로 묻는지 그대로 가져갑니다</p>
+      <p class="small">4T 세일즈 안의 「상담 시스템」은 재등록·OT·소개로 이어지는 세일즈 5편 중 한 편이고, 이 강의는 상담 하나만 따로 깊게 다루며 상담 교재와 빈칸 질문지를 함께 받습니다.</p>
       <div class="act"><a class="btn btn-sub" href="/pay/?p=vod-4t-consult">구매하기</a></div>
     </article>
     <article class="card glass rv">
@@ -134,6 +149,7 @@
       <p class="p numf">59,000<em>원</em></p>
       <ul class="inlist"><li>수업 순서를 2~3일 앞서 짜기</li><li>10회·30회 틀 · 기록 8항목</li><li>시퀀스 양식</li></ul>
       <p class="crs-gain">짠 시퀀스는 무료 수업일지에 그대로 기록합니다</p>
+      <p class="small">4T 운동지도(평가·맞춤 운동·티칭)와 달리, 수업 순서를 미리 짜 두고 기록하는 법만 다룹니다.</p>
       <div class="act"><a class="btn btn-sub" href="/pay/?p=vod-4t-sequence">구매하기</a></div>
     </article>
     <article class="card glass rv">
@@ -159,9 +175,9 @@
       <p class="lab">지식</p>
       <h3>4T 실전해부학</h3>
       <p class="p numf">149,000<em>원</em></p>
-      <ul class="inlist"><li>1부 · 2부 · 3부</li></ul>
-      <p class="crs-gain">수업에서 회원에게 바로 설명할 수 있는 해부학입니다</p>
-      <p class="small crs-parts">낱개 · <a href="/pay/?p=vod-anatomy-1">1부 49,000원</a> · <a href="/pay/?p=vod-anatomy-2">2부 79,000원</a> · <a href="/pay/?p=vod-anatomy-3">3부 59,000원</a></p>
+      <ul class="inlist"><li>1부 · 근육이 당겨지는 방향으로 자극 만들기 · 광배근 촉지 · 회원 자극 3단계</li><li>2부 · 스쿼트·랫풀다운 기준과 교정운동 큐잉 · 근육통 설명</li><li>3부 · 관절 「뚝」 소리 줄이기 · 코어 설명 · 해부학으로 운동 순서 짜기</li><li>뼈 16개·근육 32개 그림 자료가 함께 열립니다</li></ul>
+      <p class="crs-gain">회원이 「여기 자극 와요」라고 말하게 만들고, 「왜 이렇게 해요?」에 기준으로 답합니다</p>
+      <p class="small crs-parts"><span class="cp-h">하나씩 사기</span><a href="/pay/?p=vod-anatomy-1">1부 49,000원</a><a href="/pay/?p=vod-anatomy-2">2부 79,000원</a><a href="/pay/?p=vod-anatomy-3">3부 59,000원</a></p>
       <div class="act"><a class="btn btn-sub" href="/pay/?p=vod-anatomy">전체 구매하기</a></div>
     </article>
     <article class="card glass rv">
@@ -170,20 +186,20 @@
       <p class="p numf">99,000<em>원</em></p>
       <ul class="inlist"><li>문제지 9종 PDF (LV0 · VOL 1~4 · 영역별 4) + 채점용 정답표</li><li>레벨별 해설 · 영역별 해설</li></ul>
       <p class="crs-gain">지금 내 수준을 문제로 확인하고 빈 곳을 찾습니다</p>
-      <p class="small crs-parts">낱권 각 29,000원 · <a href="/pay/?p=vod-mock-vol1">VOL 1</a> · <a href="/pay/?p=vod-mock-vol2">VOL 2</a> · <a href="/pay/?p=vod-mock-vol3">VOL 3</a> · <a href="/pay/?p=vod-mock-vol4">VOL 4</a></p>
+      <p class="small crs-parts"><span class="cp-h">낱권 각 29,000원</span><a href="/pay/?p=vod-mock-vol1">VOL 1</a><a href="/pay/?p=vod-mock-vol2">VOL 2</a><a href="/pay/?p=vod-mock-vol3">VOL 3</a><a href="/pay/?p=vod-mock-vol4">VOL 4</a></p>
       <div class="act"><a class="btn btn-sub" href="/pay/?p=vod-mock-exam">전체 구매하기</a></div>
     </article>
     <article class="card glass rv">
       <p class="lab">단독</p>
       <h3>트레이너 창업 (창업 전)</h3>
       <p class="p numf">49,000<em>원</em></p>
-      <ul class="inlist"><li>창업을 고민할 때 먼저 볼 것</li></ul>
-      <p class="crs-gain">센터를 열기 전에 무엇을 준비해야 하는지 먼저 봅니다</p>
+      <ul class="inlist"><li>차리기 전에 종이 위에 「가상센터」부터 · 센터 색깔과 순수익 목표</li><li>동네 단가를 조사해 우리 센터 단가 정하기</li><li>프리랜서 배분율·정직원 급여 비교 · 복지 비용</li><li>창업 비용 회수 기간 계산과 여유자금</li></ul>
+      <p class="crs-gain">센터를 열기 전에 내 숫자로 단가·인건비·회수 기간을 계산해 보고 차릴지 정합니다</p>
       <div class="act"><a class="btn btn-sub" href="/pay/?p=vod-startup">구매하기</a></div>
     </article>
   </div>
   </details>
-  <p class="small rv crs-note">모든 강의 부가세 포함 · 구매한 날부터 12개월<br>7일 안, 한 편도 재생하지 않았다면 전액 환불합니다 · <a href="/policy/refund.html">환불 규정</a><br>이미 구매하셨다면 <a href="/vod/">강의실로 가기</a></p>
+  <p class="small rv crs-note">모든 강의 부가세 포함 · 구매한 날부터 12개월<br>7일 안, 한 편도 재생하지 않고 교재·문제지 PDF도 내려받지 않았다면 전액 환불합니다 · <a href="/policy/refund.html">환불 규정</a><br>이미 구매하셨다면 <a href="/vod/">강의실로 가기</a></p>
 </div></section>
 
 <section class="blk" id="c-free" data-glow="r" data-tone="deep"><div class="wrap">
@@ -191,9 +207,9 @@
   <h2 class="rv">먼저 무료 3편부터 보셔도 됩니다</h2>
   <p class="sub rv">유료 강의는 그다음에 정하셔도 늦지 않습니다.</p>
   <div class="crs-vids">
-    <button class="crs-vid glass rv" type="button" data-yt="4XMLK4daVXA"><span class="im" style="background-image:url(https://i.ytimg.com/vi/4XMLK4daVXA/hqdefault.jpg)"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="ln numf">9:06</span></span><span class="tt">4T 성과분석표 작성 안내</span></button>
-    <button class="crs-vid glass rv" type="button" data-yt="0TcdHEKKjg4"><span class="im" style="background-image:url(https://i.ytimg.com/vi/0TcdHEKKjg4/hqdefault.jpg)"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="ln numf">8:05</span></span><span class="tt">트레이너 본질 3가지</span></button>
-    <button class="crs-vid glass rv" type="button" data-yt="PHIQXirI4Hw"><span class="im" style="background-image:url(https://i.ytimg.com/vi/PHIQXirI4Hw/hqdefault.jpg)"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="ln numf">15:26</span></span><span class="tt">트레이너 여정과 세 가지 만족의 열쇠</span></button>
+    <button class="crs-vid glass rv" type="button" data-yt="4XMLK4daVXA"><span class="im" style="background-image:url(https://i.ytimg.com/vi/4XMLK4daVXA/hqdefault.jpg)"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="ln">무료 1편</span></span><span class="tt">4T 성과분석표 작성 안내</span></button>
+    <button class="crs-vid glass rv" type="button" data-yt="0TcdHEKKjg4"><span class="im" style="background-image:url(https://i.ytimg.com/vi/0TcdHEKKjg4/hqdefault.jpg)"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="ln">무료 2편</span></span><span class="tt">트레이너 본질 3가지</span></button>
+    <button class="crs-vid glass rv" type="button" data-yt="PHIQXirI4Hw"><span class="im" style="background-image:url(https://i.ytimg.com/vi/PHIQXirI4Hw/hqdefault.jpg)"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="ln">무료 3편</span></span><span class="tt">트레이너 여정과 세 가지 만족의 열쇠</span></button>
   </div>
 </div></section>
 
@@ -215,7 +231,7 @@
 <footer class="foot"><div class="wrap">
   <p class="lab">허봇스에 있는 것</p>
   <nav class="ladder" aria-label="다음 단계">
-    <a class="glass" href="/trainer/#t-check"><b>30초 진단</b><span>무료</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="glass" href="/trainer/#t-check"><b>30초 리뷰 순위</b><span>무료</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     <a class="glass" href="/trainer/"><b>트레이너·필라테스 강사</b><span>들어가기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     <a class="glass" href="/center/"><b><span style="white-space:nowrap">PT샵·헬스장·</span><wbr>필라테스&nbsp;대표</b><span>들어가기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     <a class="glass" href="/plan/"><b>가격</b><span>한눈에 보기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -226,6 +242,14 @@
 강원특별자치도 원주시 혁신로 224, 612동 302호 · <span style="white-space:nowrap">010-8245-5022</span> · gjwodbs77@gmail.com · 호스팅 GitHub, Inc.<br>
 <a href="/policy/terms.html">이용약관</a> · <a href="/policy/privacy.html">개인정보 처리방침</a> · <a href="/policy/refund.html">환불 규정</a></p>
 </div></footer>
+<a class="mbar" id="mbar" href="/courses/marketing/" data-mbar="courses" hidden><span class="mb-t"><b>4T 트레이너 마케팅</b><small>가입하면 첫 2편 무료</small></span><span class="mb-go">무료로 보기</span></a>
+<script>/* 12-11 휴대폰 아래 고정 띠(지적 54) — 첫 화면을 지나면 올라오고, 바닥글·data-hide 구역이 보이면 내려간다 */
+(function(){var b=document.getElementById("mbar");if(!b||!window.matchMedia||!matchMedia("(max-width:720px)").matches)return;b.hidden=false;
+var seen=false,els=[document.querySelector("footer.foot")],h=b.getAttribute("data-hide");if(h)els.push(document.querySelector(h));
+function t(){b.classList.toggle("on",scrollY>innerHeight*0.9&&!seen)}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.__in=e.isIntersecting});seen=els.some(function(x){return x&&x.__in});t()});els.forEach(function(x){if(x)io.observe(x)})}
+addEventListener("scroll",t,{passive:true});t();
+b.addEventListener("click",function(){try{if(window.HBT)HBT.event("view","mbar:"+b.getAttribute("data-mbar"))}catch(e){}})})();</script>
 <div class="dot" aria-hidden="true"></div>
 <script>
 /* 무료 영상 — 눌렀을 때만 유튜브를 불러온다 (옛 홈 그대로) */

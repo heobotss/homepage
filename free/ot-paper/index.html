@@ -78,6 +78,8 @@ input[type=email].err{border-color:var(--bad)}
 .done b,.closed b{display:block;font-size:1.15rem}
 .done p,.closed p{margin:6px 0 0;color:var(--bone-2);font-size:.9375rem}
 .closed .btn{margin-top:18px}
+.lock-top{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.lock-top .btn{flex:1 1 220px;min-height:48px;padding:12px 18px}
 .legal{margin-top:64px;font-size:.8125rem;color:var(--warm);line-height:1.7;border-top:1px solid var(--line);padding:16px 0 32px}
 .legal a{color:var(--warm)}
 @media (max-width:420px){.facts li{flex-direction:column;gap:0}.facts b{text-align:left}}
@@ -180,16 +182,21 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 @media (max-width:640px){th,td{word-break:keep-all!important;overflow-wrap:anywhere}}
 /* 안쪽 디테일 끝 */
 </style>
-<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px}.hb-bar nav{gap:2px;font-size:13px}.hb-bar nav{overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar .hb-in{gap:8px}.hb-bar nav a{flex:none;min-width:0;padding:0 4px}.hb-bar nav a.hb-me{padding:0 10px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{font-size:12px}.hb-bar nav a{padding:0 3px}.hb-bar nav a.hb-me{padding:0 9px}}@media (max-width:359px){.hb-bar nav{mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
+<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:1000px){.hb-bar nav{gap:12px;font-size:15px}.hb-bar nav a.hb-wide{display:none}}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px;gap:8px}.hb-bar nav{gap:4px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar nav a{flex:none;min-width:44px;padding:0 8px}.hb-bar nav a.hb-mid{display:none}.hb-bar nav a.hb-first{margin-left:auto}.hb-bar nav a.hb-me{padding:0 12px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{gap:2px}.hb-bar nav a{min-width:40px;padding:0 6px}.hb-bar nav a.hb-me{padding:0 10px}}@media (max-width:359px){.hb-bar nav{font-size:13px;mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
 </head>
 <body>
 <script>window.__TASTE__ = null;</script>
-<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a href="/trainer/#t-check">30초 진단</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/courses/">강의</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
+<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a class="hb-mid" href="/trainer/">트레이너</a><a class="hb-mid" href="/score/">100점 진단</a><a class="hb-first" href="/courses/">강의</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
 
 <main>
   <p class="state" id="state">곧 열립니다</p>
   <h1>OT 결과 리포트&nbsp;양식</h1>
   <p class="lede">OT에서 본 것을 말로만 하면 집에 가서 잊힙니다. 그 자리에서 채워 건네는 종이 한 장과 채우는 순서를 드립니다.</p>
+
+  <div class="lock-top" id="lockTop" hidden>
+    <a class="btn" href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">릴스에 댓글 남기고 받기</a>
+    <a class="btn line" href="#lock">이미 받았거나 멤버십이면 로그인</a>
+  </div>
 
   <ul class="facts">
     <li><span>열리는 것</span><b>채우는 순서 · 건넬 때 한마디 · 적지 않는 말 · 캘린더 한 줄</b></li>
@@ -212,10 +219,10 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 
   <div class="closed" id="lock" hidden>
     <b>릴스 댓글로 받는 자료입니다</b>
-    <p>인스타그램 @heobotss 릴스에 댓글을 남기시면 DM으로 여는 링크를 보내 드립니다. 그 링크로 들어오시면 바로 받으실 수 있습니다.</p>
-    <a class="btn line" href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">인스타그램에서 릴스 보기</a>
-    <p style="margin-top:18px">멤버십 회원은 로그인하면 댓글 없이 바로 열립니다. <a href="/plan/" style="color:var(--bone)">멤버십 보기</a></p>
+    <p>인스타그램 @heobotss 릴스에 댓글을 남기시면 DM으로 여는 링크를 보내 드립니다. 그 링크로 들어오시면 메일 주소 하나로 바로 받으실 수 있습니다.</p>
+    <p style="margin-top:18px">이미 받으신 분과 멤버십 회원은 아래에서 로그인하면 댓글 없이 바로 열립니다. <a href="/plan/" style="color:var(--bone)">멤버십 보기</a></p>
     <div id="lockAuth"></div>
+    <a class="btn line" href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">인스타그램에서 릴스 보기</a>
   </div>
   <div class="done" id="quick" hidden>
     <b id="quickT">로그인돼 있습니다</b>
@@ -240,7 +247,10 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
 
   <div class="done" id="done" hidden>
     <b>메일을 보냈습니다.</b>
-    <p>메일의 「지금 열기」를 누르면 로그인된 채로 바로 열립니다. 버튼은 1시간 동안 쓸 수 있어요. 안 보이면 스팸함도 확인해 주세요.</p>
+    <p>메일의 「지금 열기」를 누르면 로그인된 채로 바로 열립니다. 안 보이면 스팸함도 확인해 주세요.</p>
+    <p>버튼은 1시간 동안 쓸 수 있어요. 시간이 지나 안 열리면 <a href="#" id="again" style="color:var(--bone);display:inline-block;padding:10px 0;margin:-10px 0">여기서 같은 메일을 다시 넣어 주세요</a>. 새 버튼을 다시 보내 드립니다.</p>
+    <p style="margin-top:18px">메일 오는 동안 — 먼저 해 본 선생님들이 어떤 결과를 받았는지 보세요.</p>
+    <a class="btn line" href="/proof/" style="margin-top:12px">먼저 해 본 선생님들 결과 보기</a>
   </div>
 
   <div class="closed" id="closed" >
@@ -248,7 +258,8 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     <form id="earlyForm" novalidate hidden style="margin-top:14px">
       <label for="earlyEmail" style="display:block;font-size:.9375rem;color:var(--bone-2);margin-bottom:6px">열리는 날 먼저 알려 드릴 메일</label>
       <input type="email" id="earlyEmail" placeholder="you@example.com" autocomplete="email" style="width:100%;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;color:var(--bone);font:inherit;padding:13px 15px;outline:none">
-      <label class="agree" style="margin-top:12px"><input type="checkbox" id="earlyAd"><span>[필수] 열리는 날 알림과 새 무료 자료 소식을 메일로 받는 데 동의합니다<small>받는 정보: 메일 주소 · 메일마다 있는 「수신 거부」로 바로 끊을 수 있습니다</small></span></label>
+      <label class="agree" style="margin-top:12px"><input type="checkbox" id="earlyOk"><span>[필수] 이 자료가 열리는 날 알림 메일을 받는 데 동의합니다<small>받는 정보: 메일 주소 · 쓰는 곳: 이 자료가 열리는 날 알림 한 통</small></span></label>
+      <label class="agree"><input type="checkbox" id="earlyAd"><span>[선택] 새 자료·강의 소식도 메일로 받겠습니다<small>광고성 정보 수신 동의 · 안 해도 알림 신청은 됩니다 · 메일마다 있는 「수신 거부」로 바로 끊을 수 있습니다</small></span></label>
       <button class="btn wide" type="submit" id="earlyGo" style="margin-top:14px">열리는 날 먼저 알려 주세요</button>
       <p class="msg" id="earlyMsg" role="alert"></p>
     </form>
@@ -358,6 +369,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     $("#state").textContent = p === "open" ? (O.always_open ? "언제든 받을 수 있음" : "지금 신청 받는 중") : p === "early" ? "곧 열립니다" : "신청 기간 끝";
     $("#form").hidden = p !== "open" || LOCKED;
     $("#lock").hidden = !(p === "open" && LOCKED);
+    $("#lockTop").hidden = !(p === "open" && LOCKED);
     if (p === "open" && LOCKED) $("#state").textContent = "릴스 댓글로 받는 자료";
     $("#closed").hidden = p === "open";
     if (p === "early") { $("#earlyForm").hidden = false; $("#closedT").textContent = O.undecided ? "영상 업로드와 함께 공개됩니다." : O.opens_txt + "에 열립니다."; $("#closedP").textContent = O.undecided ? "지금 메일을 남겨 두시면 공개되는 날 먼저 알려 드립니다." : "지금 메일을 남겨 두시면 여는 날 아침에 먼저 보내 드립니다."; $("#paid").hidden = true; }
@@ -369,11 +381,11 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     if (O.kind !== "doc" || phase() !== "open" || !window.HB) return;
     var 세션 = await window.HB.session();
     if (!세션) {
-      if (LOCKED) window.HB.mountAuth($("#lockAuth"), function () { location.reload(); }, { lead: "멤버십 회원은 로그인하면 바로 열립니다." });
+      if (LOCKED) window.HB.mountAuth($("#lockAuth"), function () { location.reload(); }, { lead: "이미 받으셨거나 멤버십 회원이면 로그인하면 바로 열립니다." });
       return;
     }
     var 받음 = await window.HB.sb.from("free_doc_access").select("offer_id").eq("offer_id", O.id).maybeSingle();
-    $("#form").hidden = true; $("#lock").hidden = true; $("#quick").hidden = false;
+    $("#form").hidden = true; $("#lock").hidden = true; $("#lockTop").hidden = true; $("#quick").hidden = false;
     $("#quickP").textContent = 세션.user.email + " 계정" + (받음.data ? "으로 이미 받으신 자료입니다." : "으로 바로 받습니다. 메일은 오지 않습니다.");
     if (받음.data) { $("#quickT").textContent = "이미 받으셨습니다"; $("#quickGo").textContent = "자료 열기"; }
     $("#quickOther").onclick = function (e) { e.preventDefault(); $("#quick").hidden = true; $("#form").hidden = LOCKED; $("#lock").hidden = !LOCKED; };
@@ -393,15 +405,16 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
   })();
 
   $("#mkt").addEventListener("change", function () { $("#night").disabled = !this.checked; if (!this.checked) $("#night").checked = false; });
+  $("#again").addEventListener("click", function (e) { e.preventDefault(); $("#done").hidden = true; $("#form").hidden = false; $("#email").focus(); });
 
   /* 10-14 — 열리기 전 방문을 버리지 않는다: 메일만 받아 두고 여는 날 먼저 보낸다 (명단 contacts 에 news 경로로) */
   $("#earlyForm").addEventListener("submit", async function (e) {
     e.preventDefault();
     var email = $("#earlyEmail").value.trim().toLowerCase(), msg = $("#earlyMsg");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "이메일을 확인해 주세요."; return; }
-    if (!$("#earlyAd").checked) { msg.textContent = "알림을 보내려면 수신 동의가 필요합니다."; return; }
+    if (!$("#earlyOk").checked) { msg.textContent = "열리는 날 알림을 받으려면 「열리는 날 알림」 칸에 동의해 주세요."; return; }
     $("#earlyGo").disabled = true;
-    var 짐 = { _email: email, _ad: true, _night: false, _ver: "2026-10-12", _content: "free-" + O.id };
+    var 짐 = { _email: email, _ad: $("#earlyAd").checked, _night: false, _ver: "2026-12-11", _content: "free-" + O.id };
     try { if (window.HBT) { var pk = HBT.pack(); 짐._visitor = pk.visitor; if (pk.utm) { 짐._source = pk.utm.source; 짐._medium = pk.utm.medium; 짐._campaign = pk.utm.campaign; 짐._content = pk.utm.content || 짐._content; } } } catch (e2) {}
     try {
       var r = await window.HB.sb.rpc("news_signup", 짐);
@@ -428,7 +441,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.message || "잠시 문제가 생겼습니다. 다시 시도해 주세요.");
       if (window.HBT) HBT.event("claim", "free:" + O.id);
-      $("#form").hidden = true; $("#done").hidden = false;
+      $("#form").hidden = true; $("#done").hidden = false; $("#send").disabled = false; $("#send").textContent = "무료로 열기";
     } catch (err) {
       msg.textContent = err.message;
       $("#send").disabled = false; $("#send").textContent = "무료로 열기";

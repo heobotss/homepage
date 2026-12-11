@@ -95,6 +95,20 @@
   var EMPTY = { source: null, medium: null, campaign: null, content: null };
   if (!ss("hb-landed") || hasNow) { ss("hb-landed", "1"); send("land", pageName(), hasNow ? now : EMPTY); }
 
+  /* 12-11 전수 점검 117 — 사람인지 가르는 표시. 화면을 처음 누르거나·만지거나·휠을 굴리거나·키를 누르면 화면마다 탭당 한 번 view 「act:화면」 을 남긴다.
+     유튜브는 설명란 링크가 바뀔 때마다 화면을 열어 보고 아무것도 안 하고 닫는다(매일 04:32, land 만 남음). 표에서 「act 가 있는 착지」만 세면 빠진다.
+     스크롤은 쓰지 않는다 — #주소로 들어오면 브라우저가 저절로 스크롤해서 로봇도 찍힌다. land 는 그대로 둔다(예전 숫자와 비교용) */
+  (function () {
+    var 키 = "hb-act-" + pageName(), 종류 = ["pointerdown", "touchstart", "wheel", "keydown"];
+    if (ss(키)) return;
+    function 표시() {
+      if (ss(키)) return; ss(키, "1");
+      종류.forEach(function (t) { removeEventListener(t, 표시, true); });
+      send("view", ("act:" + pageName()).slice(0, 60), kept());
+    }
+    종류.forEach(function (t) { addEventListener(t, 표시, { capture: true, passive: true }); });
+  })();
+
   /* 10-14 — 수익 갈래가 결과만 남고 새는 단계가 안 보이던 것(진단 A14).
      결제 페이지로 가는 링크는 buy, 해시 화면 열람은 view 로 남긴다. 개인정보 없음 */
   document.addEventListener("click", function (e) {
