@@ -239,11 +239,14 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     if (!s || !s.user || !s.user.email) { m.textContent = "로그인이 풀렸습니다. 새로고침 후 다시 해 주세요."; return; }
     document.getElementById("igGo").disabled = true;
     try {
-      var r = await sb.from("contacts").upsert({ email: s.user.email.toLowerCase(), instagram: id }, { onConflict: "email" });
+      /* 12-17 upsert 는 처음 들어온 길(first_via)이 비어 서버가 늘 거절했다 — 있는 줄은 고치고, 없을 때만 새로 만든다 */
+      var 메일 = s.user.email.toLowerCase();
+      var r = await sb.from("contacts").update({ instagram: id }).eq("email", 메일).select("email");
+      if (!r.error && !(r.data && r.data.length)) r = await sb.from("contacts").insert({ email: 메일, instagram: id, first_via: "join" });
       if (r.error) throw r.error;
       if (window.HBT) HBT.event("lead", "join-ig");
       m.className = "msg ok"; m.textContent = "@" + id + " 로 저장했습니다. 이제 스토리에 @heobotss 를 멘션해 주세요.";
-    } catch (err) { m.textContent = window.HB.kr(err) || "저장하지 못했습니다. 잠시 뒤 다시 해 주세요."; }
+    } catch (err) { m.textContent = /contacts_instagram_uniq/.test(String(err && err.message)) ? "이미 다른 계정이 쓰고 있는 인스타 아이디입니다." : window.HB.kr(err) || "저장하지 못했습니다. 잠시 뒤 다시 해 주세요."; }
     document.getElementById("igGo").disabled = false;
   });
 })();

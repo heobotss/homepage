@@ -283,8 +283,12 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
     };
     var y = parseInt($("#year").value, 10);
     줄.birth_year = (y >= 1930 && y <= new Date().getFullYear() - 13) ? y : null;
-    if (!있던줄) 줄.first_via = "profile";   /* 처음 들어온 길은 한 번만 적는다 — 카카오로 온 기록을 지우지 않게 */
-    var r = await sb.from("contacts").upsert(줄, { onConflict: "email" }).select().maybeSingle();
+    /* 12-17 upsert 는 처음 들어온 길(first_via)이 비어 서버가 늘 거절했다 — 있는 줄은 고치고, 없을 때만 새로 만든다 */
+    var r = await sb.from("contacts").update(줄).eq("email", 내메일).select("email");
+    if (!r.error && !(r.data && r.data.length)) {
+      줄.first_via = "profile";   /* 처음 들어온 길은 한 번만 적는다 — 카카오로 온 기록을 지우지 않게 */
+      r = await sb.from("contacts").insert(줄);
+    }
     $("#save").disabled = false;
     if (r.error) {
       var t = String(r.error.message || "");
