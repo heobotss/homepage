@@ -105,17 +105,41 @@
 
   /* 로그인·가입이 끝나면 연락처 창고에 한 줄이 있는지 보고, 없으면 만든다.
      가입 화면을 거치지 않고 강의실·결제 화면에서 바로 시작한 분도 명단에 남게 하기 위한 것. */
+  /* 12-17 광고 번호 — 광고 도착 화면(/courses/marketing/)이 이 상자로 가입을 받는데 어느 링크로 왔는지가 안 남던 것.
+     ① 새 연락처 줄에 방문자·링크 값을 같이 적는다 ② 방금 만든 계정이면 join 기록을 한 번 남긴다(개인정보 없음).
+     가입 직후 화면이 새로고침되면 연락처 저장이 끊길 수 있어, 새 계정은 다시 열린 화면(INITIAL_SESSION)에서도 한 번 더 본다 */
+  function 링크값() { try { return window.HBT ? window.HBT.pack() : null; } catch (e) { return null; } }
+  function 준비되면(할일) {                       /* t.js 는 defer 라 이 파일보다 늦게 온다 — 3초까지만 기다린다. t.js 없는 화면은 그대로 진행 */
+    var 번 = 0; (function 보기() { if (window.HBT || ++번 > 30) return 할일(); setTimeout(보기, 100); })();
+  }
+  function 가입기록(u, 길) {
+    if (/^\/join\//.test(location.pathname)) return;   /* 가입 화면은 스스로 join 을 남긴다 — 두 번 세지 않는다 */
+    try {
+      if (!window.HBT || localStorage.getItem("hb-joined") === u.id) return;
+      localStorage.setItem("hb-joined", u.id);
+      window.HBT.event("join", "join:" + 길);
+    } catch (e) {}
+  }
+  var 처리중 = false;
   sb.auth.onAuthStateChange(function (ev, s) {
-    if (ev !== "SIGNED_IN" || !s || !s.user || !s.user.email) return;
+    if (!s || !s.user || !s.user.email) return;
+    var 새계정 = Math.abs(Date.now() - new Date(s.user.created_at).getTime()) < 6e5;
+    if (ev !== "SIGNED_IN" && !(ev === "INITIAL_SESSION" && 새계정)) return;
+    if (처리중) return; 처리중 = true;
     var 메일 = s.user.email.toLowerCase();
     var 길 = (s.user.app_metadata && s.user.app_metadata.provider) || "email";
-    setTimeout(async function () {
+    if (새계정 && window.HBT) 가입기록(s.user, 길);        /* 새로고침 전에 먼저 나가게 바로 보낸다 */
+    setTimeout(function () { 준비되면(async function () {
       try {
+        if (새계정) 가입기록(s.user, 길);
         var r = await sb.from("contacts").select("email").eq("email", 메일).maybeSingle();
-        if (r.data) return;                       /* 이미 있으면 손대지 않는다 */
-        await sb.from("contacts").insert({ email: 메일, first_via: 길, join_via: 길 });
-      } catch (e) {}
-    }, 0);
+        if (r.data || r.error) return;            /* 이미 있으면 손대지 않는다 */
+        var 줄 = { email: 메일, first_via: 길, join_via: 길 }, p = 링크값();
+        if (p) { 줄.visitor = p.visitor || null;
+          if (p.utm) { 줄.utm_source = p.utm.source; 줄.utm_medium = p.utm.medium; 줄.utm_campaign = p.utm.campaign; 줄.utm_content = p.utm.content; } }
+        await sb.from("contacts").insert(줄);
+      } catch (e) {} finally { 처리중 = false; }
+    }); }, 0);
   });
 
   /* 메일의 재설정 링크로 들어오면 새 비밀번호를 받는다 */
