@@ -132,7 +132,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var ses = await HB.session();
   if (!ses) {
-    /* 12-18 광고 맛보기 — 메타 광고로 온 사람(utm_source=meta_ads, 30일 안)은 가입 전에도 1편 앞 1분 57초(p0_preview.mp4, 「진짜 문제는 이 다음이에요」까지)를 본다.
+    /* 12-18 광고 맛보기 — 메타 광고로 온 사람(utm_source=meta_ads, 30일 안)은 가입 전에도 1편 앞 2분 2초(p0_preview.mp4, 12-18 「전부 하나예요」에서 끊음 — 세 가지가 하나라는 답을 궁금하게 남긴다. 옛 끝: 「진짜 문제는 이 다음이에요」)를 본다.
        나머지 방문자는 예전처럼 가입 칸만. 시험은 ?pv=1. 기록: preview 「p0pv:start」「p0pv:end」, 버튼 누름은 start 「auth:kakao」「auth:email」 */
     var 광고 = false;
     try { var q0 = new URLSearchParams(location.search);
@@ -144,7 +144,7 @@
     if (광고) {
       box.classList.add("pv");
       try { var g0 = document.querySelector(".gain"); if (g0) g0.textContent = "무료 · 1편 앞부분은 가입 없이 바로"; } catch (e) {}
-      box.innerHTML = '<div class="p0player"><video id="p0pv" src="p0_preview.mp4" poster="p0_01.jpg" controls playsinline controlslist="nodownload" disablepictureinpicture preload="metadata"></video>'
+      box.innerHTML = '<div class="p0player"><video id="p0pv" src="p0_preview.mp4?v=1218" poster="p0_01.jpg" controls playsinline controlslist="nodownload" disablepictureinpicture preload="metadata"></video>'
         + '<div class="pvend" id="pvend" hidden><p>여기서부터가 진짜입니다</p><button type="button" class="btn" id="pvgo">무료 가입하고 이어 보기</button></div></div>'
         + '<p class="p0msg">파트0 1편 앞부분 2분 · 가입 없이 바로 재생됩니다</p>'
         + '<div class="p0auth" id="p0auth"></div>';
