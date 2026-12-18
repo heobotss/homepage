@@ -46,6 +46,12 @@
 .p0auth #aKk{border-radius:999px!important}
 .p0auth input[type=email],.p0auth input[type=password],.p0auth input[type=text]{background:#0B1322;border-color:#2B3A55}
 @media (max-width:520px){#p0:has(.p0auth){padding:24px 20px}}
+#p0.pv{max-width:none}
+#p0.pv .p0auth{max-width:460px;margin:var(--s3) auto 0}
+.pvend{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(7,13,25,.82);text-align:center;padding:16px}
+.pvend[hidden]{display:none}
+.pvend p{margin:0;font-weight:700;font-size:1.125rem}
+.pvend .btn{width:auto;padding:13px 22px;border:0;border-radius:999px;background:#5B8FFA;color:#070D19;font-weight:700;font:inherit;font-weight:700;cursor:pointer}
 .p0next{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:var(--s3)}
 .p0card{padding:var(--s3);border-radius:20px;display:flex;flex-direction:column;gap:10px}
 .p0card h3{margin:0;font-size:1.125rem}
@@ -126,16 +132,37 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var ses = await HB.session();
   if (!ses) {
-    box.innerHTML = '<div class="p0auth" id="p0auth"></div>';
+    /* 12-18 광고 맛보기 — 메타 광고로 온 사람(utm_source=meta_ads, 30일 안)은 가입 전에도 1편 앞 1분 57초(p0_preview.mp4, 「진짜 문제는 이 다음이에요」까지)를 본다.
+       나머지 방문자는 예전처럼 가입 칸만. 시험은 ?pv=1. 기록: preview 「p0pv:start」「p0pv:end」, 버튼 누름은 start 「auth:kakao」「auth:email」 */
+    var 광고 = false;
+    try { var q0 = new URLSearchParams(location.search);
+      광고 = q0.get("utm_source") === "meta_ads" || q0.get("pv") === "1";
+      if (!광고) { var u0 = JSON.parse(localStorage.getItem("hb-utm") || "null");
+        광고 = !!(u0 && u0.u && u0.u.source === "meta_ads" && Date.now() - u0.at < 30 * 864e5); }
+    } catch (e) {}
+    var 기록 = function (ev, pg) { try { if (window.HBT) HBT.event(ev, pg); } catch (e) {} };
+    if (광고) {
+      box.classList.add("pv");
+      try { var g0 = document.querySelector(".gain"); if (g0) g0.textContent = "무료 · 1편 앞부분은 가입 없이 바로"; } catch (e) {}
+      box.innerHTML = '<div class="p0player"><video id="p0pv" src="p0_preview.mp4" poster="p0_01.jpg" controls playsinline controlslist="nodownload" disablepictureinpicture preload="metadata"></video>'
+        + '<div class="pvend" id="pvend" hidden><p>여기서부터가 진짜입니다</p><button type="button" class="btn" id="pvgo">무료 가입하고 이어 보기</button></div></div>'
+        + '<p class="p0msg">파트0 1편 앞부분 2분 · 가입 없이 바로 재생됩니다</p>'
+        + '<div class="p0auth" id="p0auth"></div>';
+      var pv = document.getElementById("p0pv"), 처음 = true;
+      pv.addEventListener("play", function () { if (처음) { 처음 = false; 기록("preview", "p0pv:start"); } });
+      pv.addEventListener("ended", function () { 기록("preview", "p0pv:end"); document.getElementById("pvend").hidden = false; });
+      document.getElementById("pvgo").onclick = function () { document.getElementById("p0auth").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    } else box.innerHTML = '<div class="p0auth" id="p0auth"></div>';
     HB.mountAuth(document.getElementById("p0auth"), function () { location.reload(); },
-      { lead: "무료로 가입하면 파트0 두 편을 바로 봅니다. 이미 가입했다면 로그인만 하세요." });
-    try { var aT = document.getElementById("aT"); if (aT) aT.textContent = "무료로 2편 보기";
+      { lead: 광고 ? "무료로 가입하면 1편 나머지와 2편을 바로 이어 봅니다. 이미 가입했다면 로그인만 하세요." : "무료로 가입하면 파트0 두 편을 바로 봅니다. 이미 가입했다면 로그인만 하세요." });
+    try { var kk = document.getElementById("aKk"); if (kk) kk.addEventListener("click", function () { 기록("start", "auth:kakao"); }); } catch (e) {}
+    try { var aT = document.getElementById("aT"); if (aT) aT.textContent = 광고 ? "이어서 보기 · 무료 가입" : "무료로 2편 보기";
       var pa = document.getElementById("p0auth"), st = pa && pa.querySelector("#aName");
       if (st) { var w = document.createElement("div"); w.id = "p0more"; w.hidden = true; var ks = [], n = st; while (n) { ks.push(n); n = n.nextElementSibling; }
         st.parentNode.insertBefore(w, st); ks.forEach(function (x) { w.appendChild(x); });
         var tb = document.createElement("button"); tb.type = "button"; tb.id = "p0tog"; tb.textContent = "이메일로 하기";
         tb.style.cssText = "display:block;margin:4px 0 0;padding:10px 0;background:none;border:0;color:inherit;font:inherit;font-size:.9375rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer";
-        tb.onclick = function () { w.hidden = false; tb.remove(); }; w.parentNode.insertBefore(tb, w); }
+        tb.onclick = function () { w.hidden = false; tb.remove(); 기록("start", "auth:email"); }; w.parentNode.insertBefore(tb, w); }
     } catch (e) {}
     return;
   }
