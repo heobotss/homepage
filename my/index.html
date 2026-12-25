@@ -522,6 +522,8 @@ a.m-s:hover{filter:brightness(1.12)}
       if (문의.length) 숫자.push('<a class="m-st" href="/me/tools/#inflow"><p class="m-lab">이번 달 신규 문의</p><p class="v num">' + 이달문의 + '<small>건</small></p><p class="s">유입경로 추적기에 적힌 것</p></a>');
       if (등장 && 등장.result && typeof 등장.result["전체비율"] === "number") 숫자.push('<a class="m-st" href="/me/tools/#ai"><p class="m-lab">센터가 답에 나온 비율</p><p class="v num">' + 등장.result["전체비율"] + '<small>%</small></p><p class="s">' + esc(등장.result["잰날"] || 날(등장.done_at)) + "에 쟀어요</p></a>");
       if (재진단) 숫자.push('<a class="m-st" href="/me/tools/#rediag"><p class="m-lab">센터 플레이스 월별 진단</p><p class="v" style="font-size:19px;margin-top:12px">' + esc(재진단.title || 재진단.period) + '</p><p class="s">카드 ' + ((재진단.payload && 재진단.payload["장수"]) || "") + "장 · 열어 보기</p></a>");
+      /* 12-25 센터 멤버십 선물 — 상담 기준표 */
+      판.push('<div class="m-cn"><p class="m-lab">센터 멤버십 선물</p><h4>우리 센터 상담 기준표 (6쪽)</h4><p class="t">「비싸요」를 들었을 때 FC와 트레이너가 같은 말을 하도록 정하는 표입니다. 센터 이름과 규정을 고쳐서 인쇄해 쓰세요.</p><a class="m-b" href="/my/card/">열어서 고치기</a></div>');
       센터판 = '<h2 class="m-h2">우리 센터' + (프로필 && 프로필.place_name ? " · " + esc(프로필.place_name) : "") + "</h2>" +
         (할일.length ? '<section class="m-todo"><p class="m-lab">이번 주에 볼 것</p><ul>' + 할일.slice(0, 5).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></section>" : "") +
         (숫자.length ? '<section class="m-stats">' + 숫자.join("") + "</section>" : "") +
