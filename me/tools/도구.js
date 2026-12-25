@@ -1,11 +1,10 @@
 /* 내 프로그램 화면 (2026-11-03)
-   접근은 서버 함수 tool_tier 하나만 믿는다. 화면을 속여도 서버 정책이 막는다. */
+   접근은 서버 함수 tool_tiers 하나만 믿는다(12-25 멤버십·센터를 따로 돌려준다). 화면을 속여도 서버 정책이 막는다. */
 (function () {
   "use strict";
   var HB = window.HB, sb = HB.sb, esc = HB.esc;
   var 앱 = document.getElementById("app");
-  var 층순서 = { none: 0, member: 1, center: 2 };
-  var 층 = "none", 나 = null;
+  var 층 = { member: false, center: false }, 나 = null;
 
   var 도구 = [
     // 11-16 공개 화면(/plan/·/tools/)과 같은 칸 수로 — 무료 4 · 멤버십 4 · 센터 9 (11-20 키워드 상권 진단 더함). 무료 셋은 각자 화면으로 간다
@@ -32,7 +31,7 @@
 
   function 쓸수있나(d) {
     if (d.층 === "free") return !!나;
-    return 층순서[층] >= 층순서[d.층];
+    return !!층[d.층];
   }
   function 그리기(h) { 앱.innerHTML = h; window.scrollTo(0, 0); }
   function 머리(이름, 말) {
@@ -52,7 +51,7 @@
       });
       h += "</div>";
       // 센터 등록은 프로그램이 아니라 처음 한 번 하는 설정 — 칸 수(9개)에 넣지 않고 한 줄로
-      if (t[0] === "center" && 층순서[층] >= 층순서.center) h += '<p class="note">처음이면 <a href="#center">센터 등록</a>부터 한 번 하세요 — 플레이스 번호와 키워드만 넣으면 됩니다.</p>';
+      if (t[0] === "center" && 층.center) h += '<p class="note">처음이면 <a href="#center">센터 등록</a>부터 한 번 하세요 — 플레이스 번호와 키워드만 넣으면 됩니다.</p>';
     });
     그리기(h);
   }
@@ -308,36 +307,98 @@
   function 유입화면() {
     그리기(머리("유입경로 추적기", "문의 한 건을 10초에 적으면 어느 채널이 회원을 데려오는지 나옵니다.") +
       '<form id="f" class="card"><label for="d">문의 날짜</label><input id="d" type="date"><label for="c">어디서 알고 왔나</label><select id="c">' + 채널.map(function (x) { return "<option>" + x + "</option>"; }).join("") +
-      '</select><label for="i">관심 (선택)</label><input id="i" placeholder="PT, 필라테스"><label for="o">결과</label><select id="o"><option>진행</option><option>등록</option><option>미등록</option></select><label for="t">담당 (선택)</label><input id="t"><label for="m">메모 (선택)</label><small class="why">회원 이름과 연락처는 적지 말아 주세요.</small><input id="m" maxlength="200"><button class="go">기록하기</button><p id="s" class="msg"></p></form><div id="r"></div>');
+      '</select><label for="i">관심 (선택)</label><input id="i" placeholder="PT, 필라테스"><label for="o">결과</label><select id="o"><option value="진행">진행 중</option><option>등록</option><option>미등록</option></select><label for="t">담당 (선택)</label><input id="t"><label for="m">메모 (선택)</label><small class="why">회원 이름과 연락처는 적지 말아 주세요.</small><input id="m" maxlength="200"><button class="go" id="go">기록하기</button> <button type="button" class="sub" id="그만" hidden>고치기 그만두기</button><p id="s" class="msg"></p></form><div id="r"></div>');
     document.getElementById("d").value = new Date(Date.now() + 324e5).toISOString().slice(0, 10);
+    var 고칠번호 = null, 보일수 = 20;   /* 12-25 적은 문의를 나중에 고치고 지울 수 있게. 저장 값은 '진행' 그대로, 보이는 글자만 「진행 중」 */
+    function 오늘() { return new Date(Date.now() + 324e5).toISOString().slice(0, 10); }
+    function 결과말(o) { return o === "진행" ? "진행 중" : o; }
+    function 알림(글, 됨) { var s = document.getElementById("s"); if (s) { s.textContent = 글; s.className = "msg" + (됨 ? " ok" : ""); } }
+    function 폼비우기() {   /* 날짜만 남기고 나머지는 처음 값으로 — 앞 문의의 채널·결과·담당이 다음 문의에 그대로 들어가던 것 */
+      ["i", "t", "m"].forEach(function (k) { document.getElementById(k).value = ""; });
+      document.getElementById("c").selectedIndex = 0; document.getElementById("o").selectedIndex = 0;
+      if (고칠번호) document.getElementById("d").value = 오늘();   /* 옛 문의를 고친 뒤엔 그 날짜가 다음 새 문의에 남지 않게 */
+      고칠번호 = null; document.getElementById("go").textContent = "기록하기"; document.getElementById("그만").hidden = true;
+    }
+    function 고치기(x) {
+      고칠번호 = x.id;
+      [["d", "asked_on"], ["c", "channel"], ["i", "interest"], ["o", "outcome"], ["t", "trainer"], ["m", "memo"]].forEach(function (k) { document.getElementById(k[0]).value = x[k[1]] || ""; });
+      document.getElementById("go").textContent = "고친 내용 저장"; document.getElementById("그만").hidden = false;
+      알림("적은 문의를 고치는 중입니다. 다 고치면 「고친 내용 저장」을 눌러 주세요.", true);
+      var 폼 = document.getElementById("f"); 폼.style.scrollMarginTop = "84px"; 폼.scrollIntoView({ block: "start" }); document.getElementById("c").focus({ preventScroll: true });
+    }
+    /* 바뀐 줄이 돌아와야 된 것이다 — 다른 창에서 이미 지운 줄은 오류 없이 0줄로 온다 */
+    function 바꿈(일, 못함) {
+      return 일.select("id").then(function (x) {
+        if (x.error) { 알림(HB.kr(x.error) || 못함, false); return false; }
+        if (!(x.data || []).length) { 알림("이미 지워진 문의입니다. 목록을 새로 불러왔습니다.", false); return false; }
+        return true;
+      }, function () { 알림(못함, false); return false; });
+    }
+    function 적은문의(줄) {
+      if (!줄.length) return "";
+      return '<div class="card" id="적은문의"><h2>적은 문의 ' + 줄.length + '건</h2><p class="note" style="margin-top:0">잘못 적었으면 언제든 고치거나 지울 수 있습니다.</p><ul style="list-style:none;margin:0;padding:0">' +
+        줄.slice(0, 보일수).map(function (x) {
+          var 덧 = [x.interest, x.trainer ? "담당 " + x.trainer : "", x.memo].filter(Boolean).map(esc).join(" · ");
+          return '<li data-줄="' + x.id + '" style="border-bottom:1px solid var(--line);padding:14px 0"><b>' + esc(x.asked_on) + " · " + esc(x.channel) + " · " + esc(결과말(x.outcome)) + "</b>" +
+            (덧 ? '<small class="why" style="margin:4px 0 0;overflow-wrap:anywhere">' + 덧 + "</small>" : "") + '<div class="칸" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px">' + 단추둘(x.id) + "</div></li>";
+        }).join("") + "</ul>" + (줄.length > 보일수 ? '<button type="button" class="sub" id="더">더 보기 (' + (줄.length - 보일수) + "건 남음)</button>" : "") + "</div>";
+    }
+    function 단추(글, 속성) { return '<button type="button" class="sub" style="margin:0;min-height:44px" ' + 속성 + ">" + 글 + "</button>"; }
+    function 단추둘(id) { return 단추("고치기", 'data-고침="' + id + '"') + 단추("지우기", 'data-지움="' + id + '"'); }
+    function 목록달기(칸, 줄) {
+      var 더 = document.getElementById("더"); if (더) 더.onclick = function () { 보일수 += 50; 표그리기(); };
+      칸.querySelectorAll("[data-줄]").forEach(function (li) {
+        var x = 줄.filter(function (y) { return String(y.id) === li.getAttribute("data-줄"); })[0], 자리 = li.querySelector(".칸");
+        function 달기() {
+          자리.querySelector("[data-고침]").onclick = function () { 고치기(x); };
+          자리.querySelector("[data-지움]").onclick = function () {   /* 한 번 더 묻는다 */
+            자리.innerHTML = '<span style="flex-basis:100%">이 문의를 지울까요? 되돌릴 수 없습니다.</span>' + 단추("지우기", 'data-정말="1"') + 단추("그대로 두기", 'data-아니="1"');
+            자리.querySelector("[data-아니]").onclick = function () { 자리.innerHTML = 단추둘(x.id); 달기(); };
+            자리.querySelector("[data-아니]").focus();
+            자리.querySelector("[data-정말]").onclick = function () {
+              this.disabled = true;
+              바꿈(sb.from("center_inflow").delete().eq("id", x.id), "지우지 못했습니다. 잠시 뒤 다시 해 주세요.").then(function (됨) {
+                if (고칠번호 === x.id) 폼비우기();
+                if (됨) 알림("문의 한 건을 지웠습니다.", true);
+                표그리기();
+              });
+            };
+          };
+        }
+        달기();
+      });
+    }
     function 표그리기() {
-      sb.from("center_inflow").select("id,asked_on,channel,interest,outcome,trainer,memo").order("asked_on", { ascending: false }).limit(2000).then(function (r) {
+      sb.from("center_inflow").select("id,asked_on,channel,interest,outcome,trainer,memo").order("asked_on", { ascending: false }).order("id", { ascending: false }).limit(2000).then(function (r) {
         var 줄 = r.data || [], 칸 = document.getElementById("r");
         if (!칸) return;
+        if (r.error) { 칸.innerHTML = '<p class="msg">적은 문의를 불러오지 못했습니다. 새로고침해 주세요.</p>'; return; }
         var 진행 = 줄.filter(function (x) { return x.outcome === "진행"; }).slice(0, 40);
-        칸.innerHTML = 유입요약(줄) + (진행.length ? '<div class="card"><h2>아직 「진행」인 문의 ' + 진행.length + '건</h2><p class="note">등록 여부가 정해지면 눌러서 바꿔 주세요. 어느 채널이 등록까지 가는지가 여기서 나옵니다.</p><div class="scroll"><table><tr><th>날짜</th><th>채널</th><th>담당</th><th>결과 바꾸기</th></tr>' +
-          진행.map(function (x) { return "<tr><td>" + esc(x.asked_on) + "</td><td>" + esc(x.channel) + (x.memo ? '<br><small class="why" style="display:block;margin:4px 0 0;word-break:keep-all">' + esc(x.memo) + "</small>" : "") + "</td><td>" + esc(x.trainer || "") + '</td><td><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0 6px 0 0" data-io="' + x.id + '|등록">등록</button><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0;background:none;color:inherit;box-shadow:inset 0 0 0 1px #33435E" data-io="' + x.id + '|미등록">미등록</button></td></tr>'; }).join("") + "</table></div></div>" : "");
+        칸.innerHTML = 유입요약(줄) + (진행.length ? '<div class="card"><h2>아직 「진행 중」인 문의 ' + 진행.length + '건</h2><p class="note">등록 여부가 정해지면 눌러서 바꿔 주세요. 어느 채널이 등록까지 가는지가 여기서 나옵니다.</p><div class="scroll"><table><tr><th>날짜</th><th>채널</th><th>담당</th><th>결과 바꾸기</th></tr>' +
+          진행.map(function (x) { return "<tr><td>" + esc(x.asked_on) + "</td><td>" + esc(x.channel) + (x.memo ? '<br><small class="why" style="display:block;margin:4px 0 0;word-break:keep-all">' + esc(x.memo) + "</small>" : "") + "</td><td>" + esc(x.trainer || "") + '</td><td><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0 6px 0 0" data-io="' + x.id + '|등록">등록</button><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0;background:none;color:inherit;box-shadow:inset 0 0 0 1px #33435E" data-io="' + x.id + '|미등록">미등록</button></td></tr>'; }).join("") + "</table></div></div>" : "") + 적은문의(줄);
+        목록달기(칸, 줄);
         칸.querySelectorAll("[data-io]").forEach(function (b) {
           b.onclick = function () {
             var p = b.getAttribute("data-io").split("|"); b.disabled = true;
-            sb.from("center_inflow").update({ outcome: p[1] }).eq("id", Number(p[0])).then(function () { 표그리기(); });
+            바꿈(sb.from("center_inflow").update({ outcome: p[1] }).eq("id", Number(p[0])), "바꾸지 못했습니다. 잠시 뒤 다시 해 주세요.").then(function (됨) {
+              if (됨) { 알림("「" + p[1] + "」으로 바꿨습니다. 잘못 눌렀으면 아래 「적은 문의」에서 고칠 수 있습니다.", true); if (고칠번호 === Number(p[0])) document.getElementById("o").value = p[1]; }
+              표그리기();
+            });
           };
         });
       });
     }
     document.getElementById("f").onsubmit = function (e) {
       e.preventDefault();
-      sb.from("center_inflow").insert({ asked_on: 값("d"), channel: 값("c"), interest: 값("i") || null, outcome: 값("o"), trainer: 값("t") || null, memo: 값("m") || null }).then(function (x) {
-        var s = document.getElementById("s");
-        s.textContent = x.error ? (HB.kr(x.error) || "저장하지 못했습니다.") : "기록했습니다."; s.className = "msg" + (x.error ? "" : " ok");
-        if (!x.error) {
-          /* 12-25 기록한 뒤 날짜만 남기고 나머지는 처음 값으로 — 앞 문의의 채널·결과·담당이 다음 문의에 그대로 들어가던 것 */
-          ["i", "t", "m"].forEach(function (k) { document.getElementById(k).value = ""; });
-          document.getElementById("c").selectedIndex = 0; document.getElementById("o").selectedIndex = 0;
-          표그리기();
-        }
+      var 낸것 = { asked_on: 값("d"), channel: 값("c"), interest: 값("i") || null, outcome: 값("o"), trainer: 값("t") || null, memo: 값("m") || null };
+      var 단 = document.getElementById("go"), 고침 = 고칠번호, 표 = sb.from("center_inflow"); 단.disabled = true;
+      바꿈(고침 ? 표.update(낸것).eq("id", 고침) : 표.insert(낸것), "저장하지 못했습니다. 잠시 뒤 다시 해 주세요.").then(function (됨) {
+        단.disabled = false;
+        if (됨) { 폼비우기(); 알림(고침 ? "고쳤습니다." : "기록했습니다.", true); }
+        if (됨 || 고침) 표그리기();
       });
     };
+    document.getElementById("그만").onclick = function () { 폼비우기(); 알림("", true); };
     표그리기();
   }
   function 유입요약(줄) {
@@ -517,12 +578,12 @@
 
   function 레벨화면() {
     그리기(머리("센터 블로그 레벨표", "선생님들 블로그 레벨과 글이 멈춘 사람을 한 표로 봅니다.") +
-      '<div class="card"><p>센터 등록에 넣은 선생님 블로그로 잽니다.</p><button class="go" id="go">지금 표 받기</button></div><div id="r"></div>');
+      '<div class="card"><p>센터 등록에 넣은 선생님 블로그로 잽니다. 순위판에 따로 등록하지 않아도 됩니다.</p><button class="go" id="go">지금 표 받기</button></div><div id="r"></div>');
     function 그림(d) {
       if (!d.표.length) return '<div class="card"><p>센터 등록에 선생님 블로그를 넣어 주세요.</p></div>';
       return '<div class="card"><div class="scroll"><table><tr><th>선생님</th><th>레벨</th><th>마지막 글</th><th>상태</th></tr>' + d.표.map(function (x) {
-        return "<tr><td>" + esc(x.이름) + "</td><td>" + (x.레벨 == null ? "측정 중" : "LV" + x.레벨) + "</td><td>" + (x.마지막글경과일 == null ? "-" : x.마지막글경과일 + "일 전") + "</td><td>" + esc(x.상태) + "</td></tr>";
-      }).join("") + '</table></div><p class="note">레벨은 순위판에 등록한 선생님부터 나옵니다. 우리 기준이며 네이버 공식 지표가 아닙니다.</p></div>';
+        return "<tr><td>" + esc(x.이름) + "</td><td>" + (x.레벨 != null ? "LV" + x.레벨 : x.확인 === false ? "우리 센터 지도가 든 글이 없어요" : x.확인 === null ? "확인 못 함" : "측정 중") + "</td><td>" + (x.마지막글경과일 == null ? "-" : x.마지막글경과일 + "일 전") + "</td><td>" + esc(x.상태) + "</td></tr>";
+      }).join("") + '</table></div><p class="note">최근 글 3편 중 하나라도 우리 센터 지도가 들어 있으면 레벨이 나옵니다. 처음 넣은 블로그는 월요일에 재고, 그때까지 「측정 중」으로 보입니다. 처음 레벨은 최근 2주 글로만 재서 실제보다 낮을 수 있습니다. 우리 기준이며 네이버 공식 지표가 아닙니다.</p></div>';
     }
     document.getElementById("go").onclick = function () { 일넣기("levels", {}, "r", 그림); };
     지난결과("levels", "r", 그림);
@@ -545,8 +606,8 @@
       HB.mountAuth(document.getElementById("authBox"), function () { location.reload(); }, {});
       return;
     }
-    return sb.rpc("tool_tier").then(function (r) {
-      층 = r.error ? "none" : (r.data || "none");
+    return sb.rpc("tool_tiers").then(function (r) {
+      층 = (!r.error && r.data) || { member: false, center: false };
       window.addEventListener("hashchange", 길찾기);
       길찾기();
     });

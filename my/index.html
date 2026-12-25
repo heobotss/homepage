@@ -385,8 +385,8 @@ a.m-s:hover{filter:brightness(1.12)}
     var 받 = await Promise.all([
       안전(sb.rpc("vod_my_access")),
       안전(sb.from("pay_entitlements").select("product_id,expires_at,created_at,revoked,offer_id")),
-      안전(sb.from("pay_subscriptions").select("product_id,status,amount,period,next_charge_at").order("id", { ascending: false })),
-      안전(sb.rpc("tool_tier")),
+      안전(sb.from("pay_subscriptions").select("product_id,status,amount,period,next_charge_at,with_member").order("id", { ascending: false })),
+      안전(sb.rpc("tool_tiers")),
       안전(sb.rpc("my_4t_upgrade")),
       안전(sb.from("vod_videos").select("id,product_id,title,sort").in("product_id", ["vod-4t-coach", "vod-4t-sales", "vod-4t-member", "vod-mkt-blog", "vod-mkt-review", "vod-mkt-insta"]).order("sort")),
       안전(sb.from("free_offers").select("id,title,kind,locked,product_id,opens_at")),
@@ -399,14 +399,15 @@ a.m-s:hover{filter:brightness(1.12)}
       안전(sb.rpc("gate_my_state"))
     ]);
     var 열람 = 받[0] || [], 권리 = (받[1] || []).filter(function (e) { return !e.revoked && new Date(e.expires_at) > new Date(); }),
-      구독 = 받[2] || [], 층 = 받[3] || "none", 업 = 받[4] || { ok: false }, 영상 = 받[5] || [], 자료 = 받[6] || [],
+      구독 = 받[2] || [], 층 = 받[3] || {}, 업 = 받[4] || { ok: false }, 영상 = 받[5] || [], 자료 = 받[6] || [],
       받은자료 = {}, 일 = 받[8] || [], 신청 = 받[9] || [], 상품 = {}, 이름 = (받[11] && 받[11].name) || "";
     (받[7] || []).forEach(function (r) { 받은자료[r.offer_id] = 1; });
     var 본 = {}; (받[12] || []).forEach(function (r) { 본[r.video_id] = 1; });   /* 재생을 시작한 강의 — 환불 계산에 쓰는 기록을 읽기만 한다 */
     (받[10] || []).forEach(function (p) { 상품[p.id] = p; });
-    var 회원 = 층 === "member" || 층 === "center";
-    var 산구독 = 구독.filter(function (s) { return s.status === "active" || s.status === "retry" || new Date(s.next_charge_at) > new Date(); })[0];
-    var 구독중 = !!산구독, 관리자 = 회원 && !구독중;
+    var 회원 = !!층.member;   /* 12-25 센터 멤버십만 쓰는 분은 멤버십 회원이 아니다 */
+    var 산것들 = 구독.filter(function (s) { return s.status === "active" || s.status === "retry" || new Date(s.next_charge_at) > new Date(); });
+    var 산구독 = 산것들.filter(function (s) { return s.with_member; })[0];   /* 강의를 품은 구독만 */
+    var 구독중 = !!산구독, 센터만 = !구독중 && 산것들.length > 0, 관리자 = 회원 && !산것들.length;
     var 가진상품 = {}; 권리.forEach(function (e) { 가진상품[e.product_id] = e; });
     /* 12-08 멤버십 회원 — 멤버십으로 열린 강의와 산 강의를 가르고, 다음 차례(스토리 후기로 열림)를 보여 준다 */
     var 차례 = { vod: [], exam: [] };
@@ -462,7 +463,7 @@ a.m-s:hover{filter:brightness(1.12)}
       else 칸[3].push({ k: "멤버십", n: p.n, s: "l", 판: p });
     });
     var 센터판 = "";
-    if (층 === "center") {
+    if (층.center) {
       var 센 = await Promise.all([
         안전(sb.from("center_profiles").select("place_name,region,keywords,trainers").maybeSingle()),
         안전(sb.from("center_reports").select("kind,period,title,payload,created_at").order("id", { ascending: false }).limit(12)),
@@ -548,6 +549,9 @@ a.m-s:hover{filter:brightness(1.12)}
       왼 = '<div class="m-pn"><p class="m-lab">' + (다멤 ? "멤버십으로 열린 강의" : "내 강의") + '</p><h3>' + esc(첫) + (산것.length > 1 ? " 외 " + (산것.length - 1) + "개" : "") + "</h3>" + 진도줄(멤버십것(산것[0]) ? "구독하는 동안 봅니다." : 긴날(산것[0].expires_at) + "까지 봅니다.") + "</div>";
     } else if (구독중) {
       왼 = '<div class="m-pn"><p class="m-lab">구독 중</p><h3>열린 강의와 프로그램이 있어요</h3>' + 진도줄("강의는 강의실에서, 프로그램은 내 프로그램에서 엽니다.") + "</div>";
+    }
+    else if (센터만) {
+      왼 = '<div class="m-pn"><p class="m-lab">센터 멤버십 구독 중</p><h3>센터 프로그램이 열려 있어요</h3><p class="t">플레이스 순위와 재등록을 여기서 봅니다.</p><a class="m-b" href="/me/tools/">내 프로그램 열기</a></div>';
     }
     /* 지금 받으면 좋은 것 — 무료만 권한다. 가장 덜 채운 영역의 무료 자료 하나 */
     var 권할 = null, 최소 = 1e9;

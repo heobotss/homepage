@@ -240,7 +240,7 @@ async function boot(){
   }
   document.getElementById("lead").textContent = "구매한 강의를 12개월 동안 볼 수 있습니다.";
   try {
-    var m1 = await sb.from("pay_subscriptions").select("status,next_charge_at").order("id", { ascending:false });
+    var m1 = await sb.from("pay_subscriptions").select("status,next_charge_at").eq("with_member", true).order("id", { ascending:false });
     var live = (m1.data||[]).filter(function(x){ return x.status==="active" || x.status==="retry" || new Date(x.next_charge_at) > new Date(); })[0];
     state.member = !!live; state.subNext = live ? live.next_charge_at : null;
     if (state.member) {
