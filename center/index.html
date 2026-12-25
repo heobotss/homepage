@@ -271,6 +271,21 @@
     <div class="card glass rv">
       <p class="lab">② 센터 운영&amp;마케팅 세미나 · 8기 모집 끝</p>
       <h3>9기 대기 신청을 <span class="nw">받습니다</span></h3>
+      <style>
+/* 순위 기록 영상: 칸 끝까지 채우고 위아래만 녹인다. 영상 속 글자 왼쪽 줄 = 칸 제목 왼쪽 줄 */
+.rk{--p:var(--s4);position:relative;width:100%;aspect-ratio:936/1080}
+.rk video{--m:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 2.2%,rgba(0,0,0,.52) 4.9%,rgba(0,0,0,.86) 7.6%,#000 10.3%,#000 80%,rgba(0,0,0,.88) 84%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.12) 96%,transparent 100%);position:absolute;z-index:-1;left:calc(var(--p)*-1);top:-5.556%;width:calc(100% + var(--p)*2);height:124.074%;max-width:none;object-fit:cover;display:block;-webkit-mask-image:var(--m);mask-image:var(--m)}
+.rk.on{aspect-ratio:auto}.rk.on video{position:static;z-index:auto;width:100%;height:auto;border-radius:16px;-webkit-mask-image:none;mask-image:none}
+@media (max-width:720px){.rk{--p:var(--s3)}}
+</style>
+      <p class="small">세미나를 여는 저희 센터의 실제 기록</p>
+      <div class="rk"><video id="rankline" src="/center/rank1225c.mp4" poster="/center/rank1225c.jpg" muted loop playsinline preload="metadata" aria-label="네이버 원주PT 검색에서 저희 센터 순위가 8월 25일부터 12월 25일까지 기준선 10위 아래로 내려간 날이 0일이었다는 기록 영상"></video></div>
+      <p class="small"><b>기록 122일 가운데 10위 아래로 내려간 날 0일</b><br>광고를 뺀 순위 · 기준선은 상권마다 다릅니다</p>
+<script>(function(){var v=document.getElementById('rankline'),on=false;if(!v)return;function manual(){v.controls=true;v.parentNode.classList.add('on')}
+function go(){var p=v.play();if(p)p.catch(function(r){if(r&&r.name==='NotAllowedError')manual()})}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){manual();return}
+new IntersectionObserver(function(e){e.forEach(function(x){on=x.isIntersecting;on?go():v.pause()})},{threshold:.35}).observe(v);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&on)go()})})();</script>
       <p><span class="nw">인스타그램 ·</span> <span class="nw">블로그 ·</span> <span class="nw">플레이스 ·</span> <span class="nw">체험단 ·</span> <span class="nw">재등록을 다룹니다.</span> <span class="nw">대표님·관리자 누구나.</span></p>
       <a class="btn btn-sub" href="/news/?tier=세미나9기">9기 대기 신청하기 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <p class="small">일정이 잡히면 메일로 먼저 알립니다</p>
