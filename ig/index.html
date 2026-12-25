@@ -45,6 +45,7 @@ h1 em{font-style:normal;color:var(--blue)}
 h2.sec{font-size:.8125rem;color:var(--warm);font-weight:400;letter-spacing:.04em;margin:34px 0 12px}
 .card{display:block;margin:10px 0;padding:18px 20px;background:var(--ink-2);border:1px solid var(--line);border-radius:14px}
 .card:hover{border-color:var(--line-2)}
+.card.r0{margin-top:22px;border-color:rgba(91,143,250,.55)}
 .card .said{color:var(--bone-2);font-size:.9375rem;line-height:1.6}
 .card .said:before{content:"「"}
 .card .said:after{content:"」"}
@@ -135,7 +136,16 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,small,figcaption,blockquote,summary{text-wrap
   </div>
 
   <h1>수업은 자신 있는데<br><em>어디부터 손대야 할지</em> 모르겠나요</h1>
-  <p class="lede">아래 중에 지금 내가 하는 말을 고르시면 됩니다. 전부 무료고, 카드 등록도 없습니다.</p>
+  <p class="lede">아래 중에 지금 내가 하는 말을 고르시면 됩니다. 진단과 자료는 무료고, 카드 등록도 없습니다.</p>
+
+  <!-- 12-25 릴스 0기 1차 신청 칸 — 2026-12-26 0시 ~ 2027-01-08 23:59(한국 시각)에만 보인다. 그 밖에는 저절로 숨는다 -->
+  <a class="card r0" id="r0" href="/reels0/" hidden>
+    <span class="said">릴스는 올리는데 문의가 없어요</span>
+    <b>릴스 마케팅 0기 1차 · 신청 중</b>
+    <p>4주 동안 릴스 3편을 올리고, 만든 영상마다 직접 피드백을 받습니다. 2027년 1월 11일 시작 · 39,000원 · 신청은 1월 8일(금)까지.</p>
+    <span class="go">0기 안내 보기 →</span>
+  </a>
+  <script>(function(){var R0_OPEN=Date.parse("2026-12-26T00:00:00+09:00"),R0_CLOSE=Date.parse("2027-01-09T00:00:00+09:00"),R0_NOW=Date.now();if(R0_NOW>=R0_OPEN&&R0_NOW<R0_CLOSE)document.getElementById("r0").hidden=false;document.getElementById("r0").addEventListener("click",function(){try{if(window.HBT)HBT.event("view","r0card:ig")}catch(e){}});})();</script>
 
   <div class="proof">
     <img src="../img/result-01.webp" alt="회원이 보내 주신 결과 캡처" loading="lazy">

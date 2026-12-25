@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>릴스 마케팅 0기 1차 신청 — 허봇스</title>
+<meta name="description" content="허봇스 릴스 마케팅 0기 1차 만들기 편 신청. 2027년 1월 11일 시작 · 39,000원.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="canonical" href="https://heobotss.com/reels0/apply/">
+<style>
+/* 릴스 0기 1차 신청 폼(/reels0/apply/) — 12-12. 안내 화면(/reels0/)과 같은 색 */
+@font-face{font-family:'Pretend';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/pretendard-400.woff2') format('woff2')}
+@font-face{font-family:'Pretend';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/pretendard-500.woff2') format('woff2')}
+@font-face{font-family:'Pretend';font-style:normal;font-weight:700;font-display:swap;src:url('../../fonts/pretendard-700.woff2') format('woff2')}
+@font-face{font-family:'Pretend';font-style:normal;font-weight:900;font-display:swap;src:url('../../fonts/pretendard-900.woff2') format('woff2')}
+:root{color-scheme:dark;--ink:#070D19;--ink-2:#111A2C;--ink-3:#18243C;--bone:#F2F0EB;--bone-2:#C3CBD8;--warm:#9FABBD;--line:#24324A;--line-2:#2B3A55;--blue:#5B8FFA;--bad:#FF8A75;
+  --sans:"Pretend","Pretendard","Apple SD Gothic Neo",-apple-system,system-ui,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#060B15}
+body{margin:0;min-height:100vh;background:radial-gradient(820px 560px at 12% -8%,rgba(91,143,250,.16),transparent 64%),linear-gradient(180deg,#0A1424 0,#060B15 900px);background-repeat:no-repeat;color:var(--bone);font-family:var(--sans);font-size:17px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--bone);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:600px;margin:0 auto;padding:clamp(40px,8vw,88px) 20px 56px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--warm);text-decoration:none;font-size:15px}
+.back:hover{color:var(--bone)}
+h1{margin:8px 0 0;font-size:clamp(30px,6vw,44px);font-weight:900;line-height:1.2;letter-spacing:-.045em;text-wrap:balance}
+.lede{margin:14px 0 0;color:var(--bone-2)}
+.sum{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--bone)}
+.sum li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.sum span{color:var(--warm);flex:none}
+.sum b{font-weight:700;text-align:right;letter-spacing:-.01em}
+form{margin-top:36px}
+.fld{margin-top:22px}
+.fld>label,.fld>.lab{display:block;font-size:15px;font-weight:700;color:var(--bone);margin-bottom:8px}
+.fld .opt{font-weight:400;color:var(--warm);margin-left:6px}
+.fld input,.fld select,.fld textarea{display:block;width:100%;min-height:54px;background:#0B1322;border:1px solid var(--line-2);border-radius:12px;color:var(--bone);font:inherit;font-size:16px;padding:13px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:104px;resize:vertical;line-height:1.7}
+.fld select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9FABBD 50%),linear-gradient(135deg,#9FABBD 50%,transparent 50%);background-position:calc(100% - 22px) 24px,calc(100% - 16px) 24px;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.fld input::placeholder,.fld textarea::placeholder{color:#7A8698}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(91,143,250,.16)}
+.fld .err{border-color:var(--bad)}
+.fld small{display:block;margin-top:7px;font-size:14px;color:var(--warm);line-height:1.6}
+.rule{margin:36px 0 0;padding:22px 22px;border:1px solid var(--line-2);border-radius:12px;background:var(--ink-2);font-size:15.5px;line-height:1.8;color:var(--bone-2)}
+.rule b{display:block;color:var(--bone);font-size:16px;margin-bottom:6px}
+.rule p{margin:0}
+.rule p+p{margin-top:8px}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--bone);margin-top:22px;line-height:1.6;cursor:pointer;min-height:44px}
+.agree small{display:block;color:var(--warm);font-size:14px;margin-top:4px;line-height:1.7}
+.agree.sub{margin-left:32px;margin-top:10px}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;border:1.5px solid rgba(242,240,235,.45);border-radius:6px;background:transparent;display:inline-grid;place-content:center;cursor:pointer;transition:background-color .15s,border-color .15s}
+input[type=checkbox]::before{content:"";width:11px;height:6px;border-left:2px solid #070D19;border-bottom:2px solid #070D19;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .15s}
+input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}
+input[type=checkbox]:checked::before{transform:translateY(-1px) rotate(-45deg) scale(1)}
+input[type=checkbox]:disabled{opacity:.4;cursor:default}
+.msg{margin:18px 0 0;font-size:15.5px;color:var(--bad);min-height:1.6em}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:8px;border:0;border-radius:999px;padding:16px 28px;background:var(--blue);color:#070D19;font:inherit;font-weight:700;font-size:19px;letter-spacing:-.02em;cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.4);transition:background-color .2s}
+.btn:hover{background:#8FB4FF}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.done{margin-top:36px;padding:32px 26px;border:1px solid rgba(91,143,250,.5);border-radius:16px;background:rgba(91,143,250,.07)}
+.done h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.done p{margin:12px 0 0;color:var(--bone-2)}
+.done .btn{margin-top:24px;background:transparent;color:var(--bone);border:1px solid var(--line-2);box-shadow:none}
+.done .btn:hover{background:var(--ink-3)}
+.legal{max-width:600px;margin:0 auto;padding:28px 20px 56px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.9;color:var(--warm)}
+.legal a{color:var(--bone-2)}
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]),select,textarea{font-size:max(16px,1em)!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="hb-bar-css">.hb-bar{position:sticky;top:0;z-index:50;height:64px;background:rgba(7,13,25,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #24324A;font-family:"P","Pretend",system-ui,-apple-system,"Malgun Gothic",sans-serif}.hb-bar .hb-in{max-width:1312px;height:100%;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.hb-bar a{color:#9FABBD;text-decoration:none}.hb-bar .hb-logo{color:#F2F0EB;font-size:20px;font-weight:800;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}.hb-bar nav{display:flex;align-items:center;gap:16px;font-size:16px}.hb-bar nav a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}.hb-bar nav a:hover{color:#F2F0EB}.hb-bar nav a.hb-me{color:#F2F0EB;border:1px solid rgba(242,240,235,.18);border-radius:999px;padding:0 16px}.hb-bar .hb-keep{display:flex;gap:12px;align-items:center;font-size:14px;color:#9FABBD}.hb-bar .hb-keep:empty{display:none}@media (max-width:1000px){.hb-bar nav{gap:12px;font-size:15px}.hb-bar nav a.hb-wide{display:none}}@media (max-width:720px){.hb-bar .hb-in{padding:0 16px;gap:8px}.hb-bar nav{gap:4px;font-size:14px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-start}.hb-bar nav::-webkit-scrollbar{display:none}.hb-bar nav a{flex:none;min-width:44px;padding:0 8px}.hb-bar nav a.hb-mid{display:none}.hb-bar nav a.hb-first{margin-left:auto}.hb-bar nav a.hb-me{padding:0 12px;margin-left:2px}.hb-bar .hb-logo{flex:none;white-space:nowrap}.hb-bar .hb-keep{display:none}}@media (max-width:400px){.hb-bar nav{gap:2px}.hb-bar nav a{min-width:40px;padding:0 6px}.hb-bar nav a.hb-me{padding:0 10px}}@media (max-width:359px){.hb-bar nav{font-size:13px;mask-image:linear-gradient(90deg,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}}</style>
+</head>
+<body>
+<header class="hb-bar"><div class="hb-in"><a class="hb-logo" href="/">허봇스</a><span class="hb-keep"></span><nav aria-label="주 메뉴"><a class="hb-mid" href="/trainer/">트레이너</a><a class="hb-mid" href="/score/">100점 진단</a><a class="hb-first" href="/courses/">강의</a><a class="hb-wide" href="/tools/">프로그램</a><a href="/proof/">결과·후기</a><a href="/plan/">가격</a><a class="hb-wide" href="/free/">무료 자료</a><a class="hb-me" href="/vod/">로그인</a></nav></div></header><script>try{if(localStorage.getItem("hb-auth")){var hbm=document.querySelector(".hb-bar .hb-me");hbm.textContent="마이 페이지";hbm.href="/my/"}}catch(e){}</script>
+
+<main>
+  <a class="back" href="../">← 0기 안내로 돌아가기</a>
+  <h1>릴스 마케팅 0기 1차 신청</h1>
+  <p class="lede" id="lede">아래를 적어 주시면 신청이 접수됩니다.</p>
+
+  <ul class="sum" id="sum">
+    <li><span>과정</span><b>1차 만들기 편 · 4주</b></li>
+    <li><span>기간</span><b>2027년 1월 11일(월) ~ 2월 7일(일)</b></li>
+    <li><span>값</span><b>39,000원</b></li>
+  </ul>
+
+  <form id="form" novalidate>
+    <div class="fld"><label for="fName">이름</label><input type="text" id="fName" autocomplete="name" maxlength="30" placeholder="홍길동" required></div>
+    <div class="fld"><label for="fPhone">휴대폰 번호</label><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" required><small>피드백을 주고받을 개인톡 연결과 시작 안내에 씁니다</small></div>
+    <div class="fld"><label for="fEmail">이메일</label><input type="email" id="fEmail" autocomplete="email" maxlength="120" placeholder="you@example.com" required><small>강의를 여는 계정 확인에 씁니다</small></div>
+    <div class="fld"><label for="fCenter">센터 이름과 지역</label><input type="text" id="fCenter" autocomplete="organization" maxlength="60" placeholder="○○ PT샵 · 원주" required></div>
+    <div class="fld"><label for="fField">하시는 일</label>
+      <select id="fField" required>
+        <option value="">골라 주세요</option>
+        <option>PT 트레이너</option>
+        <option>필라테스 강사</option>
+        <option>요가 강사</option>
+        <option>센터 대표·관리자</option>
+        <option>그 밖의 피트니스 일</option>
+      </select></div>
+    <div class="fld"><label for="fInsta">릴스를 올릴 인스타그램 아이디</label><input type="text" id="fInsta" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="41" placeholder="@ 없이 아이디만" required><small>본인 계정 기준입니다. 내 계정이 곧 센터 계정이어도 괜찮습니다</small></div>
+    <div class="fld"><label for="fNote">지금 릴스에서 가장 막히는 것<span class="opt">안 적으셔도 됩니다</span></label><textarea id="fNote" maxlength="500" placeholder="예: 올리긴 하는데 문의가 한 번도 안 왔어요"></textarea></div>
+
+    <div class="rule">
+      <b>신청 전에 확인해 주세요</b>
+      <p>시작 전(2027년 1월 10일까지)에는 전액 환불됩니다. 시작 후 VOD 재생이 완료된 후에는 환불되지 않습니다.</p>
+      <p>비브레·히트핏 소속 선생님은 이번 0기 대상이 아닙니다.</p>
+    </div>
+
+    <label class="agree"><input type="checkbox" id="okInfo"><span>[필수] 신청에 필요한 정보를 받는 데 동의합니다
+      <small>받는 정보: 이름, 휴대폰 번호, 이메일, 센터 이름과 지역, 하시는 일, 인스타그램 아이디, 적어 주신 고민<br>쓰는 곳: 0기 신청 확인, 결제·시작 안내, 피드백 연락<br>보관: 0기 과정이 끝난 뒤 3개월까지. 지워 달라고 하시면 바로 지웁니다<br>동의하지 않으실 수 있지만, 그러면 신청을 받을 수 없습니다</small></span></label>
+    <label class="agree"><input type="checkbox" id="okAd"><span>[선택] 새 강의·무료 자료 소식(광고성 정보)도 받겠습니다
+      <small>메일로 받습니다. 메일마다 있는 「수신 거부」로 바로 끊을 수 있습니다</small></span></label>
+    <label class="agree sub"><input type="checkbox" id="okNight" disabled><span>[선택] 밤 9시~아침 8시에도 받겠습니다</span></label>
+
+    <p class="msg" id="msg" role="alert"></p>
+    <button class="btn" id="go" type="submit">신청하기</button>
+  </form>
+
+  <div class="done" id="closed" hidden>
+    <h2 id="closedH">신청이 끝났습니다</h2>
+    <p id="closedP">0기 1차 신청은 1월 8일(금)에 끝났습니다. 다음 모집 소식은 인스타그램 <a href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">@heobotss</a> 에서 알려 드립니다.</p>
+    <a class="btn" href="../">0기 안내 다시 보기</a>
+  </div>
+
+  <div class="done" id="done" hidden tabindex="-1">
+    <h2>신청이 접수됐습니다</h2>
+    <p id="doneP">적어 주신 휴대폰 번호로 입금 계좌와 시작 안내를 드리겠습니다.</p>
+    <p>궁금한 점은 인스타그램 <a href="https://www.instagram.com/heobotss/" target="_blank" rel="noopener">@heobotss</a> 로 편하게 보내 주세요.</p>
+    <a class="btn" href="../">0기 안내 다시 보기</a>
+  </div>
+</main>
+
+<footer class="legal" id="legal"></footer>
+<script src="../../t.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SB_URL = "https://kpubgeejyiupdvbbdxwt.supabase.co";
+  var SB_KEY = "sb_publishable_09UkwFHF2-tqRQexECgFUw_eyrPlCvD";
+  var CONSENT_VER = "2026-12-12";
+  var $ = function (s) { return document.querySelector(s); };
+  fetch("../../policy/legal.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) { if (t) $("#legal").innerHTML = t.replace(/\.\.\/policy\//g, "../../policy/"); }).catch(function () {});
+  /* 12-25 — 신청 기간(2026-12-26 0시 ~ 2027-01-08 23:59, 한국 시각) 밖이면 폼을 숨기고 안내만 보인다.
+     마감은 서버(reels0_apply)도 막는다. 화면은 기기 시계를 따르니 여기는 안내일 뿐이다 */
+  var R0_OPEN=Date.parse("2026-12-26T00:00:00+09:00"),R0_CLOSE=Date.parse("2027-01-09T00:00:00+09:00"),R0_NOW=Date.now();
+  if (R0_NOW < R0_OPEN || R0_NOW >= R0_CLOSE) {
+    $("#form").hidden = true; $("#lede").hidden = true;
+    if (R0_NOW < R0_OPEN) { $("#closedH").textContent = "아직 신청 전입니다"; $("#closedP").textContent = "신청은 12월 26일(토) 0시부터 받습니다."; }
+    $("#closed").hidden = false;
+    return;
+  }
+
+  $("#okAd").addEventListener("change", function () { $("#okNight").disabled = !this.checked; if (!this.checked) $("#okNight").checked = false; });
+  /* 휴대폰 번호는 치는 대로 010-1234-5678 꼴로 */
+  $("#fPhone").addEventListener("input", function () {
+    var d = this.value.replace(/\D/g, "").slice(0, 11);
+    this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + "-" + d.slice(3) : d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+  });
+
+  function bad(el, text) { el.classList.add("err"); $("#msg").textContent = text; try { el.focus(); } catch (e) {} return false; }
+
+  $("#form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = $("#msg"); msg.textContent = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".err"), function (x) { x.classList.remove("err"); });
+    var name = $("#fName").value.trim(), phone = $("#fPhone").value.replace(/\D/g, ""), email = $("#fEmail").value.trim().toLowerCase(),
+        center = $("#fCenter").value.trim(), field = $("#fField").value, insta = $("#fInsta").value.trim().replace(/^@+/, ""), note = $("#fNote").value.trim();
+    if (name.length < 2) return bad($("#fName"), "이름을 적어 주세요.");
+    if (!/^01[016789]\d{7,8}$/.test(phone)) return bad($("#fPhone"), "휴대폰 번호를 확인해 주세요.");
+    if (!/^[^\s@<>"'()]+@[^\s@<>"'()]+\.[^\s@<>"'()]{2,}$/.test(email)) return bad($("#fEmail"), "이메일을 확인해 주세요.");
+    if (center.length < 2) return bad($("#fCenter"), "센터 이름과 지역을 적어 주세요.");
+    if (!field) return bad($("#fField"), "하시는 일을 골라 주세요.");
+    if (!/^[A-Za-z0-9._]{2,40}$/.test(insta)) return bad($("#fInsta"), "인스타그램 아이디를 확인해 주세요. (@ 없이 아이디만)");
+    if (!$("#okInfo").checked) { msg.textContent = "신청에 필요한 정보 동의가 필요합니다."; try { $("#okInfo").focus(); } catch (e2) {} return; }
+
+    var go = $("#go"); go.disabled = true; go.textContent = "접수하는 중…";
+    var 짐 = { _name: name, _phone: phone, _email: email, _center: center, _field: field, _insta: insta.toLowerCase(), _note: note || null,
+               _ad: $("#okAd").checked, _night: $("#okNight").checked, _ver: CONSENT_VER };
+    try { if (window.HBT) { var p = HBT.pack(); 짐._visitor = p.visitor; if (p.utm) { 짐._source = p.utm.source; 짐._medium = p.utm.medium; 짐._campaign = p.utm.campaign; 짐._content = p.utm.content; } } } catch (e3) {}
+    try {
+      var r = await fetch(SB_URL + "/rest/v1/rpc/reels0_apply", { method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + SB_KEY }, body: JSON.stringify(짐) });
+      if (!r.ok) { var d = {}; try { d = await r.json(); } catch (e4) {}
+        /* 서버가 손님에게 보여 줄 말로 올린 것(P0001)만 그대로 보인다. 그 밖의 오류 원문은 화면에 내지 않는다 */
+        throw new Error(d && d.code === "P0001" && d.message ? d.message : "접수하지 못했습니다. 잠시 뒤 다시 해 주세요. 계속 안 되면 인스타그램 @heobotss 로 알려 주세요."); }
+      try { window.HBT && HBT.event("apply", "reels0"); } catch (e5) {}
+      $("#form").hidden = true; $("#sum").hidden = true; $("#lede").hidden = true; document.querySelector(".back").hidden = true;
+      $("#done").hidden = false; try { $("#done").focus(); window.scrollTo(0, 0); } catch (e6) {}
+    } catch (err) {
+      msg.textContent = /Failed to fetch|NetworkError|Load failed/i.test(err && err.message || "") ? "인터넷 연결이 잠깐 끊겼습니다. 다시 눌러 주세요." : err.message;
+      go.disabled = false; go.textContent = "신청하기";
+    }
+  });
+})();
+</script>
+</body>
+</html>
