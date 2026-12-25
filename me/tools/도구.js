@@ -20,7 +20,7 @@
     { id: "center", 이름: "센터 등록", 말: "플레이스 번호와 키워드를 한 번만 넣습니다", 층: "center", 설정: true, 그림: 등록화면 },
     { id: "rediag", 이름: "센터 플레이스 월별 진단", 말: "지난달과 무엇이 달라졌는지 카드로 봅니다", 층: "center", 그림: 재진단화면 },
     { id: "place", 이름: "센터 플레이스 추적기", 말: "검색 키워드 순위와 경쟁 센터 변화를 매주 봅니다", 층: "center", 그림: 추적화면 },
-    { id: "vanish", 이름: "리뷰 사라짐 감시", 말: "우리·경쟁 센터 리뷰가 줄면 어떤 리뷰가 빠졌는지 짚어 줍니다", 층: "center", 그림: 사라짐화면 },   /* 12-03 */
+    { id: "vanish", 이름: "리뷰 사라짐 감시", 말: "우리·경쟁 센터 리뷰가 줄면 빠진 리뷰를 찾아봅니다", 층: "center", 그림: 사라짐화면 },   /* 12-03 */
     { id: "rereg", 이름: "재등록 · VIP 추적", 말: "파일 두 개로 재등록률과 지금 연락할 회원이 나옵니다", 층: "center", 주소: "rereg/" },
     { id: "board", 이름: "회원 리포트 · 팀 현황판", 말: "선생님별 재등록·회원 현황을 한 장으로 나눠 봅니다", 층: "center", 주소: "rereg/" },
     { id: "inflow", 이름: "유입경로 추적기", 말: "문의가 어느 채널에서 왔는지 쌓고 분기로 봅니다", 층: "center", 그림: 유입화면 },
@@ -143,9 +143,16 @@
     function 그림(d) {
       return '<div class="card"><p><a href="' + esc(d.주소) + '" target="_blank" rel="noopener">내 순위판 열기</a></p><p class="note">주소는 나만 아는 긴 주소입니다. 매주 월요일에 갱신됩니다.</p></div>';
     }
-    document.getElementById("f").onsubmit = function (e) { e.preventDefault(); 일넣기("rank_register", { name: 값("name"), blog: 값("blog"), keywords: 값("kws") }, "r", 그림); };
+    document.getElementById("f").onsubmit = function (e) {
+      e.preventDefault();
+      var n = 키워드수(값("kws"));   /* 12-25 — 10개가 넘으면 서버가 말없이 앞의 10개만 잡던 것을 먼저 알린다 */
+      if (n > 10) { document.getElementById("r").innerHTML = '<p class="msg">키워드가 ' + n + "개입니다. 10개까지 잴 수 있어요. 10개로 줄여서 다시 눌러 주세요.</p>"; return; }
+      일넣기("rank_register", { name: 값("name"), blog: 값("blog"), keywords: 값("kws") }, "r", 그림);
+    };
     지난결과("rank_register", "r", 그림);
   }
+
+  function 키워드수(v) { return String(v || "").split(/[,\n]/).map(function (x) { return x.trim(); }).filter(Boolean).length; }
 
   function 내센터() { return sb.from("center_profiles").select("*").maybeSingle(); }
 
@@ -183,6 +190,12 @@
     document.getElementById("f").onsubmit = function (e) {
       e.preventDefault();
       var 칸 = document.getElementById("r");
+      /* 12-25 — 경쟁 센터 칸의 짧은 주소(naver.me)는 번호가 없어 말없이 빠지던 것을 안내한다 */
+      if (/naver\.me\//i.test(값("comps"))) {
+        칸.innerHTML = '<p class="msg">경쟁 센터 칸의 짧은 주소(naver.me)에는 플레이스 번호가 들어 있지 않아 읽지 못합니다. 그 주소를 인터넷 주소창에 붙여 열고, 열린 화면의 주소(…/place/숫자)나 그 숫자를 넣어 주세요.</p>';
+        return;
+      }
+      if (키워드수(값("kws")) > 10) { 칸.innerHTML = '<p class="msg">검색 키워드가 ' + 키워드수(값("kws")) + "개입니다. 10개까지 잴 수 있어요. 10개로 줄여 주세요.</p>"; return; }
       if (/naver\.me\//i.test(값("pid"))) {
         진단번호(값("pid")).then(function (x) {
           if (x) { document.getElementById("pid").value = x.pid; 저장(); }
@@ -246,7 +259,7 @@
 
   /* 12-03 리뷰 사라짐 감시 — PC 일꾼(리뷰사라짐감시)이 매일 08:20·13:10 뒤 center_reports(review_watch, latest)를 덮어쓴다. 읽기만 한다 */
   function 사라짐화면() {
-    그리기(머리("리뷰 사라짐 감시", "우리 센터와 경쟁 센터의 플레이스 리뷰를 매일 찍어 두고, 개수가 줄면 어떤 리뷰가 빠졌는지 짚어 줍니다.") + '<div id="r"><div class="hb-sk"><i></i><i></i><i></i></div></div>');
+    그리기(머리("리뷰 사라짐 감시", "우리 센터와 경쟁 센터의 플레이스 리뷰를 매일 찍어 두고, 개수가 줄면 어떤 리뷰가 빠졌는지 찾아봅니다.") + '<div id="r"><div class="hb-sk"><i></i><i></i><i></i></div></div>');
     var 칸 = document.getElementById("r");
     var 수 = function (n) { return n == null ? "-" : Number(n).toLocaleString("ko-KR"); };
     sb.from("center_reports").select("payload,created_at").eq("kind", "review_watch").eq("period", "latest").maybeSingle().then(function (r) {
@@ -265,6 +278,8 @@
           '<div><span>블로그 리뷰</span><b>' + 수(c.블로그.네이버) + 차(첫.블로그, 끝.블로그) + '</b><span>찍어 둔 것 ' + 수(c.블로그.모음) + '편</span></div>' +
           '<div><span>블로그 덮은 비율</span><b>' + (덮 == null ? "-" : 덮 + "%") + '</b><span class="rw-bar"><s style="width:' + Math.min(100, 덮 || 0) + '%"></s></span><span>' + (c.블로그.옛글모으는중 ? "옛 글을 나눠 모으는 중" : "네이버가 보여 주는 만큼") + "</span></div></div>";
         var L = c.사라진 || [];
+        /* 12-25 — 줄었는데 어떤 리뷰인지 못 찾은 것이 있으면 「사라진 리뷰가 없습니다」로만 보이지 않게 한 줄 */
+        (c.못찾음 || []).forEach(function (x) { h += '<p class="note">' + esc(x.날짜 || "") + " " + esc(x.종류) + " 리뷰가 줄었는데, 그중 " + x.개수 + "개는 어떤 리뷰가 빠졌는지 이번에 찾지 못했습니다.</p>"; });
         if (!L.length) h += '<p class="rw-none">' + (c.상태 === "감시 중" ? "아직 사라진 리뷰가 없습니다." : "감시가 켜지면 여기에 쌓입니다.") + "</p>";
         else {
           h += '<h3>사라진 리뷰 ' + L.length + "건</h3><ul class=\"rw-list\">" + L.map(function (x) {
@@ -296,12 +311,12 @@
       '</select><label for="i">관심 (선택)</label><input id="i" placeholder="PT, 필라테스"><label for="o">결과</label><select id="o"><option>진행</option><option>등록</option><option>미등록</option></select><label for="t">담당 (선택)</label><input id="t"><label for="m">메모 (선택)</label><small class="why">회원 이름과 연락처는 적지 말아 주세요.</small><input id="m" maxlength="200"><button class="go">기록하기</button><p id="s" class="msg"></p></form><div id="r"></div>');
     document.getElementById("d").value = new Date(Date.now() + 324e5).toISOString().slice(0, 10);
     function 표그리기() {
-      sb.from("center_inflow").select("id,asked_on,channel,interest,outcome,trainer").order("asked_on", { ascending: false }).limit(2000).then(function (r) {
+      sb.from("center_inflow").select("id,asked_on,channel,interest,outcome,trainer,memo").order("asked_on", { ascending: false }).limit(2000).then(function (r) {
         var 줄 = r.data || [], 칸 = document.getElementById("r");
         if (!칸) return;
         var 진행 = 줄.filter(function (x) { return x.outcome === "진행"; }).slice(0, 40);
         칸.innerHTML = 유입요약(줄) + (진행.length ? '<div class="card"><h2>아직 「진행」인 문의 ' + 진행.length + '건</h2><p class="note">등록 여부가 정해지면 눌러서 바꿔 주세요. 어느 채널이 등록까지 가는지가 여기서 나옵니다.</p><div class="scroll"><table><tr><th>날짜</th><th>채널</th><th>담당</th><th>결과 바꾸기</th></tr>' +
-          진행.map(function (x) { return "<tr><td>" + esc(x.asked_on) + "</td><td>" + esc(x.channel) + "</td><td>" + esc(x.trainer || "") + '</td><td><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0 6px 0 0" data-io="' + x.id + '|등록">등록</button><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0;background:none;color:inherit;box-shadow:inset 0 0 0 1px #33435E" data-io="' + x.id + '|미등록">미등록</button></td></tr>'; }).join("") + "</table></div></div>" : "");
+          진행.map(function (x) { return "<tr><td>" + esc(x.asked_on) + "</td><td>" + esc(x.channel) + (x.memo ? '<br><small class="why" style="display:block;margin:4px 0 0;word-break:keep-all">' + esc(x.memo) + "</small>" : "") + "</td><td>" + esc(x.trainer || "") + '</td><td><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0 6px 0 0" data-io="' + x.id + '|등록">등록</button><button type="button" class="go" style="width:auto;padding:8px 14px;margin:0;background:none;color:inherit;box-shadow:inset 0 0 0 1px #33435E" data-io="' + x.id + '|미등록">미등록</button></td></tr>'; }).join("") + "</table></div></div>" : "");
         칸.querySelectorAll("[data-io]").forEach(function (b) {
           b.onclick = function () {
             var p = b.getAttribute("data-io").split("|"); b.disabled = true;
@@ -315,7 +330,12 @@
       sb.from("center_inflow").insert({ asked_on: 값("d"), channel: 값("c"), interest: 값("i") || null, outcome: 값("o"), trainer: 값("t") || null, memo: 값("m") || null }).then(function (x) {
         var s = document.getElementById("s");
         s.textContent = x.error ? (HB.kr(x.error) || "저장하지 못했습니다.") : "기록했습니다."; s.className = "msg" + (x.error ? "" : " ok");
-        if (!x.error) { document.getElementById("i").value = ""; document.getElementById("m").value = ""; 표그리기(); }
+        if (!x.error) {
+          /* 12-25 기록한 뒤 날짜만 남기고 나머지는 처음 값으로 — 앞 문의의 채널·결과·담당이 다음 문의에 그대로 들어가던 것 */
+          ["i", "t", "m"].forEach(function (k) { document.getElementById(k).value = ""; });
+          document.getElementById("c").selectedIndex = 0; document.getElementById("o").selectedIndex = 0;
+          표그리기();
+        }
       });
     };
     표그리기();
@@ -442,16 +462,57 @@
     내센터().then(function (r) { if (r.data) { document.getElementById("reg").value = r.data.region; document.getElementById("our").value = r.data.place_name; } });
   }
 
+  /* 12-25 — 등장률을 올리려고 우리 센터(원주 비브레)가 한 일. 효과가 보인 일이 생기면 이 목록과 고친날만 바꾼다.
+     퍼센트는 적지 않는다(시간이 지나면 달라진다). 「하면 오른다」는 약속으로 쓰지 않는다. 재료: AI등장률\_개입.json · _실험대장.md */
+  var AI한일 = {
+    고친날: "2026-12-25",
+    목록: [
+      ["구글 비즈니스 프로필을 끝까지 채웠습니다", "업종, 정확한 주소, 수업 종류와 가격, 영업시간, 사진까지 넣고 인증을 받았습니다."],
+      ["당근 비즈프로필을 열고 꾸준히 고쳤습니다", "가격을 총액과 회당으로 나눠 적고, 소개글에 위치·주차·체험 안내를 넣었습니다. 모집 글도 올렸습니다."],
+      ["센터 홈페이지를 열었습니다", "첫 화면에 「다이어트」「PT가 처음인 분」「체형교정」「직장인 저녁 PT」처럼 사람들이 실제로 묻는 말을 넣었습니다."],
+      ["운동 시설을 모아 보여 주는 사이트에 센터를 올렸습니다", "클래스업·다짐 같은 곳에 센터 정보를 올리고, 소개글에 자주 묻는 질문과 답을 넣었습니다."],
+      ["ChatGPT 비즈니스 프로필을 등록했습니다", "웹사이트와 전화로 인증했습니다."],
+      ["홈페이지에서 다른 곳을 이어 두었습니다", "센터가 올라 있는 다른 사이트 주소를 홈페이지에 함께 적어, 같은 센터라는 것이 보이게 했습니다."],
+      ["구글 리뷰를 꾸준히 받습니다", "선생님마다 한 달에 한 개씩 받기로 정했습니다."]
+    ]
+  };
+  function AI한일그림() {
+    return '<div class="card"><h3>등장률을 올리려고 우리 센터가 한 일</h3>' +
+      '<p class="note">허봇스가 운영하는 센터 한 곳이 9월부터 한 일입니다. 같은 기간에 여러 가지를 함께 해서 어느 일이 얼마나 도왔는지는 가를 수 없습니다. 따라 하면 오른다는 약속이 아니라, 해 볼 만한 목록입니다.</p><ol>' +
+      AI한일.목록.map(function (x) { return "<li><b>" + esc(x[0]) + "</b><br>" + esc(x[1]) + "</li>"; }).join("") +
+      '</ol><p class="note">이 목록은 효과가 보인 일이 생길 때마다 고칩니다. 고친 날 ' + esc(AI한일.고친날) + "</p></div>";
+  }
   function AI화면() {
     그리기(머리("AI 등장률", "「우리 지역 PT 추천해 줘」라고 물었을 때 우리 센터가 답에 나오는 비율입니다. 분기에 한 번 잽니다.") +
-      '<div class="card"><p>등록한 센터와 지역으로 잽니다.</p><button class="go" id="go">이번 분기 재기</button></div><div id="r"></div>');
+      '<div class="card"><p>등록한 센터와 지역으로 잽니다.</p><button class="go" id="go">이번 분기 재기</button></div><div id="r"></div>' + AI한일그림());
+    var 앞 = null;   /* 지난번 결과 — 이번 결과와 견줄 때 쓴다 */
+    function 견주기(d) {
+      if (!앞 || 앞.잰날 === d.잰날 || 앞.전체비율 == null || d.전체비율 == null) return "";
+      var 차 = d.전체비율 - 앞.전체비율;
+      var 말 = 차 > 0 ? 차 + "포인트 늘었습니다" : (차 < 0 ? (-차) + "포인트 줄었습니다" : "같습니다");
+      var 엔진앞 = {}; (앞.엔진별 || []).forEach(function (x) { 엔진앞[x.엔진] = x.비율; });
+      return '<h3>지난번과 견주기</h3><p>지난번 ' + esc(앞.잰날) + " " + 앞.전체비율 + "% → 이번 " + d.전체비율 + "%, " + 말 + '</p><div class="scroll"><table><tr><th>엔진</th><th>지난번</th><th>이번</th></tr>' +
+        d.엔진별.map(function (x) { return "<tr><td>" + esc(x.엔진) + "</td><td>" + (엔진앞[x.엔진] == null ? "-" : 엔진앞[x.엔진] + "%") + "</td><td>" + x.비율 + "%</td></tr>"; }).join("") +
+        '</table></div><p class="note">한 번 잴 때마다 답이 조금씩 달라서, 몇 포인트 차이는 우연일 수 있습니다. 두세 번 연달아 같은 쪽으로 움직이는지 보세요.</p>';
+    }
     function 그림(d) {
       return '<div class="card"><h2>' + esc(d.지역) + " · " + esc(d.잰날) + '</h2><p class="answer">' + (d.전체비율 == null ? "-" : d.전체비율 + "%") + "</p><p>" + d.전체질문 + "번 물어 " + d.전체등장 + '번 나왔습니다.</p><div class="scroll"><table><tr><th>엔진</th><th>질문</th><th>등장</th><th>비율</th></tr>' +
         d.엔진별.map(function (x) { return "<tr><td>" + esc(x.엔진) + "</td><td>" + x.질문 + "</td><td>" + x.등장 + "</td><td>" + x.비율 + "%</td></tr>"; }).join("") + "</table></div>" +
+        견주기(d) +
         (d.자주나온출처.length ? "<h3>AI가 자주 근거로 든 사이트</h3><p>" + d.자주나온출처.map(function (x) { return esc(x.사이트); }).join(" · ") + "</p>" : "") + '<p class="note">' + esc(d.말) + "</p></div>";
     }
     document.getElementById("go").onclick = function () { this.disabled = true; 일넣기("ai", {}, "r", 그림); };
-    지난결과("ai", "r", 그림);
+    /* 지난 결과 두 개를 받아, 가장 최근 것을 보여 주고 그 앞 것과 견준다. 새로 재면 가장 최근 것이 「지난번」이 된다 */
+    sb.from("tool_jobs").select("result,created_at").eq("tool", "ai").eq("status", "done")
+      .order("created_at", { ascending: false }).limit(2).then(function (r) {
+        var 칸 = document.getElementById("r"), 줄 = (r && r.data) || [];
+        if (!칸) return;
+        if (!칸.innerHTML && 줄[0]) {
+          앞 = 줄[1] ? 줄[1].result : null;
+          칸.innerHTML = '<p class="note">지난 결과 ' + esc(줄[0].created_at.slice(0, 10)) + "</p>" + 그림(줄[0].result);
+        }
+        앞 = 줄[0] ? 줄[0].result : null;
+      });
   }
 
   function 레벨화면() {

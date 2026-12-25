@@ -534,8 +534,10 @@
                사이클: a.사이클 + x.사이클, vip: a.vip + x.vip, n: a.n + x.n };
     }, { 분모: 0, 성사: 0, 매출: 0, 사이클: 0, vip: 0, n: 0 });
     var 소진평 = '', 수업합 = 0, 인원합 = 0;
+    // 12-25 — 진행중 인원은 레슨 파일이 없어도 센다(예전엔 레슨 파일이 있을 때만 세서 팀 평균 줄이 0으로 나왔다)
+    현역.forEach(function (t) { 인원합 += (진행중수[t] || 0); });
     if (소진) {
-      현역.forEach(function (t) { 수업합 += (소진.수업[t] || 0); 인원합 += (진행중수[t] || 0); });
+      현역.forEach(function (t) { 수업합 += (소진.수업[t] || 0); });
       if (인원합) 소진평 = 수업합 / 인원합;
     }
     var 유치들 = 현역.map(function (t) { return 설정.유치율[t]; }).filter(function (v) { return v !== undefined; });
