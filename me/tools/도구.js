@@ -37,6 +37,9 @@
   function 머리(이름, 말) {
     return '<a class="back" href="#">← 내 프로그램</a><h1>' + esc(이름) + '</h1><p class="lead">' + esc(말) + "</p>";
   }
+  function 쓰는법(n, 이름) {   /* 12-26 쓰는 법 영상 단추 — 창은 /n/pv.js */
+    return '<p class="pv-gap"><button type="button" class="pv-b" data-pv="' + n + '" data-pv-name="' + esc(이름) + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8 6l6 4-6 4z" fill-rule="evenodd"/></svg>쓰는 법 영상 보기</button></p>';
+  }
   function 값(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
 
   function 목록() {
@@ -137,7 +140,7 @@
   }
 
   function 순위화면() {
-    그리기(머리("내 블로그 순위판", "키워드 순위를 매주 재서 올랐는지 내렸는지 보여 줍니다. 레벨과 지킨 자리도 여기에 나옵니다.") + '<div id="r"></div>' +
+    그리기(머리("내 블로그 순위판", "키워드 순위를 매주 재서 올랐는지 내렸는지 보여 줍니다. 레벨과 지킨 자리도 여기에 나옵니다.") + 쓰는법("24", "순위판에 키워드 등록하는 법") + '<div id="r"></div>' +
       폼("f", [["name", "이름", "리뷰·블로그에 쓰는 이름"], ["blog", "블로그 주소나 아이디", "blog.naver.com/아이디"], ["kws", "추적할 키워드", "원주 PT, 원주 헬스장", "쉼표로 나눠 10개까지", "area"]], "등록하기"));
     function 그림(d) {
       return '<div class="card"><p><a href="' + esc(d.주소) + '" target="_blank" rel="noopener">내 순위판 열기</a></p><p class="note">주소는 나만 아는 긴 주소입니다. 매주 월요일에 갱신됩니다.</p></div>';
@@ -156,7 +159,7 @@
   function 내센터() { return sb.from("center_profiles").select("*").maybeSingle(); }
 
   function 등록화면() {
-    그리기(머리("센터 등록", "한 번만 넣으면 추적기와 월별 진단이 이 정보로 돕니다.") +
+    그리기(머리("센터 등록", "한 번만 넣으면 추적기와 월별 진단이 이 정보로 돕니다.") + 쓰는법("07", "센터 등록하는 법") +
       폼("f", [["pid", "플레이스 주소나 번호", "https://map.naver.com/... 또는 숫자", "이름으로 받지 않습니다. 같은 이름 지점이 겹치기 때문입니다. 센터 진단표를 받으셨다면 그때 넣은 짧은 주소(naver.me)도 됩니다."],
         ["pname", "센터 이름", "화면과 메일에 쓰는 이름"], ["region", "지역", "원주 또는 서울 강남구", "시·군·구까지"],
         ["kws", "검색 키워드", "원주 PT, 원주 헬스장, 원주 필라테스", "손님이 검색하는 말 · 쉼표로 나눠 10개까지", "area"],
@@ -305,7 +308,7 @@
 
   var 채널 = ["네이버 플레이스", "블로그", "인스타그램", "지인 소개", "회원 소개", "전단·현수막", "지나가다", "기타"];
   function 유입화면() {
-    그리기(머리("유입경로 추적기", "문의 한 건을 10초에 적으면 어느 채널이 회원을 데려오는지 나옵니다.") +
+    그리기(머리("유입경로 추적기", "문의 한 건을 10초에 적으면 어느 채널이 회원을 데려오는지 나옵니다.") + 쓰는법("25", "문의 한 건 적는 법") +
       '<form id="f" class="card"><label for="d">문의 날짜</label><input id="d" type="date"><label for="c">어디서 알고 왔나</label><select id="c">' + 채널.map(function (x) { return "<option>" + x + "</option>"; }).join("") +
       '</select><label for="i">관심 (선택)</label><input id="i" placeholder="PT, 필라테스"><label for="o">결과</label><select id="o"><option value="진행">진행 중</option><option>등록</option><option>미등록</option></select><label for="t">담당 (선택)</label><input id="t"><label for="m">메모 (선택)</label><small class="why">회원 이름과 연락처는 적지 말아 주세요.</small><input id="m" maxlength="200"><button class="go" id="go">기록하기</button> <button type="button" class="sub" id="그만" hidden>고치기 그만두기</button><p id="s" class="msg"></p></form><div id="r"></div>');
     document.getElementById("d").value = new Date(Date.now() + 324e5).toISOString().slice(0, 10);

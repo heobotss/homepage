@@ -1,0 +1,17 @@
+/* 프로그램 설명 영상 단추·창 (12-26) — /n/pv.js 와 한 벌 */
+button.pv-b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid rgba(91,143,250,.55);border-radius:999px;color:#F2F0EB;font:inherit;font-size:.9375rem;font-weight:500;line-height:1.3;word-break:keep-all}
+button.pv-b:hover{background:rgba(91,143,250,.14);border-color:#5B8FFA}
+button.pv-b:focus-visible,.pv-x:focus-visible{outline:2px solid #5B8FFA;outline-offset:2px}
+button.pv-b svg{width:20px;height:20px;flex:0 0 20px;fill:#5B8FFA}
+.pv-row{margin-top:16px}
+.pv-gap{margin:0 0 18px}
+.tl .pv-c{margin-top:auto;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.tl .pv-c + .tl-go{margin-top:0}
+dialog.pv-d{border:0;padding:0;margin:auto;background:#070D19;color:#F2F0EB;border-radius:20px;overflow:hidden;width:min(94vw,calc((100dvh - 96px) * .5625),440px);max-width:none;max-height:none;box-shadow:0 0 0 1px rgba(242,240,235,.16),0 32px 96px rgba(0,0,0,.6)}
+dialog.pv-d::backdrop{background:rgba(4,8,16,.82)}
+.pv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 4px 16px;font-size:.9375rem;font-weight:500;word-break:keep-all}
+.pv-x{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:50%}
+.pv-x svg{width:18px;height:18px;stroke:#F2F0EB;stroke-width:1.75;fill:none}
+.pv-d video{display:block;width:100%;aspect-ratio:9/16;background:#000}
+@media print{.pv-b{display:none!important}
+}
