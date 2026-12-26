@@ -236,6 +236,12 @@ a.m-s:hover{filter:brightness(1.12)}
 .m-locks.all .more{display:none}
 /* 구매·구독 */
 .m-own{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* 12-26 프로그램 바로 가기 — 맨 위 (전에는 휴대폰에서 세 화면 아래였다) */
+.m-go{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-go a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:8px 16px;border-radius:14px;background:#18243C;color:#F2F0EB;font-size:15.5px;font-weight:700;line-height:1.35;text-decoration:none;word-break:keep-all;letter-spacing:-.02em}
+.m-go a:first-child{grid-column:1/-1;background:#2F6BF2;color:#fff;font-size:17px;min-height:58px}
+.m-go a.all{background:none;box-shadow:inset 0 0 0 1px #33435E}
+.m-go a:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}
 .m-own>div{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:20px}
 .m-own h4{font-size:17px;font-weight:700;margin:8px 0 0;word-break:keep-all}
 .m-own p.t{font-size:14px;color:var(--i2);margin:6px 0 0;line-height:1.6;word-break:keep-all}
@@ -692,7 +698,11 @@ a.m-s:hover{filter:brightness(1.12)}
       '<p class="m-foot"><span>' + esc(메일) + '</span><a href="/me/">내 프로필 고치기</a><a href="/policy/refund.html">환불 규정</a><a href="#" id="myOut">로그아웃</a></p>';
 
     var 인사 = (이름 ? esc(이름) + " 선생님, " : "") + (T.d ? "받은 것 <b>" + T.d + "개</b>" + (T.o ? ", 바로 열 수 있는 것이 <b>" + T.o + "개</b> 더 있어요." : "가 있어요.") : "바로 열 수 있는 것이 <b>" + T.o + "개</b> 있어요.");
-    $("#app").innerHTML = '<p class="m-eye">마이 페이지</p><h1 class="m-h1">' + 인사 + "</h1>" + hero + 다음길 + 센터판 + strip + ways + stats + '<h2 class="m-h2">영역별로 보기</h2>' + areas + own;
+    var 바로 = '<nav class="m-go" aria-label="프로그램 바로 가기">' + 무료프로그램.map(function (p) { return [p.id === "journal" ? "수업일지 쓰기" : p.n, p.href]; })
+      .concat(회원 ? 멤버십프로그램.map(function (p) { return [p.n, "/me/tools/#" + p.id]; }) : [])
+      .map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + '<span aria-hidden="true">→</span></a>'; }).join("") +
+      '<a class="all" href="/me/tools/">' + "전체 보기" + '<span aria-hidden="true">→</span></a></nav>';
+    $("#app").innerHTML = '<p class="m-eye">마이 페이지</p><h1 class="m-h1">' + 인사 + "</h1>" + 바로 + hero + 다음길 + 센터판 + strip + ways + stats + '<h2 class="m-h2">영역별로 보기</h2>' + areas + own;
 
     $("#myOut").onclick = async function (e) { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
 
