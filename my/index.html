@@ -248,7 +248,7 @@ a.m-s:hover{filter:brightness(1.12)}
 .m-foot{margin:28px 0 0;font-size:13.5px;color:var(--i2);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .m-foot a{color:var(--i2);min-height:44px;display:inline-flex;align-items:center}
 /* 안 열린 프로그램을 눌렀을 때 뜨는 판 */
-#peek{border:0;padding:0;background:transparent;color:#F2F0EB;max-width:520px;width:calc(100% - 32px);font-family:"Pretend",system-ui,sans-serif}
+#peek{position:fixed;border:0;padding:0;background:transparent;color:#F2F0EB;max-width:520px;width:calc(100% - 32px);font-family:"Pretend",system-ui,sans-serif}
 #peek::backdrop{background:rgba(3,6,12,.72)}
 .pk-in{background:#18243C;border-radius:20px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.6);position:relative}
 .pk-x{position:absolute;top:10px;right:10px;min-height:44px;padding:0 14px;background:none;border:0;color:#9FABBD;font-size:14px;cursor:pointer;font-family:inherit}
@@ -302,6 +302,21 @@ a.m-s:hover{filter:brightness(1.12)}
 .m-tb td.dn{color:#E9A08F;font-weight:700}
 @media (max-width:760px){.m-cns{grid-template-columns:1fr}.m-cn{padding:16px}}
 
+/* 12-26 환불 요청 (대표님 지시) */
+.rf-l{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:var(--i2);font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-family:inherit}
+.rf-l:hover{color:var(--i)}
+.m-own li .rf-l{font-weight:400}
+.rf-on{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:#18243C;font-size:14px;line-height:1.6;color:#C3CBD8;font-weight:400}
+.rf-on b{display:block;color:#F2F0EB;font-size:15px}
+#peek.rf{line-height:1.6}#peek.rf h4{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:0;padding-right:64px}
+.rf-n{margin:4px 0 0;color:#9FABBD;font-size:14.5px}
+.rf-a{margin:22px 0 0;font-size:14.5px;color:#C3CBD8}.rf-m{margin:0;font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:1.25;font-variant-numeric:tabular-nums}.rf-m small{font-size:20px;font-weight:700;margin-left:2px}
+.rf-t{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14.5px}.rf-t td{padding:9px 0;border-top:1px solid rgba(255,255,255,.1)}.rf-t td:last-child{text-align:right;font-variant-numeric:tabular-nums}.rf-t tr:last-child td{font-weight:700}
+.rf-p{margin:16px 0 0;font-size:14.5px;color:#C3CBD8}
+#peek.rf label{margin:18px 0 0;font-size:14.5px;color:#C3CBD8}#peek.rf select{display:block;width:100%;min-height:50px;margin-top:8px;padding:0 14px;border-radius:12px;border:1px solid #33435E;background:#0C1424;color:#F2F0EB;font:inherit;font-size:16px}
+.rf-go{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:12px;background:#2F6BF3;color:#fff;font:inherit;font-weight:700;font-size:16.5px;cursor:pointer}
+.rf-s{margin:12px 0 0;font-size:13.5px;color:#9FABBD}
+.rf-go[disabled]{opacity:.6;cursor:default}.rf-e{margin:12px 0 0;font-size:14.5px;color:#FFB4A6}.rf-e:empty{display:none}.pk-in{max-height:calc(100dvh - 24px);overflow-y:auto}
 </style>
 <link rel="stylesheet" href="/n/ui.css?v=1202a"><script src="/n/ui.js?v=1202a" defer></script>
 </head>
@@ -666,14 +681,14 @@ a.m-s:hover{filter:brightness(1.12)}
 
     /* ── 구매·구독 ── */
     var 구매칸 = 산것.length
-      ? '<div><p class="m-lab">내 강의</p><ul>' + 산것.map(function (e) { return "<li>" + esc(상품[e.product_id].name.replace(/\s*\(.*\)$/, "")) + "<small>" + (멤버십것(e) ? "멤버십으로 열림 · 구독하는 동안 봅니다" : "구매 · " + 긴날(e.expires_at) + "까지 봅니다") + "</small></li>"; }).join("") + '</ul><div class="m-links"><a href="/vod/">강의실 가기</a></div></div>'
+      ? '<div><p class="m-lab">내 강의</p><ul>' + 산것.map(function (e) { return "<li>" + esc(상품[e.product_id].name.replace(/\s*\(.*\)$/, "")) + "<small>" + (멤버십것(e) ? "멤버십으로 열림 · 구독하는 동안 봅니다" : "구매 · " + 긴날(e.expires_at) + "까지 봅니다") + "</small>" + (멤버십것(e) ? "" : '<span data-rf-p="' + esc(e.product_id) + '"></span>') + "</li>"; }).join("") + '</ul><div class="m-links"><a href="/vod/">강의실 가기</a></div></div>'
       : '<div><p class="m-lab">구매한 강의</p><h4>아직 구매한 강의가 없습니다</h4><p class="t">무료 강의 3편과 레슨 12편은 지금 바로 볼 수 있어요.</p><div class="m-links"><a href="/courses/">강의 보기</a><a href="/lesson/">레슨 12편</a></div></div>';
     var 상태말 = { active: "결제 중", retry: "결제 실패 — 다시 시도 중", locked: "잠김", canceled: "해지됨" };
     var 구독칸 = 산구독
       ? '<div><p class="m-lab">구독</p><h4>' + esc((상품[산구독.product_id] && 상품[산구독.product_id].name) || "허봇스 구독") + '</h4><p class="t">' + (상태말[산구독.status] || "") + " · " + won(산구독.amount) + "원 · " +
-        (산구독.status === "canceled" ? 긴날(산구독.next_charge_at) + "까지 씁니다" : "다음 결제일 " + 긴날(산구독.next_charge_at)) + '</p><div class="m-links"><a href="/pay/my.html">구독 관리 · 해지</a><a href="/me/tools/">내 프로그램</a></div></div>'
-      : '<div><p class="m-lab">구독</p><h4>쓰고 있는 멤버십이 없습니다</h4><p class="t">멤버십에는 프로그램 <hb-n data-pg=멤버십수>4</hb-n>개와 강의, 문제지가 들어 있어요.</p><div class="m-links"><a href="/plan/">멤버십 알아보기</a><a href="/pay/my.html">내 구독 화면</a></div></div>';
-    var own = '<h2 class="m-h2">내 구매 · 구독</h2><section class="m-own">' + 구매칸 + 구독칸 + "</section>" +
+        (산구독.status === "canceled" ? 긴날(산구독.next_charge_at) + "까지 씁니다" : "다음 결제일 " + 긴날(산구독.next_charge_at)) + '</p><div class="m-links"><a href="/pay/my.html">구독 관리 · 해지</a><a href="/me/tools/">내 프로그램</a></div><span data-rf-p="' + esc(산구독.product_id) + '"></span><span data-rf-p="*"></span></div>'
+      : '<div><p class="m-lab">구독</p><h4>쓰고 있는 멤버십이 없습니다</h4><p class="t">멤버십에는 프로그램 <hb-n data-pg=멤버십수>4</hb-n>개와 강의, 문제지가 들어 있어요.</p><div class="m-links"><a href="/plan/">멤버십 알아보기</a><a href="/pay/my.html">내 구독 화면</a></div><span data-rf-p="*"></span></div>';
+    var own = '<h2 class="m-h2" id="own" style="scroll-margin-top:80px">내 구매 · 구독</h2><section class="m-own">' + 구매칸 + 구독칸 + "</section>" +
       '<p class="m-foot"><span>' + esc(메일) + '</span><a href="/me/">내 프로필 고치기</a><a href="/policy/refund.html">환불 규정</a><a href="#" id="myOut">로그아웃</a></p>';
 
     var 인사 = (이름 ? esc(이름) + " 선생님, " : "") + (T.d ? "받은 것 <b>" + T.d + "개</b>" + (T.o ? ", 바로 열 수 있는 것이 <b>" + T.o + "개</b> 더 있어요." : "가 있어요.") : "바로 열 수 있는 것이 <b>" + T.o + "개</b> 있어요.");
@@ -692,6 +707,76 @@ a.m-s:hover{filter:brightness(1.12)}
       if (dlg.showModal) dlg.showModal(); else location.href = "/plan/";
     }
     $("#pkX").onclick = function () { dlg.close(); };
+    /* ── 12-26 환불 요청 (대표님 지시) — 요청만 남긴다. 환불은 대표님이 확인한 뒤 따로 실행한다. 금액 계산은 서버(refund-request)가 규정대로 한다 ── */
+    async function 환불부름(보낼) {
+      var s = await HB.session(); if (!s) throw new Error("로그인이 풀렸습니다. 다시 로그인해 주세요.");
+      var r = await fetch("https://kpubgeejyiupdvbbdxwt.supabase.co/functions/v1/refund-request?forceFunctionRegion=ap-northeast-2", {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: "sb_publishable_09UkwFHF2-tqRQexECgFUw_eyrPlCvD", Authorization: "Bearer " + s.access_token }, body: JSON.stringify(보낼) });
+      var d = await r.json().catch(function () { return {}; });
+      if (!d.ok) { var e = new Error(d.message || "잠시 뒤 다시 시도해 주세요."); e.code = d.code; throw e; }
+      return d;
+    }
+    var 산주문 = [];
+    function 환불칸(o) {
+      return o.request ? '<div class="rf-on"><b>환불 확인 중</b>' + 날(o.request.at) + " 요청 · " + won(o.request.amount) + '원<br><button type="button" class="rf-l" data-un="' + esc(o.id) + '">요청 취소</button></div>'
+        : '<button type="button" class="rf-l" data-rf="' + esc(o.id) + '">환불 요청</button>';
+    }
+    function 환불그리기() {
+      [].forEach.call(document.querySelectorAll("[data-rf-p]"), function (e) { e.innerHTML = ""; });
+      산주문.forEach(function (o) {
+        var 자리 = document.querySelector('[data-rf-p="' + o.product_id + '"]'), d = document.createElement("div");
+        if (!자리) { 자리 = document.querySelector('[data-rf-p="*"]'); d.innerHTML = '<p class="t" style="margin-top:14px">' + esc(o.name) + "</p>"; }
+        if (!자리) return;
+        d.innerHTML += 환불칸(o); 자리.appendChild(d);
+      });
+    }
+    환불부름({ action: "list" }).then(function (d) { 산주문 = d.orders || []; 환불그리기(); if (location.hash === "#own" && $("#own")) $("#own").scrollIntoView(); }).catch(function () { /* 못 읽으면 단추만 안 보인다 — 하단 연락처로도 요청할 수 있다 */ });
+    function 창(h) { dlg.classList.add("rf"); $("#pkB").innerHTML = h; if (!dlg.open) dlg.showModal(); }
+    dlg.addEventListener("close", function () { dlg.classList.remove("rf"); });
+    async function 환불열기(id, 알림) {
+      창('<h4 id="pkT">환불 요청</h4><p class="rf-p">금액을 계산하는 중입니다</p>');
+      try {
+        var d = await 환불부름({ action: "quote", orderId: id });
+        if (d.already) { 산주문.forEach(function (o) { if (o.id === id) o.request = d.request; }); 환불그리기(); dlg.close(); return; }
+        var o = d.order, q = d.quote, 뺌 = o.amount - o.refunded - q.amount, 달 = /^(\d+)개월째/.exec(q.why), 편 = /전체 (\d+)편 중 재생 (\d+)편/.exec(q.why), 일 = /회차 (\d+)일 중 (\d+)일/.exec(q.why);
+        var 까닭 = 달 ? "쓰신 기간 " + 달[1] + "개월 (월 9,900원)" : 편 ? "본 강의 " + 편[2] + "편 (전체 " + 편[1] + "편)" : 일 ? "쓰신 기간 " + (일[1] - 일[2]) + "일 (전체 " + 일[1] + "일)" : "규정에 따라 빼는 금액";
+        if (편 && q.why.indexOf("PDF") >= 0) 까닭 = "본 강의와 내려받은 PDF " + 편[2] + "개 (전체 " + 편[1] + "편)";
+        var 줄 = [["결제 금액", won(o.amount) + "원"]];
+        if (o.refunded) 줄.push(["이미 돌려드린 금액", "−" + won(o.refunded) + "원"]);
+        if (뺌 > 0) 줄.push([까닭, "−" + won(뺌) + "원"]);
+        줄.push(["돌려받는 금액", won(q.amount) + "원"]);
+        var 머리 = '<h4 id="pkT">환불 요청</h4><p class="rf-n">' + esc(o.name) + "<br>" + 날(o.paid_at) + " 결제 · " + won(o.amount) + "원</p>";
+        if (!(q.amount > 0)) { 창(머리 + '<p class="rf-p">환불 규정으로 계산하면 돌려받는 금액이 없습니다.<br>' + esc(q.why) + '</p><p class="rf-p">다르게 생각하시면 화면 아래 연락처로 알려 주세요. <a href="/policy/refund.html">환불 규정 보기</a></p>'); return; }
+        var 뒤 = o.kind === "sub" ? "환불되면 " + (o.center ? "센터 프로그램이" : "멤버십으로 열린 강의와 프로그램이") + " 닫힙니다." + (o.canceled ? "" : " 돌려받지 않고 다음 결제만 멈추시려면 「구독 관리 · 해지」를 누르세요.")
+          : q.amount < o.amount - o.refunded && q.played ? "환불되면 아직 안 보신 강의가 닫힙니다. 이미 보신 " + q.played + "편은 계속 볼 수 있어요." : "환불되면 이 강의가 닫힙니다.";
+        창(머리 + (알림 ? '<p class="rf-e">' + esc(알림) + "</p>" : "") + '<p class="rf-a">오늘 기준 돌려받는 금액</p><p class="rf-m">' + won(q.amount) + '<small>원</small></p><table class="rf-t">' +
+          줄.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + '</table><p class="rf-p">' + 뒤 + '</p><label>이유를 알려 주세요 (안 고르셔도 됩니다)<select id="rfWhy"><option value="">고르지 않음</option>' +
+          (d.reasons || []).map(function (r) { return "<option>" + esc(r) + "</option>"; }).join("") + '</select></label><p class="rf-e" id="rfE" role="alert"></p><button type="button" class="rf-go" id="rfGo">환불 요청 보내기</button>' +
+          '<p class="rf-s">누르셔도 바로 환불되지 않습니다. 허봇스가 확인한 뒤 결제하신 수단으로 돌려드립니다.</p>');
+        $("#rfGo").onclick = async function () {
+          var g = this; g.disabled = true; g.textContent = "보내는 중";
+          try {
+            var r = await 환불부름({ action: "send", orderId: id, amount: q.amount, reason: $("#rfWhy").value });
+            산주문.forEach(function (x) { if (x.id === id) x.request = r.request; }); 환불그리기();
+            창('<h4 id="pkT">요청을 받았습니다</h4><p class="rf-p">' + esc(o.name) + " · <b>" + won(r.request.amount) + '원</b></p><p class="rf-p">허봇스가 확인하고 처리한 뒤 메일로 알려 드립니다. ' +
+              (o.account ? "환불받으실 계좌를 여쭤본 뒤 3영업일 안에 돌려드립니다." : "카드로 결제하셨다면 처리한 날부터 3~7영업일 안에 돌아옵니다.") +
+              (o.kind === "vod" ? " 그 전에 강의를 더 보시면 금액이 줄어들 수 있어요." : "") + '</p><button type="button" class="rf-go" id="rfOk">확인</button>');
+            $("#rfOk").onclick = function () { dlg.close(); };
+          } catch (e) {
+            if (e.code === "changed") { 환불열기(id, e.message); return; }
+            $("#rfE").textContent = e.message; g.disabled = false; g.textContent = "환불 요청 보내기";
+          }
+        };
+      } catch (e) { 창('<h4 id="pkT">환불 요청</h4><p class="rf-p">' + esc(e.message) + "</p>"); }
+    }
+    document.addEventListener("click", async function (e) {
+      var a = e.target.closest("[data-rf]"), u = e.target.closest("[data-un]");
+      if (a) { 환불열기(a.getAttribute("data-rf")); return; }
+      if (!u) return;
+      var id = u.getAttribute("data-un"); u.disabled = true; u.textContent = "취소하는 중";
+      try { await 환불부름({ action: "cancel", orderId: id }); 산주문.forEach(function (o) { if (o.id === id) o.request = null; }); 환불그리기(); }
+      catch (x) { u.disabled = false; u.textContent = "취소하지 못했습니다. 다시 누르기"; }
+    });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-pk]"); if (b) { e.preventDefault(); 판열기(b.getAttribute("data-pk")); return; }
