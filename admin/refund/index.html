@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>환불 확인 — 허봇스</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+/* 환불 확인 (2026-12-26) — 대표님이 휴대폰에서 누르는 화면. 사람 확인·금액 확인·두 번 막기는 전부 서버(refund-admin)가 한다 */
+@font-face{font-family:'Pretend';font-weight:400;font-display:swap;src:url('/fonts/pretendard-400.woff2') format('woff2')}
+@font-face{font-family:'Pretend';font-weight:700;font-display:swap;src:url('/fonts/pretendard-700.woff2') format('woff2')}
+@font-face{font-family:'Pretend';font-weight:900;font-display:swap;src:url('/fonts/pretendard-900.woff2') format('woff2')}
+:root{color-scheme:dark;--bone:#F2F0EB;--sub:#C3CBD8;--card:#18243C;--line:#33435E;--blue:#2F6BF2}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0A1120;color:var(--bone);font:400 16px/1.6 "Pretend",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:0 0 4px}
+.lead{margin:0 0 22px;color:var(--sub)}
+button,input{font:inherit}
+.card{background:var(--card);border-radius:18px;padding:20px;margin:0 0 14px}
+.card h2{font-size:20px;font-weight:700;margin:0}
+.card p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.card .rq{margin-top:12px;color:var(--bone)}
+.p{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:10px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:#0C1424;color:var(--bone);text-align:left;cursor:pointer}
+.p b{font-size:18px;white-space:nowrap}.p small{display:block;color:var(--sub);font-size:13.5px}
+.p:focus-visible,.go:focus-visible,.no:focus-visible,input:focus-visible{outline:3px solid #9DBBFF;outline-offset:2px}
+.ask b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--bone);line-height:1.25}
+.ask p{font-size:16px;color:var(--bone)}
+.go,.no{display:block;width:100%;min-height:54px;border-radius:12px;border:0;font-weight:700;font-size:17px;cursor:pointer;margin-top:12px}
+.go{background:var(--blue);color:#fff;margin-top:18px}.no{background:transparent;border:1px solid var(--line);color:var(--bone)}
+button[disabled]{opacity:.6;cursor:default}
+.msg{color:#FFB4A6!important}.ok{color:#8FE0B4!important;font-size:17px!important;font-weight:700}
+form{display:flex;gap:8px;margin:28px 0 14px}form input{flex:1;min-width:0;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0C1424;color:var(--bone);font-size:16px}
+form button{min-height:50px;padding:0 20px;border:0;border-radius:12px;background:#2A3A59;color:var(--bone);font-weight:700;cursor:pointer;white-space:nowrap}
+label{display:block;margin-top:30px;font-weight:700}label+form{margin-top:8px}
+#authBox .card label{margin:14px 0 6px;font-weight:400}#authBox input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0C1424;color:var(--bone)}
+#authBox .btn{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700}#authBox a{color:#9DBBFF}
+</style>
+</head>
+<body>
+<main>
+<h1>환불 확인</h1>
+<p class="lead" id="lead">불러오는 중입니다</p>
+<div id="authBox"></div>
+<div id="board" hidden>
+<div id="list"></div>
+<label for="q">카톡이나 전화로 요청받은 분</label>
+<form id="f"><input id="q" placeholder="이름 또는 주문번호" autocomplete="off"><button>찾기</button></form>
+<div id="found"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="/vod/auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var HB = window.HB, $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+  function 날(d) { return new Date(d).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }); }
+  async function 부름(b) {
+    var s = await HB.session(); if (!s) { location.reload(); throw new Error("다시 로그인해 주세요"); }
+    var r = await fetch("https://kpubgeejyiupdvbbdxwt.supabase.co/functions/v1/refund-admin?forceFunctionRegion=ap-northeast-2", { method: "POST",
+      headers: { "Content-Type": "application/json", apikey: "sb_publishable_09UkwFHF2-tqRQexECgFUw_eyrPlCvD", Authorization: "Bearer " + s.access_token }, body: JSON.stringify(b) });
+    var d = await r.json().catch(function () { return {}; });
+    if (!d.ok) { var e = new Error(d.message || "잠시 뒤 다시 열어 주세요"); e.code = d.code; throw e; }
+    return d;
+  }
+  function 카드(o, 요청칸) {
+    var c = document.createElement("section"); c.className = "card"; c.setAttribute("data-id", o.id);
+    var 머리 = "<h2>" + esc(o.buyer) + "</h2><p>" + esc(o.name) + "<br>" + 날(o.paid_at) + " 결제 · " + won(o.amount) + (o.refunded ? " · 이미 환불 " + won(o.refunded) : "") + "</p>";
+    function 고르기(말) {
+      var 줄 = [];
+      if (o.request && o.request.amount <= o.remaining) 줄.push(["request", "요청한 금액", "손님이 보고 요청한 금액", o.request.amount]);
+      if (o.rule.amount > 0 && !(o.request && o.request.amount === o.rule.amount)) 줄.push(["rule", "규정대로", o.rule.why, o.rule.amount]);
+      if (!줄.some(function (z) { return z[3] === o.remaining; })) 줄.push(["all", "전액", "남은 금액 전부", o.remaining]);
+      c.innerHTML = 머리 + (o.request ? '<p class="rq">' + 날(o.request.at) + " 요청" + (o.request.reason ? " · " + esc(o.request.reason) : "") + "</p>" : "") + (말 ? '<p class="msg" role="alert">' + esc(말) + "</p>" : "") +
+        (o.bank ? '<p class="msg">가상계좌 결제라 손님 계좌가 필요합니다. 여기서는 환불할 수 없습니다.</p>' : 줄.map(function (z, i) { return '<button type="button" class="p" data-i="' + i + '"><span>' + z[1] + "<small>" + esc(z[2]) + "</small></span><b>" + won(z[3]) + "</b></button>"; }).join(""));
+      [].forEach.call(c.querySelectorAll(".p"), function (b) { b.onclick = function () { 묻기(줄[+b.getAttribute("data-i")]); }; });
+    }
+    function 묻기(z) {
+      c.innerHTML = '<div class="ask"><p>' + esc(o.buyer) + " 님께</p><b>" + won(z[3]) + "</b><p>돌려드립니다. 되돌릴 수 없습니다.</p></div>" +
+        '<button type="button" class="go">환불하기</button><button type="button" class="no">그만두기</button>';
+      c.querySelector(".no").onclick = function () { 고르기(); };
+      c.querySelector(".go").onclick = async function () {
+        var g = this; g.disabled = true; c.querySelector(".no").disabled = true; g.textContent = "환불하는 중입니다";
+        try {
+          var d = await 부름({ action: "refund", orderId: o.id, pick: z[0], amount: z[3], refunded: o.refunded, fromRequest: 요청칸 });
+          c.innerHTML = "<h2>" + esc(o.buyer) + '</h2><p class="ok" role="status">' + won(d.refunded) + " 환불했습니다</p><p>손님께 안내 메일이 나갔습니다. 카드에는 3~7영업일 안에 반영됩니다.</p>";
+        } catch (e) {
+          if (e.code) { c.innerHTML = 머리 + '<p class="msg" role="alert">' + esc(e.message) + '</p><button type="button" class="no">새로 고치기</button>'; }
+          else { c.innerHTML = 머리 + '<p class="msg" role="alert">인터넷이 끊겨 결과를 못 받았습니다. 새로 고쳐서 이 분이 아직 보이는지 확인해 주세요.</p><button type="button" class="no">새로 고치기</button>'; }
+          c.querySelector(".no").onclick = function () { location.reload(); };
+        }
+      };
+    }
+    고르기(); return c;
+  }
+  async function boot() {
+    if (!(await HB.session())) { $("#lead").textContent = "대표님 계정으로 로그인해 주세요. 한 번 하시면 계속 열려 있습니다."; HB.mountAuth($("#authBox"), function () { location.reload(); }, { lead: "대표님만 볼 수 있는 화면입니다." }); return; }
+    try {
+      var d = await 부름({ action: "list" });
+      $("#lead").textContent = d.orders.length ? "기다리는 환불 요청 " + d.orders.length + "건" : "기다리는 환불 요청이 없습니다";
+      d.orders.forEach(function (o) { $("#list").appendChild(카드(o, true)); });
+      $("#board").hidden = false;
+    } catch (e) { $("#lead").textContent = e.message; }
+  }
+  $("#f").onsubmit = async function (e) {
+    e.preventDefault(); var t = $("#found"); t.innerHTML = '<p class="lead">찾는 중입니다</p>';
+    try { var d = await 부름({ action: "find", q: $("#q").value }); t.innerHTML = d.orders.length ? "" : '<p class="lead">환불할 수 있는 결제가 없습니다</p>'; d.orders.forEach(function (o) { t.appendChild(카드(o, false)); }); }
+    catch (x) { t.innerHTML = '<p class="lead"></p>'; t.firstChild.textContent = x.message; }
+  };
+  boot();
+})();
+</script>
+</body>
+</html>
