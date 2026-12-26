@@ -4,6 +4,8 @@ button.pv-b:hover{background:rgba(91,143,250,.14);border-color:#5B8FFA}
 button.pv-b:focus-visible,.pv-x:focus-visible{outline:2px solid #5B8FFA;outline-offset:2px}
 button.pv-b svg{width:20px;height:20px;flex:0 0 20px;fill:#5B8FFA}
 .pv-row{margin-top:16px}
+.pv-t{display:block;flex-basis:100%;margin:-2px 0 0 14px;font-size:.8125rem;line-height:1.5;color:#A9B4C8}
+.pv-row .pv-t{margin-top:8px}
 .pv-gap{margin:0 0 18px}
 .tl .pv-c{margin-top:auto;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px}
 .tl .pv-c + .tl-go{margin-top:0}
