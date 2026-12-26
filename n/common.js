@@ -1510,7 +1510,8 @@ const 교육인원 = '';
   var rings = [], ringJob = false;
   function firework(px, py) { var now = performance.now(); rings.push({ x: px, y: py, t: now }); if (!ringJob) { ringJob = true; jobs.push(drawRings); } for (var i = 0; i < 12; i++) { var a = i / 12 * 6.283 + Math.random() * .5, v = 1.1 + Math.random() * 1.7; spark(px, py, Math.cos(a) * v, Math.sin(a) * v - .3, 360 + Math.random() * 300, .7 + Math.random() * .8); } kick(); }
   function drawRings(now) {   /* 고리 그리기 — 고리가 다 꺼지면 일을 끝낸다 */
-    for (var i = rings.length - 1; i >= 0; i--) { var r = rings[i], k = (now - r.t) / 340; if (k >= 1) { rings.splice(i, 1); continue; } var e = 1 - Math.pow(1 - k, 3);
+    for (var i = rings.length - 1; i >= 0; i--) { var r = rings[i], k = Math.max(0, (now - r.t) / 340);   /* 12-26 화면 갱신 시각이 누른 시각보다 앞설 수 있다 — 음수면 고리 반지름이 음수가 돼 멈춘다 */
+      if (k >= 1) { rings.splice(i, 1); continue; } var e = 1 - Math.pow(1 - k, 3);
       x.strokeStyle = 'rgba(190,216,255,' + ((1 - k) * .8).toFixed(3) + ')'; x.lineWidth = 1; x.beginPath(); x.arc(r.x, r.y, 3 + e * 26, 0, 6.283); x.stroke();
       if (k < .3) { x.fillStyle = 'rgba(255,255,255,' + ((1 - k / .3) * .9).toFixed(3) + ')'; x.beginPath(); x.arc(r.x, r.y, 2.2, 0, 6.283); x.fill(); } }
     if (!rings.length) { ringJob = false; return false; } return true; }
